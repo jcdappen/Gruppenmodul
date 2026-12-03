@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T22:09:51.568Z",
+  "generatedAt": "2026-12-03T03:22:16.926Z",
   "groups": [
     {
       "id": 124,
@@ -808,29 +808,6 @@
       "childGroupIds": []
     },
     {
-      "id": 367,
-      "name": "Hauskreis Bühl - Schindler",
-      "groupTypeId": 1,
-      "parentGroupIds": [
-        95
-      ],
-      "description": "**Warum**  \nTiefe Gemeinschaft und geistliches Wachstum fördern – wo Beziehungen entstehen und Glauben geteilt und kennengelernt wird. Einen Ort schaffen, an dem Menschen sich öffnen, authentisch sein dürfen und im Alltag gegenseitige Unterstützung erfahren.\n\n**Was**  \nTreffen in kleineren Gruppen mit Gemeinschaft, Gebet, Austausch und Impulsen in familiärer Atmosphäre – um gemeinsam im Glauben zu wachsen und für die Welt Salz und Licht zu sein.\n\n**Wie**  \n- Regelmäßige Treffen in privatem Rahmen (meist zu Hause)  \n- Gemeinsames Bibelstudium und Austausch über Glaubensfragen  \n- Gegenseitige Unterstützung und Gebet füreinander  \n- Praktische Hilfe im Alltag und ehrliche Gespräche über Veränderung  \n- Gemeinsam als Gruppe Salz & Licht in unserer Umgebung sein  \n- Essen und Gemeinschaft genießen\n\n**Du kannst mitmachen**  \nDu hast Freude an kleinen Gruppen und bist bereit, dein Leben mit anderen zu teilen? Dann bist du genau richtig. Offenheit. Authentizität. Menschen dürfen hier den Glauben kennenlernen – und gemeinsam wachsen wir im Glauben.",
-      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/367",
-      "imageUrl": "assets/images/group-367.jpg",
-      "tags": [],
-      "meeting": {
-        "weekday": null,
-        "time": null,
-        "targetGroup": null,
-        "ageGroups": null
-      },
-      "settings": {
-        "isHidden": false,
-        "modules": []
-      },
-      "childGroupIds": []
-    },
-    {
       "id": 167,
       "name": "Hauskreis Bühl - v. Seydlitz",
       "groupTypeId": 1,
@@ -923,7 +900,6 @@
       "childGroupIds": [
         271,
         361,
-        367,
         167,
         358,
         364,
@@ -1046,6 +1022,29 @@
       "childGroupIds": []
     },
     {
+      "id": 400,
+      "name": "JG Männer - RW",
+      "groupTypeId": 7,
+      "parentGroupIds": [
+        270
+      ],
+      "description": "**Warum**  \nGemeinsam Jesus ähnlicher werden – in kleinen Gemeinschaften von bis zu vier Personen. Raum für tiefe Beziehungen und ehrliche Gespräche über das Leben mit Jesus – geprägt von Vertrauen, Unterstützung und gemeinsamer Freude am Leben.\n\n**Was**  \nKleine, vertraute Gruppen in geschütztem Rahmen, die sich regelmäßig treffen, um gemeinsam im Glauben zu wachsen und einander zu begleiten.\n\n**Wie**  \n- Regelmäßige, verbindliche Treffen über zwei Jahre in geschlechtsspezifischen Gruppen oder als Ehepaargruppen  \n- Echte Freundschaften entwickeln, Alltag teilen, Vertrauen aufbauen  \n- Persönlich über Veränderung sprechen und einander begleiten  \n- Austausch über Jüngerschaftsplan und nächste Wachstumsschritte  \n- Konkretes, persönliches Gebet füreinander  \n- Geschützter Raum mit Diskretion und geteilter Verantwortung\n\n**Du kannst mitmachen**  \nDu hast Freude an kleinen Gruppen und bist bereit, dein Leben mit anderen zu teilen? Dann bist du genau richtig. Offenheit. Authentizität. Hier wachsen wir gemeinsam im Glauben – und lernen, wie wir für unsere Welt relevant sein können.",
+      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/400",
+      "imageUrl": null,
+      "tags": [],
+      "meeting": {
+        "weekday": null,
+        "time": "19:00",
+        "targetGroup": null,
+        "ageGroups": null
+      },
+      "settings": {
+        "isHidden": false,
+        "modules": []
+      },
+      "childGroupIds": []
+    },
+    {
       "id": 288,
       "name": "JG Männer - SG",
       "groupTypeId": 7,
@@ -1141,6 +1140,7 @@
       "childGroupIds": [
         316,
         267,
+        400,
         288
       ]
     },
@@ -1199,6 +1199,27 @@
       ],
       "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/259",
+      "imageUrl": null,
+      "tags": [],
+      "meeting": {
+        "weekday": null,
+        "time": null,
+        "targetGroup": null,
+        "ageGroups": null
+      },
+      "settings": {
+        "isHidden": false,
+        "modules": []
+      },
+      "childGroupIds": []
+    },
+    {
+      "id": 403,
+      "name": "Kleingruppenleiter",
+      "groupTypeId": 2,
+      "parentGroupIds": [],
+      "description": "In dieser Gruppe sind alle Kleingruppenleiter/innen der Gemeinde in der Konkordia. Gruppenzugehörigkeit nur per Einaldung möglich.",
+      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/403",
       "imageUrl": null,
       "tags": [],
       "meeting": {
@@ -1688,17 +1709,17 @@
       "childGroupIds": []
     },
     {
-      "id": 327,
+      "id": 397,
       "name": "Mitarbeiter Dankefest 2027",
       "groupTypeId": 4,
       "parentGroupIds": [],
-      "description": null,
-      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/327",
+      "description": "# **FRÜHSTÜCKAUF DEM BAUERNHOF**\n\nSamstag, 30. Januar 2027, 9:30 Uhr bis 12:30 Uhr\n\nAlle Mitarbeitenden sind herzlich eingeladen, gern auch mit Kindern. Bitte Hunger mitbringen!\n\nBauernhof Konkordia\\\nEisenbahnstraße 31, 77815 Bühl",
+      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/397",
       "imageUrl": null,
       "tags": [],
       "meeting": {
         "weekday": null,
-        "time": null,
+        "time": "09:30",
         "targetGroup": null,
         "ageGroups": null
       },
