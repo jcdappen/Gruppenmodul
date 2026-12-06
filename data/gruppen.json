@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T12:51:29.444Z",
+  "generatedAt": "2026-12-06T12:50:50.935Z",
   "groups": [
     {
       "id": 124,
@@ -1285,6 +1285,7 @@
         35,
         329,
         259,
+        406,
         44
       ]
     },
@@ -1386,6 +1387,29 @@
       ],
       "description": "Gott ist ein Gott der Gegenwart. Wie er dich findet, so nimmt und empfängt er dich, nicht als das, was du gewesen, sondern als das, was du jetzt bist.  \n(Meister Eckehart)\n\nHerzliche Einladung zum kontemplativen Gebet!\n\nWir bieten dieses Jahr 2 Termine (zum Üben und Kennenlernen) in der Gutenbergstraße 3 in Rastatt an.   \nJede/r ist herzlich willkommen!  \n[Nähere Details sind im Flyer aufgeführt.](https://freikirche-und-exerzitien.de/wp-content/uploads/2026/01/2026-Flyer-kontemplative-Gebete.docx)",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/345",
+      "imageUrl": null,
+      "tags": [],
+      "meeting": {
+        "weekday": null,
+        "time": null,
+        "targetGroup": null,
+        "ageGroups": null
+      },
+      "settings": {
+        "isHidden": false,
+        "modules": []
+      },
+      "childGroupIds": []
+    },
+    {
+      "id": 406,
+      "name": "Krippenspiel 2026",
+      "groupTypeId": 4,
+      "parentGroupIds": [
+        8
+      ],
+      "description": null,
+      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/406",
       "imageUrl": null,
       "tags": [],
       "meeting": {
