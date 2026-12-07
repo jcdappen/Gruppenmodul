@@ -148,7 +148,7 @@ Visionsbereich "Gebet"
 - **Dabei sein** – Angebote als Übergruppen (z. B. „Kleingruppen“, nicht jeder einzelne), je mit QR-Code
 - **Mitarbeiten** – jedes Team einzeln mit Beschreibung, QR-Code und Leitung
 
-Der Workflow `build-pdf.yml` läuft nach dem täglichen Sync und legt das PDF als Artifact ab.
+Der Workflow `build-pdf.yml` läuft nur manuell (Actions → „Gruppen-PDF bauen“ → „Run workflow“) und legt das PDF als Artifact ab.
 Die Leitung kommt aus `scripts/fetch-leaders.js` → `data/leiter.private.json`. Diese Datei enthält Namen,
 ist per `.gitignore` ausgeschlossen und darf nie committet werden (GitHub Pages veröffentlicht das ganze Repo).
 Ohne Leitung bauen: `OHNE_LEITER=1 node scripts/build-pdf.js`.
