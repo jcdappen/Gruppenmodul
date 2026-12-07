@@ -1,9 +1,7 @@
 name: Gruppen-PDF bauen
 
+# Nur manuell: Actions → „Gruppen-PDF bauen“ → „Run workflow“
 on:
-  workflow_run:
-    workflows: ['Gruppen abrufen']   # nach dem täglichen Sync
-    types: [completed]
   workflow_dispatch:
     inputs:
       mit_leitung:
@@ -31,7 +29,7 @@ jobs:
 
       # Leitung (Namen) nur im Job – wird nie committet und nie auf GitHub Pages veröffentlicht
       - name: Leitung der Teams abrufen
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mit_leitung }}
+        if: ${{ inputs.mit_leitung }}
         env:
           CHURCHTOOLS_TOKEN: ${{ secrets.CHURCHTOOLS_TOKEN }}
         run: node scripts/fetch-leaders.js
