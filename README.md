@@ -62,6 +62,8 @@ Gruppen bilden eine Baumstruktur über `parentGroupIds` / `childGroupIds`.
 
 ## Gruppenfinder – Pflege in ChurchTools
 
+> **Gestaltung:** Gruppenfinder und Pflege-Report nutzen den **Styleguide-Entwurf 2026**: Schriften Archivo und Archivo Expanded (lokal in `assets/fonts/`, SIL OFL, siehe `OFL-Archivo.txt`), warme Neutraltöne und die Visionsfarben 2026 (Gott `#70141e`, Transformation `#7d6620`, Gemeinschaft `#5a6e3c`, Welt `#147067`), ohne Kreuz-Balken. Alle übrigen Seiten (Kiosk, Embeds, PDFs) nutzen weiter den Styleguide 2018.
+
 Alles, was Gäste im Gruppenfinder sehen, wird in ChurchTools gepflegt. Am nächsten Morgen (Sync 04:00 UTC) ist es online.
 
 | Was | Wo in ChurchTools |

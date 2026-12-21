@@ -6,12 +6,12 @@
 })(typeof self !== 'undefined' ? self : this, function () {
 'use strict';
 
-// Die vier Visionsbereiche. "match" wird gegen den Namen der ChurchTools-Gruppe (Gruppentyp 5) geprüft.
+// Die vier Visionsbereiche (Farben: Styleguide 2026, Entwurf). "match" wird gegen den Namen der ChurchTools-Gruppe (Gruppentyp 5) geprüft.
 const BEREICHE = [
-  { slug: 'leben-mit-gott',          match: 'mit gott',       name: 'Leben mit Gott',          short: 'Gebet & Glauben',        color: '#c9a21c', arrow: 'up',     text: 'Wir lieben Gott mit unserem ganzen Sein und nehmen uns Zeit, seine Stimme zu hören.' },
-  { slug: 'leben-in-transformation', match: 'transformation', name: 'Leben in Transformation', short: 'Wachsen & Jüngerschaft', color: '#1a9c8f', arrow: 'cycle',  text: 'Wir stehen in einem Prozess, Jesus in unserem ganzen Wesen ähnlicher zu werden.' },
-  { slug: 'leben-in-gemeinschaft',   match: 'gemeinschaft',   name: 'Leben in Gemeinschaft',   short: 'Hauskreise & Treffs',    color: '#677d46', arrow: 'down',   text: 'Als Gottes Familie teilen wir Leben, wachsen geistlich und geben Raum für alle Menschen.' },
-  { slug: 'leben-in-der-welt',       match: 'welt',           name: 'Leben in der Welt',       short: 'Mission & Diakonie',     color: '#bb2232', arrow: 'branch', text: 'Wir gehen auf Menschen zu und tragen die Gute Nachricht in Wort und Tat in die Welt.' },
+  { slug: 'leben-mit-gott',          match: 'mit gott',       name: 'Leben mit Gott',          short: 'Gebet & Glauben',        color: '#70141e', tint: '#f6e1e3', arrow: 'up',     text: 'Wir lieben Gott mit unserem ganzen Sein und nehmen uns Zeit, seine Stimme zu hören.' },
+  { slug: 'leben-in-transformation', match: 'transformation', name: 'Leben in Transformation', short: 'Wachsen & Jüngerschaft', color: '#7d6620', tint: '#f3ecd2', arrow: 'cycle',  text: 'Wir stehen in einem Prozess, Jesus in unserem ganzen Wesen ähnlicher zu werden.' },
+  { slug: 'leben-in-gemeinschaft',   match: 'gemeinschaft',   name: 'Leben in Gemeinschaft',   short: 'Hauskreise & Treffs',    color: '#5a6e3c', tint: '#e6f1d6', arrow: 'down',   text: 'Als Gottes Familie teilen wir Leben, wachsen geistlich und geben Raum für alle Menschen.' },
+  { slug: 'leben-in-der-welt',       match: 'welt',           name: 'Leben in der Welt',       short: 'Mission & Diakonie',     color: '#147067', tint: '#dcefec', arrow: 'branch', text: 'Wir gehen auf Menschen zu und tragen die Gute Nachricht in Wort und Tat in die Welt.' },
 ];
 // Tags mit Sonderbedeutung – erscheinen nicht als Filter
 // Art-Tags (klein geschrieben); „Mitarbeit“ und „Mitarbeiten“ zählen gleich
