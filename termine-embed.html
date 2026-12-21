@@ -31,14 +31,15 @@
   <script src="assets/termine.js"></script>
   <script>
   'use strict';
-  // Parameter: ?k=kinder | jugend | teens | alle (Standard: alle), ?n=6 (wie viele zuerst sichtbar)
+  // Parameter: ?k=kinder | jugend | teens | senioren | alle (Standard: alle), ?n=6 (wie viele zuerst sichtbar)
   const params = new URLSearchParams(location.search);
-  const k = ['kinder', 'jugend', 'teens', 'alle'].includes(params.get('k')) ? params.get('k') : 'alle';
+  const k = ['kinder', 'jugend', 'teens', 'senioren', 'alle'].includes(params.get('k')) ? params.get('k') : 'alle';
   const n = Math.max(1, Math.min(50, parseInt(params.get('n'), 10) || 6));
   const LEER = {
     kinder: 'Gerade sind keine Kinder-Termine eingetragen. Schau bald wieder vorbei!',
     jugend: 'Gerade sind keine Jugend-Termine eingetragen. Schau bald wieder vorbei!',
     teens:  'Gerade sind keine Teens-Termine eingetragen. Schau bald wieder vorbei!',
+    senioren: 'Gerade sind keine Senioren-Termine eingetragen. Schau bald wieder vorbei!',
     alle:   'Gerade sind keine Termine eingetragen. Schau bald wieder vorbei!',
   };
 

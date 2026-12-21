@@ -12,6 +12,11 @@
       "key": "jugend",
       "name": "Jugend",
       "gruppeId": 26
+    },
+    {
+      "key": "senioren",
+      "name": "Senioren",
+      "gruppeId": 291
     }
   ],
   "termine": [

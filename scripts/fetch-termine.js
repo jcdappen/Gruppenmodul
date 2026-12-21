@@ -22,7 +22,10 @@ const IMG_EXT  = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp'
 const KALENDER = [
   { id: 10, key: 'kinder', name: 'Kinder', gruppeId: 8 },   // Konkordia Kids
   { id: 3,  key: 'jugend', name: 'Jugend', gruppeId: 26 },  // Jugend (mit Teens)
+  { id: 33, key: 'senioren', name: 'Senioren', gruppeId: 291 }, // Konkordia Senioren
 ];
+// Bewusst NICHT aufgenommen: „Sonstige Veranstaltung“ (1) mischt öffentliche Events mit internen
+// Treffen, Namen und Seelsorge-Terminen; „Intern“ (38), „Bandproben“ (5), „Vermietungen extern“ (19).
 const WOCHEN = 12;
 
 if (!TOKEN) {

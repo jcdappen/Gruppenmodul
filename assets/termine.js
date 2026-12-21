@@ -26,7 +26,7 @@
     return data;
   }
 
-  // k: 'kinder' | 'jugend' | 'teens' | 'alle'
+  // k: 'kinder' | 'jugend' | 'teens' | 'senioren' | 'alle'
   function filtern(termine, k) {
     if (!k || k === 'alle') return termine;
     if (k === 'teens') return termine.filter(t => t.kalender === 'jugend' && t.teens);
