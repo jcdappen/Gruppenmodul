@@ -131,12 +131,13 @@
     .gruppe-desc {
       font-size: 0.9rem;
       color: var(--grau-mittel);
-      flex: 1;
+      margin-bottom: auto;
       display: -webkit-box;
       -webkit-line-clamp: 6;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    .gruppe-desc strong { color: var(--grau-dunkel); font-weight: 700; }
 
     .gruppe-tags {
       display: flex;
@@ -219,7 +220,17 @@
   <p id="laden">Wird geladen …</p>
 
   <script>
-    const BASE = 'https://jcdappen.github.io/Gruppenmodul';
+    // Vorschautext: **fett** als <strong>, [Text](url) nur als Text, alles andere escaped
+function teaserHtml(text) {
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return esc(text)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '$1')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const BASE = 'https://jcdappen.github.io/Gruppenmodul';
     const params = new URLSearchParams(location.search);
     const vParam = (params.get('v') || '').trim().toLowerCase();
 
@@ -319,7 +330,7 @@
         if (g.description) {
           const desc = document.createElement('p');
           desc.className = 'gruppe-desc';
-          desc.textContent = g.description;
+          desc.innerHTML = teaserHtml(g.description);
           body.appendChild(desc);
         }
 
