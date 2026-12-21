@@ -21,7 +21,7 @@ async function get(path) {
 
 const type = v => Array.isArray(v) ? `array(${v.length})` : v === null ? 'null' : typeof v;
 const short = v => JSON.stringify(v)?.slice(0, 300);
-const RAW = ['weekday', 'meetingTime', 'targetGroup', 'ageGroups', 'groupStatus', 'groupStatusId', 'campus', 'campusId'];
+const RAW = ['weekday', 'targetGroupId', 'ageGroupIds', 'groupCategoryId', 'meetingTime', 'targetGroup', 'ageGroups', 'groupStatus', 'groupStatusId', 'campus', 'campusId'];
 
 async function groupInfo(id) {
   const r = await get(`/groups/${id}`);
@@ -39,9 +39,9 @@ async function groupInfo(id) {
 }
 
 async function main() {
-  for (const id of [59, 8]) await groupInfo(id);
+  for (const id of (process.env.GROUP_IDS || '59,8,44,400').split(',')) await groupInfo(id);
 
-  for (const p of ['/groups/masterdata', '/masterdata', '/group/masterdata']) {
+  for (const p of ['/masterdata/groups', '/masterdata/group', '/groups/meta', '/groups/ageGroups', '/groups/targetGroups', '/group/types', '/groups/types']) {
     const r = await get(p);
     const d = r.body?.data ?? r.body;
     console.log(`\n=== ${p} → ${r.status}`, r.status < 300 ? 'Schlüssel: ' + short(Object.keys(d ?? {})) : '');
