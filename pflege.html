@@ -6,28 +6,30 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Pflege-Report Gruppenfinder</title>
 <style>
-  @font-face { font-family: 'GrotesqueSC'; src: url('assets/fonts/GrotesqueRegSC.ttf') format('truetype'); font-display: swap; }
-  @font-face { font-family: 'Gothic725'; src: url('assets/fonts/gothic725b.ttf') format('truetype'); font-weight: 700; font-display: swap; }
-  :root { --rot: #bb2232; --ink: #1c1a18; --mut: #625b52; --line: #ddd6cc; --bg: #f4f1ec; }
+  /* Styleguide 2026 (Entwurf), Schriften lokal */
+  @font-face { font-family: 'Archivo'; src: url('assets/fonts/Archivo-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: 'Archivo Expanded'; src: url('assets/fonts/ArchivoExpanded-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+  :root { --rot: #bb2232; --ink: #1f1a17; --mut: #6b625a; --line: #d6ccbf; --bg: #faf7f2; --sand: #efe8dc; }
   * { box-sizing: border-box; min-width: 0; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 'Archivo', Arial, Helvetica, sans-serif; }
   header { background: var(--rot); color: #fff; padding: 32px max(5vw, 16px); }
   main { padding: 24px max(5vw, 16px) 48px; max-width: 1100px; }
-  h1, h2 { font-family: 'GrotesqueSC', 'Arial Narrow', sans-serif; font-weight: normal; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 6px; line-height: 1.1; }
-  h1 { font-size: clamp(28px, 5vw, 44px); }
-  h2 { font-size: 22px; margin-top: 32px; }
-  h2 small { font: 700 14px system-ui, sans-serif; background: var(--ink); color: #fff; padding: 2px 8px; vertical-align: 3px; }
+  h1, h2 { font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; margin: 0 0 6px; line-height: 1.1; }
+  h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; text-transform: uppercase; }
+  h2 { font-size: 22px; font-weight: 700; margin-top: 32px; }
+  h2 small { font: 700 13px 'Archivo', Arial, sans-serif; background: var(--ink); color: #fff; padding: 2px 8px; border-radius: 6px; vertical-align: 3px; }
   .hint { color: var(--mut); margin: 0 0 10px; }
-  .ok { color: #3e6b2a; font-weight: 700; }
-  ul { list-style: none; padding: 0; margin: 0; background: #fff; border: 1px solid var(--line); }
+  .ok { color: #147067; font-weight: 700; }
+  ul { list-style: none; padding: 0; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
   li { padding: 10px 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
   li:first-child { border-top: 0; }
-  li a { color: var(--rot); font-family: 'Gothic725', system-ui, sans-serif; font-weight: 700; text-decoration: none; }
-  .tag { font-size: 13px; border: 1px solid var(--line); padding: 1px 6px; }
-  .x { font-size: 14px; color: var(--mut); }
+  li a { color: var(--rot); font-weight: 700; }
+  .tag { font-size: 13px; background: var(--sand); border-radius: 6px; padding: 1px 7px; }
+  .x { font-size: 15px; color: var(--mut); }
   .wrap { overflow-x: auto; }
-  table { border-collapse: collapse; background: #fff; width: 100%; }
-  th, td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; }
+  table { border-collapse: separate; border-spacing: 0; background: #fff; width: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 8px 12px; border-top: 1px solid var(--line); text-align: left; }
+  tr:first-child th { border-top: 0; }
   td.n { text-align: right; font-variant-numeric: tabular-nums; }
 </style>
 </head>
