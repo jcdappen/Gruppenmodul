@@ -280,9 +280,9 @@ function prepare(groups) {
     .filter(g => g.groupTypeId !== 5 && g.description && g.publicUrl && !g.settings?.isHidden)
     .map(g => {
       const tagsNorm = (g.tags || []).map(norm);
-      const typ = TYP_TAGS.angebot.some(t => tagsNorm.includes(t)) ? 'angebot'
-                : TYP_TAGS.mitarbeit.some(t => tagsNorm.includes(t)) ? 'mitarbeit'
-                : g.groupTypeId === TEAM_GROUP_TYPE ? 'mitarbeit' : 'angebot';
+      // Eine Gruppe kann Angebot UND Mitarbeit sein (beide Tags) und erscheint dann in beiden Ansichten
+      let typen = Object.keys(TYP_TAGS).filter(k => TYP_TAGS[k].some(t => tagsNorm.includes(t)));
+      if (!typen.length) typen = [g.groupTypeId === TEAM_GROUP_TYPE ? 'mitarbeit' : 'angebot'];
       // Nur selbst gehostete Bilder – keine Requests an church.tools aus dem Browser der Besucher
       const image = g.imageUrl && !/^https?:/i.test(g.imageUrl) ? g.imageUrl : null;
       return {
@@ -291,7 +291,7 @@ function prepare(groups) {
         description: g.description,
         url: g.publicUrl,
         image,
-        typ,
+        typen,
         tags: (g.tags || []).filter(t => !isSpecialTag(t)),
         meeting: g.meeting || {},
         bereiche: bereicheOf(g),
@@ -323,7 +323,7 @@ function prepare(groups) {
 
 function matches(g, { ignoreBereich = false, ignoreTyp = false } = {}) {
   const q = norm(state.q).split(/\s+/).filter(Boolean);
-  return (ignoreTyp || g.typ === state.typ)
+  return (ignoreTyp || g.typen.includes(state.typ))
     && (ignoreBereich || state.bereich === 'alle' || g.bereiche.includes(state.bereich))
     && [...state.tags].every(t => g.filterTags.includes(t))
     && q.every(w => g.haystack.includes(w));
@@ -357,7 +357,7 @@ function renderBereiche() {
 }
 
 function renderChips() {
-  const pool = gruppen.filter(g => g.typ === state.typ && (state.bereich === 'alle' || g.bereiche.includes(state.bereich)));
+  const pool = gruppen.filter(g => g.typen.includes(state.typ) && (state.bereich === 'alle' || g.bereiche.includes(state.bereich)));
   const tags = [...new Set([...pool.flatMap(g => g.filterTags), ...state.tags])].sort((a, b) => a.localeCompare(b, 'de'));
   $('chips').innerHTML = tags.map(t => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">${esc(t)}</button>`).join('')
     + (state.tags.size ? '<button class="reset" data-reset>Filter zurücksetzen</button>' : '');
@@ -365,7 +365,7 @@ function renderChips() {
 
 function renderGrid() {
   for (const typ of ['angebot', 'mitarbeit']) {
-    const n = gruppen.filter(g => g.typ === typ && matches(g, { ignoreTyp: true })).length;
+    const n = gruppen.filter(g => g.typen.includes(typ) && matches(g, { ignoreTyp: true })).length;
     $('n-' + typ).textContent = `(${n})`;
   }
 
@@ -438,12 +438,12 @@ function openGroup(id, anchor) {
       ${when ? `<div class="when">${esc(when)}</div>` : ''}
       <p>${esc(plain(m.description))}</p>
       ${m.tags.length ? `<div class="tags">${m.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
-      <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${m.typ === 'mitarbeit' ? 'Ich möchte mitarbeiten' : 'Kontakt aufnehmen / Anmelden'} →</a>
+      <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${!m.typen.includes('angebot') || (state.typ === 'mitarbeit' && m.typen.includes('mitarbeit')) ? 'Ich möchte mitarbeiten' : 'Kontakt aufnehmen / Anmelden'} →</a>
     </div>`;
   }).join('') : '';
 
   $('sheet-cta').href = g.url;
-  $('sheet-cta').textContent = g.typ === 'mitarbeit' ? 'Ich möchte mitarbeiten →' : 'Kontakt aufnehmen / Anmelden →';
+  $('sheet-cta').textContent = (!g.typen.includes('angebot') || (state.typ === 'mitarbeit' && g.typen.includes('mitarbeit'))) ? 'Ich möchte mitarbeiten →' : 'Kontakt aufnehmen / Anmelden →';
 
   history.replaceState(null, '', `${location.pathname}${location.search}#gruppe-${id}`);
 

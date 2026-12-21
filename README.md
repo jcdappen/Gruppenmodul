@@ -67,7 +67,7 @@ Alles, was Gäste im Gruppenfinder sehen, wird in ChurchTools gepflegt. Am näch
 | Was | Wo in ChurchTools |
 |---|---|
 | **Bereich** | Tag `Leben mit Gott`, `Leben in Transformation`, `Leben in Gemeinschaft` oder `Leben in der Welt` an die Gruppe (mehrere möglich). Ein Tag an einer übergeordneten Gruppe gilt für alle Untergruppen (z. B. einmal an „Hauskreise in der Konkordia“ für alle Hauskreise). Eigene Tags einer Gruppe haben Vorrang. Ohne Bereichs-Tag zählt die Gruppenstruktur: Gruppen unterhalb eines Visionsbereichs (Gruppentyp *Visionsbereich*) gehören zu diesem Bereich. |
-| **Dabei sein / Mitarbeiten** | Immer genau einer der Tags `Angebot` oder `Mitarbeit` an der Gruppe. Fehlt er, gilt: Gruppentyp *Teams / Dienste* → „Mitarbeiten“, alle anderen → „Dabei sein“. |
+| **Dabei sein / Mitarbeiten** | Tag `Angebot` und/oder `Mitarbeiten` (auch `Mitarbeit` wird erkannt). Mit beiden Tags erscheint die Gruppe in beiden Ansichten. Fehlt beides, gilt: Gruppentyp *Teams / Dienste* → „Mitarbeiten“, alle anderen → „Dabei sein“. |
 | **Für-wen-Filter** | Wo passend, höchstens zwei: `Einsteiger`, `Familie & Kinder`, `Jugend`, `Frauen`, `Männer`, `Senioren`. Jeder Tag wird automatisch zu einem Filter-Knopf, deshalb neue Tags nur nach Absprache. |
 | **Text** | Gruppenbeschreibung (Notiz). `**fett**`, Listen mit `- ` und Links `[Text](https://…)` werden dargestellt. |
 | **Bild** | Gruppenbild – wird beim Sync heruntergeladen und von hier aus ausgeliefert. |
