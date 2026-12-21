@@ -53,7 +53,7 @@ async function main() {
   console.log(`\n=== /calendars → ${cals.status}, ${list.length} Kalender`);
   for (const c of list) console.log(`  [${c.id}] ${c.name ?? c.nameTranslated} · public=${c.isPublic} · keys=${Object.keys(c).join(',')}`);
 
-  const pick = list.filter(c => [10, 3].includes(c.id));
+  const pick = list.filter(c => [33, 1].includes(c.id));
   const from = new Date().toISOString().slice(0, 10);
   const to = new Date(Date.now() + 182 * 864e5).toISOString().slice(0, 10);
   for (const c of pick) {
