@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T11:27:20.798Z",
+  "generatedAt": "2026-12-21T16:45:15.131Z",
   "groups": [
     {
       "id": 124,
@@ -999,29 +999,6 @@
       "childGroupIds": []
     },
     {
-      "id": 267,
-      "name": "JG Männer - JD",
-      "groupTypeId": 7,
-      "parentGroupIds": [
-        270
-      ],
-      "description": "**Warum**  \nGemeinsam Jesus ähnlicher werden – in kleinen Gemeinschaften von bis zu vier Personen. Raum für tiefe Beziehungen und ehrliche Gespräche über das Leben mit Jesus – geprägt von Vertrauen, Unterstützung und gemeinsamer Freude am Leben.\n\n**Was**  \nKleine, vertraute Gruppen in geschütztem Rahmen, die sich regelmäßig treffen, um gemeinsam im Glauben zu wachsen und einander zu begleiten.\n\n**Wie**  \n- Regelmäßige, verbindliche Treffen über zwei Jahre in geschlechtsspezifischen Gruppen oder als Ehepaargruppen  \n- Echte Freundschaften entwickeln, Alltag teilen, Vertrauen aufbauen  \n- Persönlich über Veränderung sprechen und einander begleiten  \n- Austausch über Jüngerschaftsplan und nächste Wachstumsschritte  \n- Konkretes, persönliches Gebet füreinander  \n- Geschützter Raum mit Diskretion und geteilter Verantwortung\n\n**Du kannst mitmachen**  \nDu hast Freude an kleinen Gruppen und bist bereit, dein Leben mit anderen zu teilen? Dann bist du genau richtig. Offenheit. Authentizität. Hier wachsen wir gemeinsam im Glauben – und lernen, wie wir für unsere Welt relevant sein können.",
-      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/267",
-      "imageUrl": null,
-      "tags": [],
-      "meeting": {
-        "weekday": null,
-        "time": "19:00",
-        "targetGroup": null,
-        "ageGroups": null
-      },
-      "settings": {
-        "isHidden": false,
-        "modules": []
-      },
-      "childGroupIds": []
-    },
-    {
       "id": 400,
       "name": "JG Männer - RW",
       "groupTypeId": 7,
@@ -1139,7 +1116,6 @@
       },
       "childGroupIds": [
         316,
-        267,
         400,
         288
       ]
