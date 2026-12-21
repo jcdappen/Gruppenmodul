@@ -67,16 +67,20 @@ function ortText(a) {
 function bildUrl(img) {
   if (!img) return null;
   if (typeof img === 'string') return img;
-  return img.fileUrl || img.imageUrl || img.url || img.options?.['quad-l']?.url || null;
+  // imageUrl liefert das Bild direkt; fileUrl ist ein Download mit unklarem Dateityp
+  return img.imageUrl || img.fileUrl || img.url || null;
 }
 
-async function downloadImage(id, url) {
+const EXT_NAME = { jpg: 'jpg', jpeg: 'jpg', png: 'png', webp: 'webp', gif: 'gif' };
+
+async function downloadImage(id, url, name) {
   const previous = () => fs.readdirSync(IMG_DIR).find(f => f.startsWith(`termin-${id}.`)) || null;
   try {
     const abs = url.startsWith('http') ? url : `${BASE_URL}${url}`;
     const res = await fetch(abs, { headers: { Authorization: `Login ${TOKEN}` } });
     if (!res.ok) return previous();
-    const ext = IMG_EXT[(res.headers.get('content-type') || '').split(';')[0].trim()];
+    const ext = IMG_EXT[(res.headers.get('content-type') || '').split(';')[0].trim()]
+      || EXT_NAME[String(name || '').split('.').pop().toLowerCase()];
     if (!ext) return previous();
     const buf  = Buffer.from(await res.arrayBuffer());
     const file = `termin-${id}.${ext}`;
@@ -121,7 +125,7 @@ async function main() {
       const titel = clean(b.title ?? b.caption);
       const untertitel = clean(b.subtitle) || null;
       const url = bildUrl(b.image);
-      const bild = url ? await downloadImage(b.id, url) : null;
+      const bild = url ? await downloadImage(b.id, url, b.image?.name) : null;
       if (bild) images.add(bild);
 
       termine.push({
