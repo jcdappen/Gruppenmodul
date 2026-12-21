@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:52:36.657Z",
+  "generatedAt": "2026-12-21T18:20:48.815Z",
   "groups": [
     {
       "id": 124,
@@ -378,7 +378,7 @@
         "Mitarbeiten"
       ],
       "meeting": {
-        "weekday": null,
+        "weekday": "Montag",
         "time": "15:30",
         "targetGroup": null,
         "ageGroups": null
@@ -484,7 +484,7 @@
       "imageUrl": "assets/images/group-337.jpg",
       "tags": [],
       "meeting": {
-        "weekday": null,
+        "weekday": "Samstag",
         "time": "09:30 Uhr",
         "targetGroup": null,
         "ageGroups": null
@@ -1657,7 +1657,7 @@
         "Leben in Gemeinschaft"
       ],
       "meeting": {
-        "weekday": null,
+        "weekday": "Mittwoch",
         "time": "09:30",
         "targetGroup": null,
         "ageGroups": null
@@ -1773,7 +1773,7 @@
       "imageUrl": null,
       "tags": [],
       "meeting": {
-        "weekday": null,
+        "weekday": "Samstag",
         "time": "15:00 Uhr",
         "targetGroup": null,
         "ageGroups": null
@@ -1815,7 +1815,7 @@
       "imageUrl": null,
       "tags": [],
       "meeting": {
-        "weekday": null,
+        "weekday": "Samstag",
         "time": "09:30",
         "targetGroup": null,
         "ageGroups": null
@@ -1977,7 +1977,7 @@
         "Leben in Gemeinschaft"
       ],
       "meeting": {
-        "weekday": null,
+        "weekday": "Dienstag",
         "time": "16:00",
         "targetGroup": null,
         "ageGroups": null
@@ -2056,7 +2056,7 @@
         "Mitarbeiten"
       ],
       "meeting": {
-        "weekday": null,
+        "weekday": "Sonntag",
         "time": "12:00 Uhr",
         "targetGroup": null,
         "ageGroups": null
@@ -2302,7 +2302,7 @@
         "Mitarbeiten"
       ],
       "meeting": {
-        "weekday": null,
+        "weekday": "Sonntag",
         "time": "09:00",
         "targetGroup": null,
         "ageGroups": null
