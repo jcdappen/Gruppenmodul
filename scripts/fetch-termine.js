@@ -23,10 +23,28 @@ const KALENDER = [
   { id: 10, key: 'kinder', name: 'Kinder', gruppeId: 8 },   // Konkordia Kids
   { id: 3,  key: 'jugend', name: 'Jugend', gruppeId: 26 },  // Jugend (mit Teens)
   { id: 33, key: 'senioren', name: 'Senioren', gruppeId: 291 }, // Konkordia Senioren
+  // Gemeinde-Veranstaltungen: keine feste Gruppe. Beginnt der Titel mit dem Namen einer Gruppe
+  // (z. B. „Alpha Jünger“, „Espresso & mehr…“), wird der Termin dieser Gruppe zugeordnet.
+  { id: 1,  key: 'gemeinde', name: 'Gemeinde', gruppeId: null },  // „Sonstige Veranstaltung“
 ];
-// Bewusst NICHT aufgenommen: „Sonstige Veranstaltung“ (1) mischt öffentliche Events mit internen
-// Treffen, Namen und Seelsorge-Terminen; „Intern“ (38), „Bandproben“ (5), „Vermietungen extern“ (19).
+// Nicht aufnehmen: „Intern“ (38), „Bandproben“ (5), „Vermietungen extern“ (19).
 const WOCHEN = 12;
+const { tagKey } = require('../assets/gruppen-logik.js');
+
+// Gruppen mit Beschreibung (also im Finder sichtbar), längster Name zuerst
+function gruppenNamen() {
+  try {
+    const { groups } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'gruppen.json'), 'utf8'));
+    return groups.filter(g => g.description && !g.settings?.isHidden)
+      .map(g => ({ id: g.id, key: tagKey(g.name) }))
+      .filter(g => g.key.length >= 4)
+      .sort((a, b) => b.key.length - a.key.length);
+  } catch { return []; }
+}
+function gruppeNachTitel(gruppen, titel) {
+  const t = tagKey(titel);
+  return gruppen.find(g => t === g.key || t.startsWith(g.key + ' '))?.id ?? null;
+}
 
 if (!TOKEN) {
   console.error('Fehler: CHURCHTOOLS_TOKEN ist nicht gesetzt.');
@@ -104,6 +122,7 @@ async function main() {
   const day = d => d.toISOString().slice(0, 10);
   const termine = [];
   const images = new Set();
+  const gruppen = gruppenNamen();
 
   for (const k of KALENDER) {
     let items = [];
@@ -131,7 +150,7 @@ async function main() {
       termine.push({
         id: `${b.id}-${start}`,
         kalender: k.key,
-        gruppeId: k.gruppeId,
+        gruppeId: k.gruppeId ?? gruppeNachTitel(gruppen, titel),
         titel,
         untertitel,
         start,
@@ -142,6 +161,7 @@ async function main() {
         bild: bild ? `assets/images/${bild}` : null,
         link: /^https?:\/\//.test(b.link || '') ? b.link : null,
         teens: /teen/i.test(`${titel} ${untertitel ?? ''}`),
+        serie: !!b.repeatId,
       });
     }
     console.log(`${k.name}: ${termine.filter(t => t.kalender === k.key).length} Termine`);
