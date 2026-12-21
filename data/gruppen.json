@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:45:15.131Z",
+  "generatedAt": "2026-12-21T16:52:36.657Z",
   "groups": [
     {
       "id": 124,
@@ -55,7 +55,10 @@
       "description": "Alpha ist eine Serie von rund zehn Treffen, die in entspannter Atmosphäre stattfinden.\n\nBei jedem der Treffen gibt es ein gemeinsames Essen, ein Thema und Gesprächsgruppen.\n\nDazu laden wir herzlich ein.\n\nStart ist ab der KW 4.  \nBitte gebe bei der Anmeldung die Wochentage und die Uhrzeit an, die für dich machbar sind.  \nVielen herzlichen Dank!\n\nDeine Gemeinde in der Konkordia Bühl",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/321",
       "imageUrl": "assets/images/group-321.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben mit Gott"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -97,7 +100,10 @@
       "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/394",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in der Welt"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -193,7 +199,10 @@
       "description": "**Warum**  \nWer zu uns kommt – ob zum ersten Mal oder schon lange dabei – soll sich wahrgenommen und willkommen fühlen. Ein herzlicher Empfang macht den Unterschied.\n\n**Was**  \nWir begrüßen Gäste und Gemeindemitglieder an Sonntagen und bei besonderen Veranstaltungen – persönlich, freundlich und mit offenen Augen für neue Gesichter.\n\n**Wie**  \n- Gebet vor dem Gottesdienst (9:30 Uhr, Gebetsraum)  \n- Begrüßung am Eingang von 9:45 bis 10:15 Uhr  \n- Erstbesucher werden ans Willkommensteam weitergeleitet  \n- Kein extra Meeting – alle Infos kommen per E-Mail\n\n**Du kannst mitmachen**  \nDu begegnest anderen gern offen und herzlich? Dann bist du genau richtig. Ein warmes Auftreten und deine Persönlichkeit – das ist alles, was du brauchst.\n\n[Detalierte Beschreibung](https://raw.githubusercontent.com/jcdappen/Gruppenmodul/main/assets/images/Begruessungsdienst.jpeg)\n\n\"Gruppenbild: KI-generiert mit Leonardo.ai, CC BY 4.0\"",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/59",
       "imageUrl": "assets/images/group-59.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -283,7 +292,10 @@
       "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/308",
       "imageUrl": "assets/images/group-308.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben mit Gott"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -307,7 +319,10 @@
       "description": "**Warum**  \nAnsprechende Räume, in denen sich Gemeinde, Freunde und Gäste willkommen und wohl fühlen. Wir schaffen eine einladende Atmosphäre, die zum Verweilen einlädt und unseren Glauben visuell erlebbar macht.\n\n**Was**  \nWir gestalten die Gemeinderäume kreativ – jahreszeitlich und anlassbezogen.\n\n**Wie**  \n- Jahreszeitliche Dekoration der Gemeinderäume  \n- Festliche Gestaltung zu besonderen Anlässen  \n- Entwicklung von Dekorationskonzepten  \n- Gestaltung von Blumenarrangements  \n- Instandhaltung und Pflege des Dekomaterials  \n- Das Team koordiniert sich eigenverantwortlich nach Bedarf\n\n**Du kannst mitmachen**  \nDu hast ein Gespür für Ästhetik und Freude am kreativen Gestalten? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Du zauberst anderen durch Kleinigkeiten ein Lächeln aufs Gesicht und bringst dich mit deiner Persönlichkeit und Kreativität ein.\n\n[Detaillierte beschreibung]([Flyer ansehen](https://raw.githubusercontent.com/jcdappen/Gruppenmodul/main/assets/images/Dekoteam.jpeg))",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/98",
       "imageUrl": "assets/images/group-98.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -330,7 +345,10 @@
       "description": "In dieser Gruppe erarbeitest du anhand des Workbooks selbständig deine persönliche Lebensregel – anhand der neun geistlichen Praktiken (Sabbat, Stille & Einsamkeit, Gebet, Fasten, Bibel lesen, Gemeinschaft, Großzügigkeit, Dienst, Zeugnis).\n\nDas Workbook führt dich Schritt für Schritt durch Reflexion, Standortbestimmung und die Formulierung deiner eigenen Praxis.\n\n[Workbook (PDF)](https://storage1.snappages.site/S74RKH/assets/files/WorkbookLebensregel_FINAL_PDF.pdf): \n\nAlternativ gibt es eine KI-gestützte Variante zum Erstellen der Lebensregel: [LINK](https://www.gemeinde-konkordia.de/konrad)\n\nEinen gedruckten Ausdruck des Workbooks kannst du im Büro bestellen (3 €). Einfach eine Mail an office@gemeinde-konkordia.de mit Betreff „Bestellung Ausdruck Workbook Lebensregel\".\n\nBei Fragen gerne bei deinem Leiter melden.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/305",
       "imageUrl": "assets/images/group-305.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben mit Gott"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -354,7 +372,11 @@
       "description": "**Warum**  \nMenschen unterschiedlicher Herkunft sollen sich willkommen fühlen, voneinander lernen und gemeinsam wachsen. Wir bauen Brücken zwischen Geflüchteten, Immigranten und Einheimischen – durch persönliche Begegnungen und praktische Unterstützung.\n\n**Was**  \nUnser Café ist ein Begegnungsort – mit Bewirtung, Hausaufgabenhilfe und Aktivitäten, die Integration und Gemeinschaft fördern.\n\n**Wie**  \n- Café-Bewirtung mit Kaffee, Tee und Kuchen an Montagnachmittagen  \n- Hausaufgabenbetreuung und Angebote für Kinder und Jugendliche  \n- Organisation von Begegnungsaktivitäten  \n- Unterstützung bei Beschaffung und Vorbereitung  \n- Das Team koordiniert sich eigenverantwortlich\n\n**Du kannst mitmachen**  \nDu bist weltoffen, interessierst dich für andere Kulturen und lernst gerne neue Menschen ohne Vorurteile kennen? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Freude an Gemeinschaft – ob beim Bewirten, beim Unterstützen von Kindern oder beim Gestalten von Begegnungen.\n\n[detaillierte beschreibung]([Flyer ansehen](https://raw.githubusercontent.com/jcdappen/Gruppenmodul/main/assets/images/espresso.jpeg))",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/64",
       "imageUrl": "assets/images/group-64.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in der Welt",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": "15:30",
@@ -378,7 +400,10 @@
       "description": "**Warum**  \nMenschen in unserer Region und unserem persönlichen Umfeld mit Gott in Kontakt bringen – mit der lebensverändernden Botschaft von Jesus Christus. Wir wollen eine einladende Gemeinde sein, die Brücken baut, Vorurteile abbaut und authentische Begegnungen ermöglicht, durch die Menschen Gottes Liebe erfahren.\n\n**Was**  \nWir schaffen Plattformen, finden kreative Wege und begegnen Menschen auch außerhalb der Gemeinde – um ihnen Gottes Liebe und seinen Rettungsplan verständlich und liebevoll zu vermitteln. Als Team beten wir, dass Gott sein Reich in unserer Region baut.\n\n**Wie**  \n- Organisation und Durchführung von evangelistischen Veranstaltungen und Straßeneinsätzen  \n- Niederschwellige, attraktive Angebote für Menschen ohne Gemeindehintergrund  \n- Sichtbar sein und der Stadt dienen  \n- Plattformen für persönliche Gespräche und Gebet schaffen  \n- Entwicklung neuer Konzepte zur Evangelisation  \n- Das Team koordiniert sich eigenverantwortlich nach Bedarf\n\n**Du kannst mitmachen**  \nDu hast Leidenschaft für Jesus und Liebe zu Menschen? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Du begegnest Menschen, die nicht an Gott glauben, ohne Verurteilung – sondern mit der Liebe Gottes. Offen, authentisch, empathisch.\n\n[detaillierte beschreibung]((https://raw.githubusercontent.com/jcdappen/Gruppenmodul/main/assets/images/evteam.jpeg))",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/88",
       "imageUrl": "assets/images/group-88.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in der Welt",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -430,7 +455,11 @@
       "description": "**Warum**  \nFrauen jeden Alters einen Ort bieten, an dem sie sich verstanden, unterstützt und ermutigt fühlen – und ihre von Gott gegebene Identität entdecken, ihre Gaben entfalten und ihre Beziehung zu Gott vertiefen können.\n\n**Was**  \nWir schaffen Begegnungsräume, in denen Frauen Glaubenserfahrungen teilen, gemeinsam wachsen und einander im Alltag stärken.\n\n**Wie**  \n- Regelmäßige Frauenfrühstücke und Treffen  \n- Einfühlsames Zuhören und Begleiten anderer Frauen  \n- Planung und Organisation von Veranstaltungen  \n- Das Team trifft sich regelmäßig und koordiniert sich eigenverantwortlich\n\n**Du kannst mitmachen**  \nDu bist eine Frau und hast Freude daran, andere Frauen zu ermutigen und Gemeinschaft mit ihnen zu verbringen? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Ein Herz für Frauen, Einfühlungsvermögen, Offenheit und deine besonderen Talente.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/82",
       "imageUrl": "assets/images/group-82.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -521,7 +550,10 @@
       "description": "**Warum**  \nGemeinschaft fördern und Raum schaffen, in dem Menschen nach dem Gottesdienst einander näher kennenlernen können.\n\n**Was**  \nWir bewirten nach dem Gottesdienst mit Kaffee, Tee, Kakao und Kaltgetränken – als Dienst an der Gemeinschaft.\n\n**Wie**  \n- Ausschenken von Getränken nach dem Gottesdienst  \n- Für Nachschub sorgen und Café-Bar ausstatten  \n- Abwaschen und Wegräumen aller Gläser und Tassen  \n- Aufräumen und Ordnung herstellen nach dem Dienst  \n- Das Team dient im Wechsel nach Dienstplan\n\n**Du kannst mitmachen**  \nDu bist gerne aktiv, hast Freude an klar definierten Aufgaben und führst gerne Smalltalk? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Gastfreundschaft, ein offenes Wesen und Zuverlässigkeit – damit Menschen nach dem Gottesdienst ins Gespräch kommen.\n\n[Detaillierte Beschreibung](https://raw.githubusercontent.com/jcdappen/Gruppenmodul/main/assets/images/gast.jpeg)",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/56",
       "imageUrl": "assets/images/group-56.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -572,7 +604,11 @@
       "description": "**Warum**  \nGeistliche Unterstützung für Gottesdienste und Menschen. Gottes Stimme hören und seinen Plan für die Kirche und unsere Stadt erfahren – denn wo zwei oder drei in seinem Namen versammelt sind, ist er mitten unter ihnen.\n\n**Was**  \nWir beten Fürbitten für Gottesdienste und die Gemeinde – und stehen für persönliches Gebet für Menschen mit Anliegen zur Verfügung.\n\n**Wie**  \n- Gebet vor und während der Gottesdienste  \n- Ansprechbarkeit für persönliche Gebetsanliegen  \n- Vertraulicher und einfühlsamer Umgang mit Anliegen  \n- Regelmäßige Gebetstreffen für die Gemeinde  \n- Fürbitte für Gemeindeleitung und Teams  \n- Das Team koordiniert sich eigenverantwortlich nach Bedarf\n\n**Du kannst mitmachen**  \nDu bist im Glauben verwurzelt, betest gerne und hörst auf Gottes Wirken? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Aufmerksames Zuhören, Mitgefühl, Vertraulichkeit und geistliche Reife.\n\n[Detaillierte Beschreibung](https://raw.githubusercontent.com/jcdappen/Gruppenmodul/main/assets/images/gebet.jpeg)",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/62",
       "imageUrl": "assets/images/group-62.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben mit Gott",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -640,7 +676,10 @@
       "description": "**Warum**  \nMenschen einen Raum bieten, den christlichen Glauben kennenzulernen – ohne Druck, mit offenen Fragen und ehrlichen Gesprächen. Brücken bauen für Kirchenfremde und Suchende, damit sie Jesus und wertvolle Gemeinschaft in entspannter Atmosphäre entdecken können.\n\n**Was**  \nWir organisieren und führen Glaubenskurse durch (Gott & die Welt Kurs und Alphakurs) – mit Essen, Input und Diskussion für Interessierte und Suchende. Und wir beten für die Teilnehmer.\n\n**Wie**  \n- Einmal jährlich: „Gott & die Welt Kurs\" (4 Abende + 1 Samstag) als Einstieg, danach Alphakurs (12 Abende + 1 Samstag)  \n- Vorbereitung und Kochen gemeinsamer Mahlzeiten  \n- Themenimpulse per Video (Alpha) oder Powerpoint (Gott & die Welt)  \n- Leitung der Abende und Moderation der Diskussionen  \n- Persönliche Gespräche führen und Kontakte knüpfen  \n- Das Team bereitet sich gemeinsam vor, betet und dient während der Kurswochen\n\n**Du kannst mitmachen**  \nDu hast Freude an Begegnungen mit suchenden Menschen und führst gerne Gespräche? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Offenheit für Fragen, Geduld, Empathie und Gastfreundschaft – ohne Vorurteile.\n\n[Detaillierte Beschreibung](https://raw.githubusercontent.com/jcdappen/Gruppenmodul/main/assets/images/alpha.jpeg)",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/370",
       "imageUrl": "assets/images/group-370.jpg",
-      "tags": [],
+      "tags": [
+        "Leben mit Gott",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -687,7 +726,10 @@
       "description": "**Was Christen glauben**\n\nEin Seminar der Gemeinde in der Konkordia\n\nFRAGEN SIE SICH\n\nWo komme ich her?  \nWozu lebe ich?  \nWas passiert mit mir nach dem Tod?  \nGibt es Gott – und wenn ja, wie kann ich ihn kennen lernen und mit ihm leben?  \nWie kann ich ein gelingendes Leben führen?",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/115",
       "imageUrl": "assets/images/group-115.png",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben mit Gott"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -794,7 +836,10 @@
       "description": "**Warum**  \nTiefe Gemeinschaft und geistliches Wachstum fördern – wo Beziehungen entstehen und Glauben geteilt und kennengelernt wird. Einen Ort schaffen, an dem Menschen sich öffnen, authentisch sein dürfen und im Alltag gegenseitige Unterstützung erfahren.\n\n**Was**  \nTreffen in kleineren Gruppen mit Gemeinschaft, Gebet, Austausch und Impulsen in familiärer Atmosphäre – um gemeinsam im Glauben zu wachsen und für die Welt Salz und Licht zu sein.\n\n**Wie**  \n- Regelmäßige Treffen in privatem Rahmen (meist zu Hause)  \n- Gemeinsames Bibelstudium und Austausch über Glaubensfragen  \n- Gegenseitige Unterstützung und Gebet füreinander  \n- Praktische Hilfe im Alltag und ehrliche Gespräche über Veränderung  \n- Gemeinsam als Gruppe Salz & Licht in unserer Umgebung sein  \n- Essen und Gemeinschaft genießen\n\n**Du kannst mitmachen**  \nDu hast Freude an kleinen Gruppen und bist bereit, dein Leben mit anderen zu teilen? Dann bist du genau richtig. Offenheit. Authentizität. Menschen dürfen hier den Glauben kennenlernen – und gemeinsam wachsen wir im Glauben.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/361",
       "imageUrl": "assets/images/group-361.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -817,7 +862,10 @@
       "description": "**Warum**  \nTiefe Gemeinschaft und geistliches Wachstum fördern – wo Beziehungen entstehen und Glauben geteilt und kennengelernt wird. Einen Ort schaffen, an dem Menschen sich öffnen, authentisch sein dürfen und im Alltag gegenseitige Unterstützung erfahren.\n\n**Was**  \nTreffen in kleineren Gruppen mit Gemeinschaft, Gebet, Austausch und Impulsen in familiärer Atmosphäre – um gemeinsam im Glauben zu wachsen und für die Welt Salz und Licht zu sein.\n\n**Wie**  \n- Regelmäßige Treffen in privatem Rahmen (meist zu Hause)  \n- Gemeinsames Bibelstudium und Austausch über Glaubensfragen  \n- Gegenseitige Unterstützung und Gebet füreinander  \n- Praktische Hilfe im Alltag und ehrliche Gespräche über Veränderung  \n- Gemeinsam als Gruppe Salz & Licht in unserer Umgebung sein  \n- Essen und Gemeinschaft genießen\n\n**Du kannst mitmachen**  \nDu hast Freude an kleinen Gruppen und bist bereit, dein Leben mit anderen zu teilen? Dann bist du genau richtig. Offenheit. Authentizität. Menschen dürfen hier den Glauben kennenlernen – und gemeinsam wachsen wir im Glauben.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/167",
       "imageUrl": "assets/images/group-167.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -840,7 +888,10 @@
       "description": "**Warum**  \nTiefe Gemeinschaft und geistliches Wachstum fördern – wo Beziehungen entstehen und Glauben geteilt und kennengelernt wird. Einen Ort schaffen, an dem Menschen sich öffnen, authentisch sein dürfen und im Alltag gegenseitige Unterstützung erfahren.\n\n**Was**  \nTreffen in kleineren Gruppen mit Gemeinschaft, Gebet, Austausch und Impulsen in familiärer Atmosphäre – um gemeinsam im Glauben zu wachsen und für die Welt Salz und Licht zu sein.\n\n**Wie**  \n- Regelmäßige Treffen in privatem Rahmen (meist zu Hause)  \n- Gemeinsames Bibelstudium und Austausch über Glaubensfragen  \n- Gegenseitige Unterstützung und Gebet füreinander  \n- Praktische Hilfe im Alltag und ehrliche Gespräche über Veränderung  \n- Gemeinsam als Gruppe Salz & Licht in unserer Umgebung sein  \n- Essen und Gemeinschaft genießen\n\n**Du kannst mitmachen**  \nDu hast Freude an kleinen Gruppen und bist bereit, dein Leben mit anderen zu teilen? Dann bist du genau richtig. Offenheit. Authentizität. Menschen dürfen hier den Glauben kennenlernen – und gemeinsam wachsen wir im Glauben.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/358",
       "imageUrl": "assets/images/group-358.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -863,7 +914,10 @@
       "description": "**Warum**  \nTiefe Gemeinschaft und geistliches Wachstum fördern – wo Beziehungen entstehen und Glauben geteilt und kennengelernt wird. Einen Ort schaffen, an dem Menschen sich öffnen, authentisch sein dürfen und im Alltag gegenseitige Unterstützung erfahren.\n\n**Was**  \nTreffen in kleineren Gruppen mit Gemeinschaft, Gebet, Austausch und Impulsen in familiärer Atmosphäre – um gemeinsam im Glauben zu wachsen und für die Welt Salz und Licht zu sein.\n\n**Wie**  \n- Regelmäßige Treffen in privatem Rahmen (meist zu Hause)  \n- Gemeinsames Bibelstudium und Austausch über Glaubensfragen  \n- Gegenseitige Unterstützung und Gebet füreinander  \n- Praktische Hilfe im Alltag und ehrliche Gespräche über Veränderung  \n- Gemeinsam als Gruppe Salz & Licht in unserer Umgebung sein  \n- Essen und Gemeinschaft genießen\n\n**Du kannst mitmachen**  \nDu hast Freude an kleinen Gruppen und bist bereit, dein Leben mit anderen zu teilen? Dann bist du genau richtig. Offenheit. Authentizität. Menschen dürfen hier den Glauben kennenlernen – und gemeinsam wachsen wir im Glauben.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/364",
       "imageUrl": "assets/images/group-364.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -886,7 +940,10 @@
       "description": "Gib einfach Stichwörter ein und dann bekommst du passende Kleingruppen vorgeschlagen.\n\nMit einem Klick auf \"Jetzt Anmelden\" kannst du den Leiter kontaktieren. Daraufhin bekommst eine E-Mail in der du die Anmeldung bestätigen musst. Bitte sieh auch in deinem Spam-Ordner nach. Der Leiter wird sich dann bei dir melden.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/95",
       "imageUrl": "assets/images/group-95.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -916,7 +973,10 @@
       "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/299",
       "imageUrl": "assets/images/group-299.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben mit Gott"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -939,7 +999,10 @@
       "description": "**Warum**  \nAnsprechende Räume, in denen sich die Gemeinde, Freunde und Gäste wohl fühlen. Das Gemeindeleben läuft sicher, reibungslos und ordentlich.\n\n**Was**  \nWir halten die gemieteten Gemeinderäumlichkeiten instand – als Dienst an der Gemeinschaft.\n\n**Wie**  \n- Identifikation von Instandhaltungsarbeiten, die nicht in der Verantwortung des Vermieters liegen  \n- Reparatur- und Renovierungsarbeiten  \n- Unterstützung bei Umbauarbeiten  \n- Koordination von Entsorgung und Entrümplungstagen  \n- Das Team koordiniert sich eigenverantwortlich nach Bedarf\n\n**Du kannst mitmachen**  \nDu bringst etwas handwerkliches Geschick mit und gehst verantwortungsvoll mit fremdem Eigentum um? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Freude an Gemeinschaft und dass du dich mit deiner Persönlichkeit einbringst.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/294",
       "imageUrl": "assets/images/group-294.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -985,7 +1048,10 @@
       "description": "**Warum**  \nGemeinsam Jesus ähnlicher werden – in kleinen Gemeinschaften von bis zu vier Personen. Raum für tiefe Beziehungen und ehrliche Gespräche über das Leben mit Jesus – geprägt von Vertrauen, Unterstützung und gemeinsamer Freude am Leben.\n\n**Was**  \nKleine, vertraute Gruppen in geschütztem Rahmen, die sich regelmäßig treffen, um gemeinsam im Glauben zu wachsen und einander zu begleiten.\n\n**Wie**  \n- Regelmäßige, verbindliche Treffen über zwei Jahre in geschlechtsspezifischen Gruppen oder als Ehepaargruppen  \n- Echte Freundschaften entwickeln, Alltag teilen, Vertrauen aufbauen  \n- Persönlich über Veränderung sprechen und einander begleiten  \n- Austausch über Jüngerschaftsplan und nächste Wachstumsschritte  \n- Konkretes, persönliches Gebet füreinander  \n- Geschützter Raum mit Diskretion und geteilter Verantwortung\n\n**Du kannst mitmachen**  \nDu hast Freude an kleinen Gruppen und bist bereit, dein Leben mit anderen zu teilen? Dann bist du genau richtig. Offenheit. Authentizität. Hier wachsen wir gemeinsam im Glauben – und lernen, wie wir für unsere Welt relevant sein können.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/316",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Transformation"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1008,7 +1074,10 @@
       "description": "**Warum**  \nGemeinsam Jesus ähnlicher werden – in kleinen Gemeinschaften von bis zu vier Personen. Raum für tiefe Beziehungen und ehrliche Gespräche über das Leben mit Jesus – geprägt von Vertrauen, Unterstützung und gemeinsamer Freude am Leben.\n\n**Was**  \nKleine, vertraute Gruppen in geschütztem Rahmen, die sich regelmäßig treffen, um gemeinsam im Glauben zu wachsen und einander zu begleiten.\n\n**Wie**  \n- Regelmäßige, verbindliche Treffen über zwei Jahre in geschlechtsspezifischen Gruppen oder als Ehepaargruppen  \n- Echte Freundschaften entwickeln, Alltag teilen, Vertrauen aufbauen  \n- Persönlich über Veränderung sprechen und einander begleiten  \n- Austausch über Jüngerschaftsplan und nächste Wachstumsschritte  \n- Konkretes, persönliches Gebet füreinander  \n- Geschützter Raum mit Diskretion und geteilter Verantwortung\n\n**Du kannst mitmachen**  \nDu hast Freude an kleinen Gruppen und bist bereit, dein Leben mit anderen zu teilen? Dann bist du genau richtig. Offenheit. Authentizität. Hier wachsen wir gemeinsam im Glauben – und lernen, wie wir für unsere Welt relevant sein können.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/400",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Transformation"
+      ],
       "meeting": {
         "weekday": null,
         "time": "19:00",
@@ -1031,7 +1100,10 @@
       "description": "**Warum**  \nGemeinsam Jesus ähnlicher werden – in kleinen Gemeinschaften von bis zu vier Personen. Raum für tiefe Beziehungen und ehrliche Gespräche über das Leben mit Jesus – geprägt von Vertrauen, Unterstützung und gemeinsamer Freude am Leben.\n\n**Was**  \nKleine, vertraute Gruppen in geschütztem Rahmen, die sich regelmäßig treffen, um gemeinsam im Glauben zu wachsen und einander zu begleiten.\n\n**Wie**  \n- Regelmäßige, verbindliche Treffen über zwei Jahre in geschlechtsspezifischen Gruppen oder als Ehepaargruppen  \n- Echte Freundschaften entwickeln, Alltag teilen, Vertrauen aufbauen  \n- Persönlich über Veränderung sprechen und einander begleiten  \n- Austausch über Jüngerschaftsplan und nächste Wachstumsschritte  \n- Konkretes, persönliches Gebet füreinander  \n- Geschützter Raum mit Diskretion und geteilter Verantwortung\n\n**Du kannst mitmachen**  \nDu hast Freude an kleinen Gruppen und bist bereit, dein Leben mit anderen zu teilen? Dann bist du genau richtig. Offenheit. Authentizität. Hier wachsen wir gemeinsam im Glauben – und lernen, wie wir für unsere Welt relevant sein können.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/288",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Transformation"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1054,7 +1126,11 @@
       "description": "**Warum**  \nJugendlichen einen Ort bieten, an dem sie in ihrer Persönlichkeit wachsen, ihren Glauben entdecken und sich angenommen fühlen. Die nächste Generation soll Jesus kennenlernen, im Glauben gefestigt werden und einzigartige Gaben entdecken.\n\n**Was**  \nWir schaffen Räume, in denen junge Menschen Gemeinschaft erleben und gemeinsam nach Antworten auf ihre Lebensfragen suchen.\n\n**Wie**  \n- Regelmäßige Jugendabende und -gottesdienste mit Worship, Input und Austausch  \n- Kleingruppen für Vertiefung und Beziehungsaufbau  \n- Organisation von Freizeiten und Aktionen  \n- Emotionale und geistliche Begleitung Jugendlicher  \n- Das Team trifft sich regelmäßig nach festem Terminplan\n\n**Du kannst mitmachen**  \nDu hast ein Herz für Jugendliche und nimmst ihre Fragen ernst? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Authentizität, Vorbildfunktion im Glauben, Geduld und ein erweitertes Führungszeugnis.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/26",
       "imageUrl": "assets/images/group-26.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1079,7 +1155,10 @@
       "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/311",
       "imageUrl": "assets/images/group-311.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Transformation",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1103,7 +1182,9 @@
       "description": "# Jüngerschaftsgruppen\n\n## Warum\n\n- Gemeinsam Jesus ähnlicher werden in kleinen Gemeinschaften von bis zu 4 Personen.  \n- Raum für tiefe Beziehungen und ehrliche Gespräche über das Leben mit Jesus – geprägt von Vertrauen, Unterstützung und gemeinsamer Freude am Leben.\n\n\n## Wie\n\n- Regelmäßige verbindliche Treffen über zwei Jahre in geschlechtsspezifischen Gruppen oder als Ehepaargruppen  \n- Leben in Gemeinschaft: Echte Freundschaften entwickeln, Alltag teilen, Vertrauen aufbauen  \n- Leben in Transformation: Persönlich über Veränderung sprechen, einander begleiten, Jesus ähnlicher werden  \n- Jüngerschaftsfragen reflektieren: Beziehung zu Gott, zu Mitmenschen, zu mir selbst  \n- Gemeinsames Essen  \n- Austausch über persönlichen Jüngerschaftsplan und nächste Wachstumsschritte  \n- Konkretes und persönliches Gebet füreinander  \n- Geschützter Raum mit Diskretion und geteilter Verantwortung\n\n## Was\n\n- Kleine, vertraute Gruppen (bis zu 4 Personen plus Leitung) in geschütztem Rahmen, die sich regelmäßig treffen, um gemeinsam im Glauben zu wachsen und einander zu begleiten.\n\n## Du hast Lust mitzumachen?\n\nSchön wäre, wenn Du Freude an kleinen Gruppen hast und bereit bist, dein Leben mit anderen zu teilen. Was uns besonders am Herzen liegt: Offenheit. Authentizität. Menschen dürfen hier den Glauben kennenlernen. Gemeinsam wachsen wir im Glauben. Und lernen, wie wir für unsere Welt relevant sein können.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/270",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Leben in Transformation"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1244,7 +1325,11 @@
       "description": "**Warum**  \nKindern zeigen, dass sie ein Geschenk Gottes und unendlich geliebt sind – und einen Raum schaffen, in dem sie Gott kennenlernen, Jesus erleben und wertvolle Beziehungen aufbauen können.\n\n**Was**  \nWir gestalten altersgerechte Programme mit biblischen Geschichten, Liedern, Spielen und Kreativem – und beten für die Kinder und Gruppen.\n\n**Wie**  \n- Vorbereitung und Durchführung von sonntäglichen Kindergottesdiensten  \n- Drei altersentsprechende Gruppen: Kindergarten, Grundschule, weiterführende Schule  \n- Christliche Themen und Werte altersgerecht vermitteln  \n- Liebevolle, einladende und sichere Atmosphäre schaffen  \n- Das Team dient im Wechsel nach Dienstplan\n\n**Du kannst mitmachen**  \nDu gehst respekt- und liebevoll mit Kindern um und bringst Kreativität, Geduld und Zuverlässigkeit mit? Dann bist du genau richtig. Ein erweitertes Führungszeugnis ist erforderlich.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/8",
       "imageUrl": "assets/images/group-8.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1297,7 +1382,10 @@
       "description": "**Warum**  \nSenioren als wertvollen und geschätzten Teil der Gemeinde erleben lassen – ihnen Wertschätzung vermitteln, ihre Lebenserfahrung würdigen und sie im Glauben stärken.\n\n**Was**  \nWir organisieren das monatliche „gott & die Welt Café\" – als Ort der Begegnung, des Austauschs und der Ermutigung für die ältere Generation.\n\n**Wie**  \n- Monatliche Gestaltung des „gott & die Welt Café\"  \n- Liebevolle Bewirtung mit Kaffee, Kuchen und gemütlicher Atmosphäre  \n- Thematische Impulse und Andachten  \n- Gemeinsames Singen von bekannten Liedern  \n- Zeit für Gespräche und persönliche Begegnungen  \n- Das Team trifft sich monatlich nach festem Terminplan\n\n**Du kannst mitmachen**  \nDu hast ein Herz für die ältere Generation und begegnest ihr mit Wertschätzung? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Geduld, Einfühlungsvermögen, ein offenes Ohr und Zeit für Gespräche.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/291",
       "imageUrl": "assets/images/group-291.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1364,7 +1452,10 @@
       "description": "Gott ist ein Gott der Gegenwart. Wie er dich findet, so nimmt und empfängt er dich, nicht als das, was du gewesen, sondern als das, was du jetzt bist.  \n(Meister Eckehart)\n\nHerzliche Einladung zum kontemplativen Gebet!\n\nWir bieten dieses Jahr 2 Termine (zum Üben und Kennenlernen) in der Gutenbergstraße 3 in Rastatt an.   \nJede/r ist herzlich willkommen!  \n[Nähere Details sind im Flyer aufgeführt.](https://freikirche-und-exerzitien.de/wp-content/uploads/2026/01/2026-Flyer-kontemplative-Gebete.docx)",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/345",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben mit Gott"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1535,7 +1626,10 @@
       "description": "**Warum**  \nGott durch Musik die Ehre geben und Menschen helfen, ihn im Gottesdienst anzubeten und zu erleben. Musik, die verbindet – mit Gott, mit Menschen und unserer Stadt.\n\n**Was**  \nWir gestalten die Gottesdienste musikalisch mit modernen und traditionellen Lobpreisliedern – und veranstalten Lobpreisabende.\n\n**Wie**  \n- Regelmäßige Proben zur Vorbereitung der Gottesdienste (gewöhnlich donnerstagabends)  \n- Musikalische Leitung während der Worship-Zeit  \n- Auswahl passender Lobpreislieder in Abstimmung mit dem Lobpreisleiter  \n- Technische Vorbereitung und Soundcheck  \n- Gemeinsames Gebet vor den Gottesdiensten\n\n**Du kannst mitmachen**  \nDu hast eine schöne Stimme oder spielst ein Instrument? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Du liebst es, Gott durch Musik zu loben, bist zuverlässig bei Proben und Gottesdiensten und bringst dich mit deiner musikalischen Persönlichkeit ein.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/9",
       "imageUrl": "assets/images/group-9.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1558,7 +1652,10 @@
       "description": "Bei einer Mama daheim genießen wir im Mutter-Kind-Kreis die Gemeinschaft mit anderen Müttern.  \nWir trinken Kaffee, reden, spielen und hören jeweils einen kurzen christlichen Impuls, der uns als Mamas ermutigt und weiter hilft.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/44",
       "imageUrl": "assets/images/group-44.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft"
+      ],
       "meeting": {
         "weekday": null,
         "time": "09:30",
@@ -1761,7 +1858,10 @@
       "description": "**Warum**  \nGottesdienste für alle Besucher – langjährige Mitglieder wie neue Gäste – gut verständlich und einladend gestalten. Eine Atmosphäre schaffen, in der sich jeder willkommen und orientiert fühlt und Gott begegnen kann.\n\n**Was**  \nWir führen durch den Gottesdienst – mit Begrüßung, Ankündigungen und Überleitungen zwischen den Programmpunkten.\n\n**Wie**  \n- Herzliche und einfühlsame Begrüßung aller Gottesdienstbesucher  \n- Klare Ansagen und Vorstellung des Programms  \n- Persönliche Überleitungen zwischen Lobpreis, Predigt und anderen Elementen  \n- Schaffung verbindender Momente (z. B. gegenseitige Begrüßung)  \n- Verabschiedung und Ausblick  \n- Das Team dient im Wechsel nach Dienstplan\n\n**Du kannst mitmachen**  \nDu stehst gerne auf der Bühne und sprichst vor Menschen? Dann bist du genau richtig. Was uns besonders am Herzen liegt: natürliche und freundliche Ausstrahlung, Gespür für verschiedene Zielgruppen und Spontaneität.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/129",
       "imageUrl": "assets/images/group-129.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1873,7 +1973,9 @@
       "description": "Dir sind Deine nicht christlichen Freunde und Deine Familie sehr wichtig, und Du möchtest gerne regelmäßig für sie beten? Komm zu uns, wir beten gemeinsam für unsere Freunde und Familien. Natürlich bewahren wir Stillschweigen über das wofür wir beten.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/158",
       "imageUrl": "assets/images/group-158.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft"
+      ],
       "meeting": {
         "weekday": null,
         "time": "16:00",
@@ -1896,7 +1998,10 @@
       "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/6",
       "imageUrl": "assets/images/group-6.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1919,7 +2024,10 @@
       "description": "**Warum**  \nRäumlichkeiten schaffen, die sauber, ordentlich und einladend sind – ein Ort, an dem sich Menschen wohlfühlen und gerne Zeit verbringen. Durch Sauberkeit eine Atmosphäre schaffen, die Wertschätzung ausdrückt.\n\n**Was**  \nWir reinigen und pflegen die Gemeinderäumlichkeiten regelmäßig – als wichtiger Dienst im Hintergrund.\n\n**Wie**  \n- Regelmäßige Reinigungseinsätze in verschiedenen Bereichen des Gemeindehauses  \n- Reinigung von Räumen, Küchen, Sanitäranlagen und Gemeinschaftsbereichen  \n- Koordination der Reinigungseinsätze  \n- Pflege und Ordnung der Reinigungsmaterialien  \n- Das Team trifft sich regelmäßig nach festem Terminplan\n\n**Du kannst mitmachen**  \nDu packst gerne praktisch an? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Zuverlässigkeit, Teamgeist und eine dienende Haltung – damit sich alle in unseren Räumen willkommen fühlen. Gemeinsames Arbeiten schafft dabei nicht nur Sauberkeit, sondern auch wertvolle Gemeinschaft.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/50",
       "imageUrl": "assets/images/group-50.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1943,7 +2051,10 @@
       "description": "**WARUM**\\\nUns ist wichtig, dass wir den Raum genauso einladend und ordentlich hinterlassen, wie wir ihn vorgefunden haben – als guter Abschluss für uns als Team und ein guter Start für alle, die nach uns kommen.\n\n**WAS**\\\nOrdnungsgemäßes Schließen und Aufräumen der Räumlichkeiten nach dem Gottesdienst.\n\n**WIE**\n\n* Alle Lichter sowie Boiler (Küche) ausschalten, Kaffeemaschine Stecker ziehen\n* Aufsteller reinholen\n* Alle Raumtüren abschließen, Haustüren Schnapper raus\n* Alle Mülleimer leeren\n* In allen Räumen Fenster schließen\n* Während der Heizperiode: Heizungen auf 1–2 drehen\n* Kissen an ihren Platz und aufschütteln\n* Liegengebliebenes in die Fundkiste (Garderobe)\n* Evtl. übriges Geschirr in die Spülmaschine\n* Benutzte Handtücher und Lappen mitnehmen und waschen\n\n**Du hast Lust mitzumachen?**\\\nSchön wäre, wenn du zuverlässig bist und gerne mit anpackst, auch wenn der Sonntag schon anstrengend war. Was uns besonders am Herzen liegt: dass wir als Team gemeinsam den Tag gut abschließen und Verantwortung für unser gemeinsames Zuhause übernehmen.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/245",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": "12:00 Uhr",
@@ -2058,7 +2169,10 @@
       "description": "**Warum**  \nEine Atmosphäre schaffen, in der es Menschen leichtfällt, Gott zu begegnen und sich wohl und willkommen zu fühlen – durch professionelle Ton-, Licht-, Präsentations- und Videotechnik.\n\n**Was**  \nWir bedienen und warten die gesamte Veranstaltungstechnik für Gottesdienste und Events.\n\n**Wie**  \n- Technische Vorbereitung und Abstimmung von Ton und Bild vor den Gottesdiensten  \n- Bedienung von Mischpult, Mikrofonen und Sound-System  \n- Steuerung von Licht und Bühnentechnik  \n- Beamer- und Präsentationsbedienung  \n- Videoaufzeichnung und Live-Streaming  \n- Wartung und Pflege der technischen Ausstattung  \n- Das Team dient im Wechsel nach Dienstplan\n\n**Du kannst mitmachen**  \nDu hast Freude an Technik, ein gutes Gehör und Lust, unsere Bands im besten Licht darzustellen? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Technisches Interesse, Zuverlässigkeit und Lernbereitschaft.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/7",
       "imageUrl": "assets/images/group-7.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -2133,7 +2247,10 @@
       "description": "Durch Sprache ein Zuhause schaffen.  \nWir wünschen uns, dass jeder Menschen unseren Gottesdiensten in seiner Sprache folgen kann.  \nDenn da wo man versteht und verstanden wird, kann ein Ort zu einem Zuhause werden.  \nNeben den Freunden, die ein Zuhause ausmachen, ist es vor allem die Beziehung zu Gott, die ein Zuhause ermöglichen soll.  \nDafür sind wir da: Durch Sprache ein Zuhause schaffen.\n\nKoordination: Katharina Leitner",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/132",
       "imageUrl": "assets/images/group-132.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -2180,7 +2297,10 @@
       "description": "**WARUM**\\\nUns ist wichtig, dass wir als Gastgeber gut vorbereitet sind und gemeinsam als Team in den Sonntag starten – damit sich jeder, der zu uns kommt, von der ersten Minute an willkommen fühlt.\n\n**WAS**\\\nVorbereitung der Räumlichkeiten und Abläufe vor dem Gottesdienst, damit alles bereit ist, wenn die ersten Gäste eintreffen.\n\n**WIE**\n\n* 9 Uhr aufschließen:\n  * beide Eingangstüren entriegeln (Schnäpper runter)\n  * beide Saaltüren öffnen, lüften\n* 9 Uhr Ablaufbesprechung\n* Lichter im Foyer einschalten: vier Schalter links und rechts gleich nach dem Eintritt ins Foyer\n* Aufsteller raus auf den Gehweg stellen (richtig rum ;)), evtl. herumliegenden Müll beseitigen\n* Toiletten auf Zustand überprüfen:\n  * Sauberkeit\n  * ausreichend Toilettenpapier und Papierhandtücher\n  * bei Bedarf Mängel beheben\n* Sofaecke kontrollieren\n* EC-Karten-Lesegerät am Willkommenspunkt aufstellen (aktuell noch im Büro neben dem Drucker)\n* Jeden zweiten Sonntag im Monat: Abendmahl vorbereiten\n* 9.30 Uhr gemeinsames Gebet\n* Vor der Predigt: ein Glas Wasser unter das Pult stellen\n\n**Du hast Lust mitzumachen?**\\\nSchön wäre, wenn du zuverlässig und pünktlich bist und ein Auge fürs Detail mitbringst. Was uns besonders am Herzen liegt: Freude daran, Gästen ein gutes Ankommen zu schenken, und dass du dich mit deiner Persönlichkeit als Gastgeber einbringst.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/390",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": "09:00",
@@ -2203,7 +2323,10 @@
       "description": "**Warum**  \nNiemand soll Heiligabend alleine verbringen – Gemeinschaft und Wärme in der besonderen Nacht des Jahres. Einen Ort schaffen, an dem sich jeder willkommen fühlt und die Weihnachtsbotschaft gemeinsam erlebt werden kann.\n\n**Was**  \nWir feiern gemeinsam Heiligabend – mit gutem Essen, Gemeinschaft und einem Impuls zur Weihnachtsbotschaft.\n\n**Wie**  \n- Offene Heiligabend-Feier für alle, die nicht alleine sein möchten  \n- Gemeinsames festliches Essen in warmer Atmosphäre  \n- Impuls zur Weihnachtsbotschaft  \n- Gemeinschaft und Begegnung in entspannter Runde  \n- Dekoration, festliche Gestaltung und Programmvorbereitung  \n- Das Team organisiert sich gemeinsam im Vorfeld\n\n**Du kannst mitmachen**  \nDu hast ein Herz für Menschen, die Heiligabend sonst alleine wären, und packst gerne praktisch an? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Gastfreundschaft, Offenheit und Organisationstalent.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/374",
       "imageUrl": "assets/images/group-374.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in der Welt",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -2224,7 +2347,10 @@
       "description": "**Warum**  \nRaum für Heilung und Freiheit schaffen – ganzheitlich an Körper, Seele und Geist. Menschen auf ihrem Weg zur Wiederherstellung begleiten und ihnen helfen, in Gottes Freiheit zu leben.\n\n**Was**  \nWir bieten seelsorgerliche Begleitung, Gebet für Heilung und Befreiung für Menschen, die Wiederherstellung in ihrem Leben suchen.\n\n**Wie**  \n- Vertrauliche Einzelgespräche und seelsorgerliche Begleitung  \n- Gebet für innere Heilung und Befreiung  \n- Ganzheitlicher Ansatz: Körper, Seele und Geist  \n- Begleitung in Lebenskrisen und schwierigen Phasen  \n- Heilungsgebet und Freiheitsdienst  \n- Vermittlung zu weiteren Hilfsangeboten bei Bedarf  \n- Termine nach individueller Vereinbarung\n\n**Du kannst mitmachen**  \nDu hast ein Herz für Menschen in schwierigen Lebenssituationen und bist bereit, sie einfühlsam zu begleiten? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Absolute Vertraulichkeit, Einfühlungsvermögen und geistliche Reife.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/377",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Leben in Transformation",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -2247,7 +2373,10 @@
       "description": "**Warum**  \nMenschen, die zum ersten Mal kommen, bewusst wahrnehmen und willkommen heißen – damit sie sich wohlfühlen und Anschluss finden. Erste Kontakte schaffen und Menschen durch Beziehungen, Kleingruppen und Mitarbeit in die Gemeinde integrieren.\n\n**Was**  \nWir empfangen alle Gottesdienstbesucher freundlich – mit besonderer Aufmerksamkeit für neue Gesichter.\n\n**Wie**  \n- Willkommensdienst vor dem Gottesdienst an der Eingangstür  \n- Besondere Aufmerksamkeit für neue Gäste  \n- Hilfe bei der Sitzplatzfindung  \n- Information über passende Gruppen und Veranstaltungen  \n- Ausgabe von Informationsmaterial für neue Besucher  \n- Verbindung zu passenden Ansprechpartnern und Kleingruppen herstellen  \n- Das Team dient im Wechsel nach Dienstplan\n\n**Du kannst mitmachen**  \nDu schenkst anderen gerne ein Lächeln und freust dich, neue Leute kennenzulernen? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Ein freundliches, offenes Wesen, Aufmerksamkeit für Details und Zuverlässigkeit.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/85",
       "imageUrl": "assets/images/group-85.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in Gemeinschaft",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -2293,7 +2422,10 @@
       "description": "**Warum**  \nWer schon einmal Zahnschmerzen hatte, weiß, wie quälend sie sind. Viele Menschen – im Inland wie im Ausland – haben keinen Zugang zu zahnärztlicher Versorgung. Wir wollen nah am Patienten sein und professionelle Hilfe dort leisten, wo sie sonst nicht ankommt.\n\n**Was**  \nZahnärztliche Hilfseinsätze für Menschen, die sich keine Behandlung leisten können oder keinen Zugang dazu haben – in Deutschland und im Ausland.\n\n**Wie**  \n- Versorgung von Obdachlosen  \n- Versorgung von Gefängnisinsassen direkt vor Ort  \n- Versorgung von Prostituierten ohne Krankenversicherung  \n- Einsätze in Slums und ländlichen Regionen ohne zahnärztliche Versorgung  \n- Behandlungen in Flüchtlingslagern (Zähne ziehen, Füllungen)\n\n**Du kannst mitmachen**  \nDu hast ein Herz dafür, anderen Menschen zu dienen? Dann bist du herzlich willkommen. Eine zahnärztliche Ausbildung oder Erfahrung – als Zahnarzt, ZFA oder in einer anderen Helfer-Rolle – ist ein großes Plus. Was uns besonders wichtig ist: ein echtes Herz für Menschen in Not und die Bereitschaft zu Einsätzen im In- und Ausland.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/380",
       "imageUrl": "assets/images/group-380.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in der Welt",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,

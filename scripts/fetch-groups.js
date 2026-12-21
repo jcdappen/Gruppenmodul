@@ -63,11 +63,13 @@ async function getGroupDetails(groupId) {
 
 async function getGroupTags(groupId) {
   try {
-    const data = await apiGet(`/groups/${groupId}/tags`);
+    // ChurchTools liefert Gruppen-Tags unter /tags/group/{id} (nicht /groups/{id}/tags)
+    const data = await apiGet(`/tags/group/${groupId}`);
     const items = data.data ?? data ?? [];
     if (!Array.isArray(items)) return [];
     return items.map(t => t.name).filter(Boolean);
-  } catch {
+  } catch (err) {
+    console.warn(`  Tags für Gruppe ${groupId} nicht abrufbar: ${err.message}`);
     return [];
   }
 }
