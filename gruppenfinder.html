@@ -115,6 +115,14 @@
     .desc a { color: var(--gidk-rot-logo); }
     dialog .badge { display: none; }
     .desc ul { margin: 0 0 10px 20px; }
+    .members { margin: 6px 0 14px; }
+    .members h3 { font-family: var(--head); font-weight: normal; text-transform: uppercase; letter-spacing: .03em; font-size: 18px; margin-bottom: 4px; }
+    .member { border-top: 1px solid var(--line); padding: 12px 0; display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 16px; }
+    .member.hit { border-left: 4px solid var(--gidk-rot-logo); padding-left: 10px; }
+    .member b { font-family: var(--bold); font-weight: 700; }
+    .member p { color: var(--muted); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .member a { color: var(--gidk-rot-logo); font-family: var(--bold); font-weight: 700; font-size: 14px; }
+    .count-line { font-size: 14px; color: var(--muted); }
     .actions { position: sticky; bottom: 0; background: #fff; padding: 14px 24px 12px; border-top: 1px solid var(--line); display: flex; gap: 10px; flex-wrap: wrap; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; font-family: var(--bold); font-weight: 700; text-decoration: none; cursor: pointer; border: 2px solid var(--gidk-rot-logo); }
     .btn-primary { background: var(--gidk-rot-logo); color: #fff; flex: 1; }
@@ -167,6 +175,7 @@
     <h2 id="sheet-title"></h2>
     <div class="facts" id="sheet-facts"></div>
     <div class="desc" id="sheet-desc"></div>
+    <div class="members" id="sheet-members"></div>
   </div>
   <div class="actions">
     <a class="btn btn-primary" id="sheet-cta" target="_blank" rel="noopener noreferrer"></a>
@@ -201,6 +210,8 @@ const ALLE = { slug: 'alle', name: 'Alle Bereiche', short: 'Alles auf einen Blic
 // Tags mit Sonderbedeutung – erscheinen nicht als Filter
 const TYP_TAGS = { angebot: 'angebot', mitarbeit: 'mitarbeit' };
 const TEAM_GROUP_TYPE = 2;
+// Kleingruppen und Jüngerschaftsgruppen erscheinen gebündelt in ihrer Elterngruppe gleichen Typs
+const BUNDLE_GROUP_TYPES = [1, 7];
 
 const state = { bereich: 'alle', typ: 'angebot', tags: new Set(), q: '' };
 let gruppen = [];
@@ -228,6 +239,11 @@ function markdown(text) {
 }
 const plain = md => (md || '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^\s*[-•]\s*/gm, '').replace(/\s+/g, ' ').trim();
 
+// Bereichs-Tag wie "Leben in der Welt" → Slug (Schreibweise und Leerzeichen egal)
+const tagKey = t => norm(t).replace(/[^a-z0-9]+/g, ' ').trim();
+const BEREICH_BY_TAG = new Map(BEREICHE.map(b => [tagKey(b.name), b.slug]));
+const isSpecialTag = t => BEREICH_BY_TAG.has(tagKey(t)) || Object.values(TYP_TAGS).includes(norm(t));
+
 // Aus den Rohdaten die Karten für Gäste ableiten
 function prepare(groups) {
   const byId = new Map(groups.map(g => [g.id, g]));
@@ -238,8 +254,13 @@ function prepare(groups) {
     if (b) vbIds.set(g.id, b.slug);
   }
 
-  // Alle Visionsbereiche über sämtliche Vorfahren (zyklensicher)
+  const tagBereiche = g => (g.tags || []).map(t => BEREICH_BY_TAG.get(tagKey(t))).filter(Boolean);
+
+  // Bereiche einer Gruppe: eigene Bereichs-Tags haben Vorrang. Sonst zählen
+  // Bereichs-Tags und Visionsbereiche aller Vorfahren (zyklensicher).
   function bereicheOf(g) {
+    const own = tagBereiche(g);
+    if (own.length) return BEREICHE.map(b => b.slug).filter(s => own.includes(s));
     const found = new Set(), seen = new Set(), stack = [...(g.parentGroupIds || [])];
     while (stack.length) {
       const id = stack.pop();
@@ -247,12 +268,14 @@ function prepare(groups) {
       seen.add(id);
       if (vbIds.has(id)) found.add(vbIds.get(id));
       const p = byId.get(id);
-      if (p) stack.push(...(p.parentGroupIds || []));
+      if (!p) continue;
+      tagBereiche(p).forEach(s => found.add(s));
+      stack.push(...(p.parentGroupIds || []));
     }
     return BEREICHE.map(b => b.slug).filter(s => found.has(s));
   }
 
-  return groups
+  const cards = groups
     .filter(g => g.groupTypeId !== 5 && g.description && g.publicUrl && !g.settings?.isHidden)
     .map(g => {
       const tagsNorm = (g.tags || []).map(norm);
@@ -268,21 +291,40 @@ function prepare(groups) {
         url: g.publicUrl,
         image,
         typ,
-        tags: (g.tags || []).filter(t => !Object.values(TYP_TAGS).includes(norm(t))),
+        tags: (g.tags || []).filter(t => !isSpecialTag(t)),
         meeting: g.meeting || {},
         bereiche: bereicheOf(g),
         haystack: norm([g.name, plain(g.description), ...(g.tags || [])].join(' ')),
+        groupTypeId: g.groupTypeId,
+        parentIds: g.parentGroupIds || [],
+        members: [],
       };
     })
     .filter(g => g.bereiche.length)
     .sort((a, b) => a.name.localeCompare(b.name, 'de'));
+
+  // Bündeln: Kind mit gleichem Typ wie eine sichtbare Elterngruppe wandert in deren Karte
+  const cardById = new Map(cards.map(c => [c.id, c]));
+  const bundled = new Set();
+  for (const c of cards) {
+    if (!BUNDLE_GROUP_TYPES.includes(c.groupTypeId)) continue;
+    const parent = c.parentIds.map(id => cardById.get(id)).find(p => p && p.groupTypeId === c.groupTypeId);
+    if (!parent) continue;
+    parent.members.push(c);
+    bundled.add(c.id);
+  }
+  for (const c of cards) {
+    c.filterTags = [...new Set([...c.tags, ...c.members.flatMap(m => m.tags)])];
+    if (c.members.length) c.haystack += ' ' + c.members.map(m => m.haystack).join(' ');
+  }
+  return cards.filter(c => !bundled.has(c.id));
 }
 
 function matches(g, { ignoreBereich = false, ignoreTyp = false } = {}) {
   const q = norm(state.q).split(/\s+/).filter(Boolean);
   return (ignoreTyp || g.typ === state.typ)
     && (ignoreBereich || state.bereich === 'alle' || g.bereiche.includes(state.bereich))
-    && [...state.tags].every(t => g.tags.includes(t))
+    && [...state.tags].every(t => g.filterTags.includes(t))
     && q.every(w => g.haystack.includes(w));
 }
 
@@ -315,7 +357,7 @@ function renderBereiche() {
 
 function renderChips() {
   const pool = gruppen.filter(g => g.typ === state.typ && (state.bereich === 'alle' || g.bereiche.includes(state.bereich)));
-  const tags = [...new Set([...pool.flatMap(g => g.tags), ...state.tags])].sort((a, b) => a.localeCompare(b, 'de'));
+  const tags = [...new Set([...pool.flatMap(g => g.filterTags), ...state.tags])].sort((a, b) => a.localeCompare(b, 'de'));
   $('chips').innerHTML = tags.map(t => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">${esc(t)}</button>`).join('')
     + (state.tags.size ? '<button class="reset" data-reset>Filter zurücksetzen</button>' : '');
 }
@@ -347,8 +389,9 @@ function renderGrid() {
       <div class="card-body">
         <h3>${esc(g.name)}</h3>
         ${when ? `<div class="when">${esc(when)}</div>` : ''}
+        ${g.members.length ? `<div class="count-line">${g.members.length} Gruppen</div>` : ''}
         <p>${esc(plain(g.description))}</p>
-        ${g.tags.length ? `<div class="tags">${g.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+        ${g.filterTags.length ? `<div class="tags">${g.filterTags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
         <span class="more">Mehr erfahren →</span>
       </div>
     </button>`;
@@ -363,7 +406,8 @@ function render() {
 
 // ── Detail ───────────────────────────────────────
 function openGroup(id, anchor) {
-  const g = gruppen.find(x => x.id === id);
+  // Eine gebündelte Gruppe öffnet die Karte ihrer Elterngruppe
+  const g = gruppen.find(x => x.id === id) || gruppen.find(x => x.members.some(m => m.id === id));
   if (!g) return;
   const b = primaryBereich(g);
   const sheet = $('sheet');
@@ -384,6 +428,19 @@ function openGroup(id, anchor) {
   $('sheet-facts').innerHTML = facts.map(([k, v]) => `<div><b>${k}</b>${esc(v)}</div>`).join('');
   $('sheet-desc').innerHTML = markdown(g.description);
 
+  const hit = m => state.tags.size && [...state.tags].every(t => m.tags.includes(t));
+  const members = [...g.members].sort((a, b) => hit(b) - hit(a));
+  $('sheet-members').innerHTML = members.length ? `<h3>Die Gruppen</h3>` + members.map(m => {
+    const when = whenText(m.meeting);
+    return `<div class="member${hit(m) ? ' hit' : ''}" id="member-${m.id}">
+      <b>${esc(m.name)}</b>
+      ${when ? `<div class="when">${esc(when)}</div>` : ''}
+      <p>${esc(plain(m.description))}</p>
+      ${m.tags.length ? `<div class="tags">${m.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+      <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${m.typ === 'mitarbeit' ? 'Ich möchte mitarbeiten' : 'Kontakt aufnehmen / Anmelden'} →</a>
+    </div>`;
+  }).join('') : '';
+
   $('sheet-cta').href = g.url;
   $('sheet-cta').textContent = g.typ === 'mitarbeit' ? 'Ich möchte mitarbeiten →' : 'Kontakt aufnehmen / Anmelden →';
 
@@ -399,6 +456,7 @@ function openGroup(id, anchor) {
   }
   sheet.showModal();
   sheet.scrollTop = 0;
+  if (g.id !== id) $('member-' + id)?.scrollIntoView({ block: 'start' });
 }
 
 $('sheet').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));

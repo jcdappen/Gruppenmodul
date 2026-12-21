@@ -66,15 +66,17 @@ Alles, was Gäste im Gruppenfinder sehen, wird in ChurchTools gepflegt. Am näch
 
 | Was | Wo in ChurchTools |
 |---|---|
-| **Bereich** | Die Gruppe unter einen der vier Visionsbereiche (Gruppentyp *Visionsbereich*) hängen – direkt oder über eine Zwischengruppe wie „Kurse“. Mehrere Bereiche sind möglich. |
-| **Dabei sein / Mitarbeiten** | Gruppentyp *Teams / Dienste* erscheint unter „Mitarbeiten“, alle anderen unter „Dabei sein“. Ausnahme per Tag `Angebot` bzw. `Mitarbeit` (z. B. Frauenarbeit, Senioren, Konkordia Kids → Tag `Angebot`). |
-| **Für-wen-Filter** | Tags an der Gruppe, z. B. `Einsteiger`, `Familie & Kinder`, `Jugend`, `Frauen`, `Männer`, `Senioren`. Jeder Tag wird automatisch zu einem Filter-Knopf. |
+| **Bereich** | Tag `Leben mit Gott`, `Leben in Transformation`, `Leben in Gemeinschaft` oder `Leben in der Welt` an die Gruppe (mehrere möglich). Ein Tag an einer übergeordneten Gruppe gilt für alle Untergruppen (z. B. einmal an „Hauskreise in der Konkordia“ für alle Hauskreise). Eigene Tags einer Gruppe haben Vorrang. Ohne Bereichs-Tag zählt die Gruppenstruktur: Gruppen unterhalb eines Visionsbereichs (Gruppentyp *Visionsbereich*) gehören zu diesem Bereich. |
+| **Dabei sein / Mitarbeiten** | Immer genau einer der Tags `Angebot` oder `Mitarbeit` an der Gruppe. Fehlt er, gilt: Gruppentyp *Teams / Dienste* → „Mitarbeiten“, alle anderen → „Dabei sein“. |
+| **Für-wen-Filter** | Wo passend, höchstens zwei: `Einsteiger`, `Familie & Kinder`, `Jugend`, `Frauen`, `Männer`, `Senioren`. Jeder Tag wird automatisch zu einem Filter-Knopf, deshalb neue Tags nur nach Absprache. |
 | **Text** | Gruppenbeschreibung (Notiz). `**fett**`, Listen mit `- ` und Links `[Text](https://…)` werden dargestellt. |
 | **Bild** | Gruppenbild – wird beim Sync heruntergeladen und von hier aus ausgeliefert. |
 | **Wann / Für wen** | Felder Wochentag, Uhrzeit, Zielgruppe, Altersgruppe der Gruppe (optional). |
 | **Kontakt / Anmeldung** | Öffentliche ChurchTools-Gruppenseite (`publicgroup/{id}`). |
 
-Eine Gruppe erscheint nur, wenn sie **eine Beschreibung hat**, **nicht versteckt** ist und **unter einem der vier Bereiche** hängt. Zwischengruppen ohne Beschreibung (z. B. „Kurse“, „Gebet“) dienen nur der Sortierung.
+Eine Gruppe erscheint nur, wenn sie **eine Beschreibung hat**, **nicht versteckt** ist und **einen Bereichs-Tag hat oder unter einem der vier Bereiche** hängt. Zwischengruppen ohne Beschreibung (z. B. „Kurse“, „Gebet“) dienen nur der Sortierung.
+
+**Kleingruppen und Jüngerschaftsgruppen** werden gebündelt: Eine Gruppe vom Typ *Kleingruppe* oder *Jüngerschaftsgruppe*, deren Elterngruppe denselben Gruppentyp hat und selbst sichtbar ist (z. B. „Hauskreise in der Konkordia“, „Jüngerschaftsgruppen in der Konkordia“), erscheint nicht als eigene Karte, sondern in der Detailansicht der Elterngruppe unter „Die Gruppen“ – mit eigenem Kontakt-Link. Bereich und Art kommen von der Elterngruppe; die einzelnen Gruppen brauchen nur ihre Zielgruppen-Tags (die Suche und der Zielgruppen-Filter berücksichtigen sie). `#gruppe-<ID>` einer einzelnen Gruppe öffnet die Elternkarte.
 
 **Einbettung** (gleiches Resize-Snippet wie bei `embed.html`):
 
