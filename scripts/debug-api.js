@@ -53,7 +53,7 @@ async function main() {
   console.log(`\n=== /calendars → ${cals.status}, ${list.length} Kalender`);
   for (const c of list) console.log(`  [${c.id}] ${c.name ?? c.nameTranslated} · public=${c.isPublic} · keys=${Object.keys(c).join(',')}`);
 
-  const pick = list.filter(c => [33, 1].includes(c.id));
+  const pick = list.filter(c => [33].includes(c.id));
   const from = new Date().toISOString().slice(0, 10);
   const to = new Date(Date.now() + 182 * 864e5).toISOString().slice(0, 10);
   for (const c of pick) {
@@ -67,6 +67,8 @@ async function main() {
       console.log('  Termin-Schlüssel:', Object.keys(a).join(', '));
       const base = a.base ?? a.appointment ?? a;
       if (base !== a) console.log('  base-Schlüssel:', Object.keys(base).join(', '));
+      const mitBild = items.map(i => i.base ?? i).find(b => b.image);
+      if (mitBild) console.log('  image-Aufbau:', JSON.stringify(mitBild.image, (k, v) => typeof v === 'string' && v.length > 120 ? v.slice(0, 120) + '…' : v).slice(0, 1500));
       for (const it of items.slice(0, 25)) {
         const b = it.base ?? it.appointment ?? it;
         console.log(`  - ${b.title ?? b.caption} · ${it.calculated?.startDate ?? b.startDate} · repeatId=${b.repeatId ?? '-'} · image=${b.image ? 'ja' : 'nein'} · address=${b.address ? 'ja' : 'nein'} · desc=${(b.description ?? b.information ?? '').length} · link=${b.link ? 'ja' : 'nein'} · allDay=${b.allDay}`);
