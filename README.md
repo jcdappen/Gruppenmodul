@@ -76,6 +76,8 @@ Alles, was Gäste im Gruppenfinder sehen, wird in ChurchTools gepflegt. Am näch
 
 Eine Gruppe erscheint nur, wenn sie **eine Beschreibung hat**, **nicht versteckt** ist und **einen Bereichs-Tag hat oder unter einem der vier Bereiche** hängt. Zwischengruppen ohne Beschreibung (z. B. „Kurse“, „Gebet“) dienen nur der Sortierung.
 
+**Kleingruppen und Jüngerschaftsgruppen** werden gebündelt: Eine Gruppe vom Typ *Kleingruppe* oder *Jüngerschaftsgruppe*, deren Elterngruppe denselben Gruppentyp hat und selbst sichtbar ist (z. B. „Hauskreise in der Konkordia“, „Jüngerschaftsgruppen in der Konkordia“), erscheint nicht als eigene Karte, sondern in der Detailansicht der Elterngruppe unter „Die Gruppen“ – mit eigenem Kontakt-Link. Bereich und Art kommen von der Elterngruppe; die einzelnen Gruppen brauchen nur ihre Zielgruppen-Tags (die Suche und der Zielgruppen-Filter berücksichtigen sie). `#gruppe-<ID>` einer einzelnen Gruppe öffnet die Elternkarte.
+
 **Einbettung** (gleiches Resize-Snippet wie bei `embed.html`):
 
 ```html
