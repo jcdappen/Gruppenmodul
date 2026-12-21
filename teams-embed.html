@@ -5,38 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Teams – Gemeinde Konkordia</title>
   <style>
-    @font-face {
-      font-family: 'GrotesqueSC';
-      src: url('https://jcdappen.github.io/Gruppenmodul/assets/fonts/GrotesqueRegSC.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Gothic720';
-      src: url('https://jcdappen.github.io/Gruppenmodul/assets/fonts/gothic720l.ttf') format('truetype');
-      font-weight: 300;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Gothic725';
-      src: url('https://jcdappen.github.io/Gruppenmodul/assets/fonts/gothic725b.ttf') format('truetype');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
+    @font-face { font-family: 'Archivo'; src: url('assets/fonts/Archivo-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Archivo'; src: url('assets/fonts/Archivo-Italic-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Archivo Expanded'; src: url('assets/fonts/ArchivoExpanded-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+    
   </style>
   <style>
     :root {
       --rot:         #bb2232;
-      --rot-hell:    #f9eced;
-      --grau-dunkel: #3a3a3a;
-      --grau-mittel: #717171;
-      --grau-hell:   #f0f0f0;
-      --grau-border: #e2e2e2;
+      --rot-hell:    #f6e1e3;
+      --grau-dunkel: #1f1a17;
+      --grau-mittel: #6b625a;
+      --grau-hell:   #efe8dc;
+      --grau-border: #d6ccbf;
       --weiss:       #ffffff;
-      --radius-card: 16px;
+      --radius-card: 12px;
       --shadow:      0 2px 12px rgba(0,0,0,0.09);
       --shadow-hover:0 6px 24px rgba(0,0,0,0.14);
     }
@@ -49,8 +32,8 @@
     }
 
     body {
-      font-family: 'Gothic720', Arial, sans-serif;
-      background: #fafafa;
+      font-family: 'Archivo', Arial, sans-serif;
+      background: #faf7f2;
       color: var(--grau-dunkel);
       font-size: 15px;
       line-height: 1.5;
@@ -84,9 +67,9 @@
     }
 
     .team-name {
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 1.05rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--rot);
