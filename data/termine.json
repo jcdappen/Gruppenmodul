@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-21T19:37:10.931Z",
+  "von": "2026-12-21",
+  "bis": "2027-03-15",
+  "kalender": [
+    {
+      "key": "kinder",
+      "name": "Kinder",
+      "gruppeId": 8
+    },
+    {
+      "key": "jugend",
+      "name": "Jugend",
+      "gruppeId": 26
+    }
+  ],
+  "termine": [
+    {
+      "id": "1113913-2026-12-23T08:30:00Z",
+      "kalender": "kinder",
+      "gruppeId": 8,
+      "titel": "Generalprobe Krippenspiel",
+      "untertitel": null,
+      "start": "2026-12-23T08:30:00Z",
+      "ende": "2026-12-23T10:00:00Z",
+      "ganztags": false,
+      "ort": null,
+      "text": null,
+      "bild": null,
+      "link": null,
+      "teens": false
+    },
+    {
+      "id": "1114474-2027-02-27T14:00:00Z",
+      "kalender": "kinder",
+      "gruppeId": 8,
+      "titel": "Kidsparty ab 4 Jahre",
+      "untertitel": null,
+      "start": "2027-02-27T14:00:00Z",
+      "ende": "2027-02-27T17:00:00Z",
+      "ganztags": false,
+      "ort": null,
+      "text": null,
+      "bild": null,
+      "link": null,
+      "teens": false
+    }
+  ]
+}

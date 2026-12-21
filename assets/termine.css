@@ -1,0 +1,32 @@
+/* Termin-Karte nach Styleguide 2026 (Entwurf): Datumsblock in Markenrot, Karte mit Rand in stein, Radius 12 px */
+.termine-liste { display: grid; gap: 12px; }
+.termin {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: #fff; border: 1px solid #d6ccbf; border-radius: 12px; padding: 16px;
+}
+.termin-datum {
+  flex: none; width: 64px; height: 72px; border-radius: 6px;
+  background: #bb2232; color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+.termin-datum b { font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 28px; line-height: 1; }
+.termin-datum span { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.termin-info { flex: 1; min-width: 0; }
+.termin-titel { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.25; color: #1f1a17; overflow-wrap: anywhere; }
+.termin-titel a { color: inherit; text-decoration: underline; text-decoration-color: #bb2232; text-underline-offset: 3px; }
+.termin-titel a:hover { color: #bb2232; }
+.termin-badge {
+  display: inline-block; vertical-align: 3px; margin-left: 8px; padding: 2px 8px; border-radius: 6px;
+  background: #efe8dc; color: #1f1a17; font-size: 13px; font-weight: 700; line-height: 1.4;
+}
+.termin-unter { font-size: 15px; color: #1f1a17; margin-top: 2px; }
+.termin-meta { font-size: 15px; color: #6b625a; margin-top: 4px; }
+.termin-text { font-size: 15px; line-height: 1.5; color: #1f1a17; margin-top: 8px; }
+.termin-bild { flex: none; width: 96px; height: 72px; object-fit: cover; border-radius: 6px; }
+.termine-leer { color: #6b625a; font-size: 15px; padding: 16px; border: 1px dashed #d6ccbf; border-radius: 12px; background: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 480px) {
+  .termin { gap: 12px; padding: 12px; }
+  .termin-bild { display: none; }
+  .termin-titel { font-size: 18px; }
+}
