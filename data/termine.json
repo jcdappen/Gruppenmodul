@@ -1,0 +1,10 @@
+{
+  "generatedAt": null,
+  "von": null,
+  "bis": null,
+  "kalender": [
+    { "key": "kinder", "name": "Kinder", "gruppeId": 8 },
+    { "key": "jugend", "name": "Jugend", "gruppeId": 26 }
+  ],
+  "termine": []
+}

@@ -24,6 +24,8 @@ gruppenfinder.html / index.html / embed.html
 |---|---|
 | `scripts/fetch-groups.js` | Holt alle Gruppen von der ChurchTools-API, lädt die Gruppenbilder nach `assets/images/`, baut die Hierarchie auf und speichert alles in `gruppen.json` |
 | `data/gruppen.json` | Alle Gruppen-Daten (Name, Beschreibung, Bild, Hierarchie) |
+| `scripts/fetch-termine.js` | Holt die nächsten 12 Wochen aus den ChurchTools-Kalendern Kinder und Jugend nach `data/termine.json` |
+| `termine-embed.html` | **Termin-Embed** für die Seiten Kinder und Jugend (`?k=kinder`, `jugend`, `teens`) |
 | `gruppenfinder.html` | **Gruppenfinder für Gäste** – Suche, die vier Visionsbereiche, Filter, Detailansicht. Empfohlene Version für die Homepage |
 | `index.html` | Einfache Listenansicht mit Suchfunktion |
 | `embed.html` | Einbettbare, gebrandete Version mit Tabs und Hierarchie – Produktiv-Version |
@@ -96,9 +98,35 @@ Parameter: `?v=leben-mit-gott` (bzw. `leben-in-transformation`, `leben-in-gemein
 
 **Wochentag:** ChurchTools liefert ihn als Zahl (1 = Montag … 6 = Samstag, 0/7 = Sonntag); `fetch-groups.js` übersetzt sie.
 
+## Termine – Pflege in ChurchTools
+
+Die Teams tragen ihre Termine selbst in ChurchTools ein. Der tägliche Abruf holt die **nächsten 12 Wochen** und am nächsten Morgen stehen sie online.
+
+| Kalender | gehört zu | Anzeige |
+|---|---|---|
+| Kinder (ID 10) | Konkordia Kids | `termine-embed.html?k=kinder` |
+| Jugend (ID 3) | Jugend | `termine-embed.html?k=jugend` (alle) bzw. `?k=teens` (nur Teens) |
+
+- **Teens** stehen im Jugendkalender. Ein Termin zählt als Teens-Termin, wenn **„Teens“ im Titel oder Untertitel** steht (z. B. „Teens-Abend“); er bekommt dann das Schild „Teens“.
+- Regelmäßige Treffen am besten als **Serie** eintragen.
+- Angezeigt werden **Titel, Untertitel, Zeit, Ort, Beschreibung (gekürzt), Bild und Link**. Keine Namen von Personen in Titel oder Beschreibung schreiben – alles davon ist öffentlich. Interne Termine werden übersprungen, Notizen nie übernommen.
+- Weitere Kalender kommen in `KALENDER` in `scripts/fetch-termine.js` dazu (Kalender-ID, Schlüssel, zugehörige Gruppen-ID). Den Kalender „Intern“ nie aufnehmen.
+
+Termine erscheinen an drei Stellen:
+1. **Termin-Embed** auf den Seiten Kinder und Jugend. `?n=6` legt fest, wie viele zuerst sichtbar sind (Standard 6), darunter „Alle Termine anzeigen“. Ohne Termine steht dort ein freundlicher Hinweis.
+2. **Gruppenfinder, Detailansicht:** „Nächste Termine“ (bis zu 3) bei Konkordia Kids und Jugend.
+3. **Gruppenfinder, „Demnächst“:** die nächsten 3 Termine im gewählten Bereich, nur in „Dabei sein“. Ohne Termine wird die Leiste ausgeblendet.
+
+```html
+<iframe data-gidk src="https://jcdappen.github.io/Gruppenmodul/termine-embed.html?k=kinder"
+  width="100%" height="0" frameborder="0" scrolling="no"
+  style="border:none;width:100%;display:block;overflow:hidden;"></iframe>
+```
+
 ### Datenschutz (DSGVO)
 
-- Keine Leiter-/Personendaten in `gruppen.json` – Kontakt läuft über die ChurchTools-Gruppenseite.
+- Keine Leiter-/Personendaten in `gruppen.json` und `termine.json` – Kontakt läuft über die ChurchTools-Gruppenseite.
+- Terminbilder werden wie Gruppenbilder heruntergeladen und selbst ausgeliefert (`assets/images/termin-*`).
 - Gruppenbilder und Schriften werden selbst ausgeliefert; der Gruppenfinder lädt nichts von Drittanbietern, setzt keine Cookies und nutzt kein Tracking.
 - Hinweis für die Datenschutzerklärung: Beim Hosting über GitHub Pages wird die IP-Adresse der Besucher an GitHub (USA, EU-US Data Privacy Framework) übermittelt. Alternative: den Ordner auf dem eigenen Webspace ausliefern – die Seiten sind rein statisch.
 

@@ -6,6 +6,7 @@
   <title>Gruppenfinder – Gemeinde in der Konkordia</title>
   <meta name="description" content="Finde deine Gruppe in der Gemeinde in der Konkordia Bühl: Hauskreise, Kurse, Gebet und Teams in den Bereichen Leben mit Gott, in Transformation, in Gemeinschaft und in der Welt." />
   <link rel="icon" href="assets/logos/logo-icon.png" />
+  <link rel="stylesheet" href="assets/termine.css" />
   <style>
     /* Styleguide 2026 (Entwurf): Archivo + Archivo Expanded, lokal gehostet – keine Verbindung zu Google Fonts (DSGVO) */
     @font-face { font-family: 'Archivo'; src: url('assets/fonts/Archivo-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
@@ -111,6 +112,10 @@
     dialog .badge { display: none; }
     .desc ul { margin: 0 0 10px 20px; }
     .members { margin: 6px 0 14px; }
+    .sheet-termine { margin: 6px 0 14px; }
+    .sheet-termine h3, .demnaechst h2 { font-weight: 700; font-size: 20px; margin-bottom: 8px; }
+    .demnaechst { margin: 8px 0 24px; }
+    .demnaechst .termine-liste { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
     .members h3 { font-weight: 700; font-size: 20px; margin-bottom: 4px; }
     .member { border-top: 1px solid var(--line); padding: 12px 0; display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 16px; }
     .member.hit { border-left: 4px solid var(--brand); padding-left: 10px; }
@@ -151,6 +156,10 @@
 
 <main class="wrap">
   <div class="intro" id="intro"></div>
+  <section class="demnaechst" id="demnaechst" hidden aria-labelledby="demnaechst-titel">
+    <h2 id="demnaechst-titel">Demnächst</h2>
+    <div class="termine-liste" id="demnaechst-liste"></div>
+  </section>
   <div class="toolbar">
     <div class="seg" role="group" aria-label="Art des Angebots">
       <button data-typ="angebot" aria-pressed="true">Dabei sein <span id="n-angebot"></span></button>
@@ -169,6 +178,7 @@
     <div class="eyebrow" id="sheet-vb"></div>
     <h2 id="sheet-title"></h2>
     <div class="facts" id="sheet-facts"></div>
+    <div class="sheet-termine" id="sheet-termine"></div>
     <div class="desc" id="sheet-desc"></div>
     <div class="members" id="sheet-members"></div>
   </div>
@@ -180,6 +190,7 @@
 </dialog>
 
 <script src="assets/gruppen-logik.js"></script>
+<script src="assets/termine.js"></script>
 <script>
 'use strict';
 
@@ -199,6 +210,7 @@ const ALLE = { slug: 'alle', name: 'Alle Bereiche', short: 'Alles auf einen Blic
 
 const state = { bereich: 'alle', typ: 'angebot', tags: new Set(), q: '' };
 let gruppen = [];
+let termine = [];  // aus data/termine.json; leer, wenn nichts eingetragen oder nicht ladbar
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -265,6 +277,7 @@ function renderChips() {
 }
 
 function renderGrid() {
+  renderDemnaechst();
   for (const typ of ['angebot', 'mitarbeit']) {
     const n = gruppen.filter(g => g.typen.includes(typ) && matches(g, { ignoreTyp: true })).length;
     $('n-' + typ).textContent = `(${n})`;
@@ -330,6 +343,13 @@ function openGroup(id, anchor) {
   $('sheet-facts').innerHTML = facts.map(([k, v]) => `<div><b>${k}</b>${esc(v)}</div>`).join('');
   $('sheet-desc').innerHTML = markdown(g.description);
 
+  // Nächste Termine aus dem Kalender, der zu dieser Gruppe (oder einer ihrer Untergruppen) gehört
+  const ids = new Set([g.id, ...g.members.map(m => m.id)]);
+  const eigene = termine.filter(t => ids.has(t.gruppeId)).slice(0, 3);
+  $('sheet-termine').innerHTML = eigene.length
+    ? `<h3>Nächste Termine</h3><div class="termine-liste">${eigene.map(t => Termine.karte(t, { mitText: false })).join('')}</div>`
+    : '';
+
   const hit = m => state.tags.size && [...state.tags].every(t => m.tags.includes(t));
   const members = [...g.members].sort((a, b) => hit(b) - hit(a));
   $('sheet-members').innerHTML = members.length ? `<h3>Die Gruppen</h3>` + members.map(m => {
@@ -356,8 +376,7 @@ function openGroup(id, anchor) {
     sheet.style.margin = `${y}px auto auto`;
     sheet.style.maxHeight = `${Math.max(320, innerHeight - y - 16)}px`;
   }
-  sheet.showModal();
-  sheet.scrollTop = 0;
+  if (!sheet.open) { sheet.showModal(); sheet.scrollTop = 0; }
   if (g.id !== id) $('member-' + id)?.scrollIntoView({ block: 'start' });
 }
 
@@ -410,8 +429,32 @@ async function main() {
     if (tag) state.tags.add(tag);
   });
   render();
+  ladeTermine();
 
   openFromHash();
+}
+
+// Termine sind ein Zusatz: fehlen sie oder klappt das Laden nicht, bleibt der Finder wie er ist
+async function ladeTermine() {
+  try {
+    termine = (await Termine.laden('data/termine.json')).termine;
+  } catch { termine = []; }
+  renderDemnaechst();
+  if ($('sheet').open) {
+    const m = location.hash.match(/^#gruppe-(\d+)$/);
+    if (m) openGroup(+m[1]);
+  }
+}
+
+// „Demnächst“: die nächsten 3 Termine von Gruppen im gewählten Bereich, nur in der Ansicht „Dabei sein“
+function renderDemnaechst() {
+  const gruppeVon = id => gruppen.find(g => g.id === id || g.members.some(m => m.id === id));
+  const naechste = state.typ !== 'angebot' ? [] : termine.filter(t => {
+    const g = gruppeVon(t.gruppeId);
+    return state.bereich === 'alle' || (g && g.bereiche.includes(state.bereich));
+  }).slice(0, 3);
+  $('demnaechst').hidden = !naechste.length;
+  $('demnaechst-liste').innerHTML = naechste.map(t => Termine.karte(t, { mitText: false })).join('');
 }
 
 // #gruppe-321 öffnet eine Gruppe direkt (geteilte Links)

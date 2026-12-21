@@ -25,6 +25,12 @@ jobs:
           CHURCHTOOLS_TOKEN: ${{ secrets.CHURCHTOOLS_TOKEN }}
         run: node scripts/fetch-groups.js
 
+      - name: Termine abrufen
+        continue-on-error: true   # ein Fehler hier soll den Gruppen-Abruf nicht stoppen
+        env:
+          CHURCHTOOLS_TOKEN: ${{ secrets.CHURCHTOOLS_TOKEN }}
+        run: node scripts/fetch-termine.js
+
       - name: Pflege-Report erzeugen
         run: node scripts/build-report.js
 
@@ -32,10 +38,10 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/gruppen.json assets/images/ pflege.html
+          git add data/gruppen.json data/termine.json assets/images/ pflege.html
           if git diff --cached --quiet; then
             echo "Keine Änderungen."
           else
-            git commit -m "chore: Gruppen aktualisiert $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git commit -m "chore: Gruppen und Termine aktualisiert $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git push
           fi

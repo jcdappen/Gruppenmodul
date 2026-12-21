@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nächste Termine – Gemeinde in der Konkordia</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="assets/termine.css" />
+  <style>
+    /* Styleguide 2026 (Entwurf): Archivo lokal gehostet – keine Verbindung zu Google Fonts (DSGVO) */
+    @font-face { font-family: 'Archivo'; src: url('assets/fonts/Archivo-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Archivo Expanded'; src: url('assets/fonts/ArchivoExpanded-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; }
+    body { font-family: 'Archivo', Arial, Helvetica, sans-serif; font-size: 17px; line-height: 1.55; color: #1f1a17; background: transparent; padding: 4px; }
+    :focus-visible { outline: 3px solid #147067; outline-offset: 2px; }
+
+    .mehr {
+      margin-top: 12px; min-height: 44px; padding: 0 20px; border-radius: 6px;
+      border: 2px solid #1f1a17; background: #fff; color: #1f1a17;
+      font: 700 15px/1 'Archivo', Arial, sans-serif; letter-spacing: .02em; cursor: pointer;
+    }
+    .mehr:hover { background: #efe8dc; }
+  </style>
+</head>
+<body>
+  <div class="termine-liste" id="liste" aria-live="polite"><p class="termine-leer">Termine werden geladen …</p></div>
+  <button class="mehr" id="mehr" hidden></button>
+
+  <script src="assets/termine.js"></script>
+  <script>
+  'use strict';
+  // Parameter: ?k=kinder | jugend | teens | alle (Standard: alle), ?n=6 (wie viele zuerst sichtbar)
+  const params = new URLSearchParams(location.search);
+  const k = ['kinder', 'jugend', 'teens', 'alle'].includes(params.get('k')) ? params.get('k') : 'alle';
+  const n = Math.max(1, Math.min(50, parseInt(params.get('n'), 10) || 6));
+  const LEER = {
+    kinder: 'Gerade sind keine Kinder-Termine eingetragen. Schau bald wieder vorbei!',
+    jugend: 'Gerade sind keine Jugend-Termine eingetragen. Schau bald wieder vorbei!',
+    teens:  'Gerade sind keine Teens-Termine eingetragen. Schau bald wieder vorbei!',
+    alle:   'Gerade sind keine Termine eingetragen. Schau bald wieder vorbei!',
+  };
+
+  const liste = document.getElementById('liste');
+  const mehr = document.getElementById('mehr');
+
+  async function main() {
+    const data = await Termine.laden('data/termine.json');
+    const termine = Termine.filtern(data.termine, k);
+    if (!termine.length) {
+      liste.innerHTML = `<p class="termine-leer">${LEER[k]}</p>`;
+      return;
+    }
+    const zeige = alle => {
+      liste.innerHTML = (alle ? termine : termine.slice(0, n)).map(t => Termine.karte(t)).join('');
+      mehr.hidden = alle || termine.length <= n;
+    };
+    mehr.textContent = `Alle ${termine.length} Termine anzeigen`;
+    mehr.addEventListener('click', () => zeige(true));
+    zeige(false);
+  }
+
+  main().catch(err => {
+    console.error(err);
+    liste.innerHTML = '<p class="termine-leer">Die Termine konnten gerade nicht geladen werden.</p>';
+  });
+
+  // Auto-Höhe für die Einbettung per iframe (gleiches Snippet wie embed.html)
+  function meldeHoehe() {
+    window.parent.postMessage({ type: 'gidk-resize', height: Math.ceil(document.body.getBoundingClientRect().height) + 8 }, '*');
+  }
+  if (window.self !== window.top) {
+    new ResizeObserver(meldeHoehe).observe(document.body);
+    window.addEventListener('load', meldeHoehe);
+  }
+  </script>
+</body>
+</html>
