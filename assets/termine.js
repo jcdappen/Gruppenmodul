@@ -26,7 +26,7 @@
     return data;
   }
 
-  // k: 'kinder' | 'jugend' | 'teens' | 'alle'
+  // k: 'kinder' | 'jugend' | 'teens' | 'senioren' | 'gemeinde' | 'alle'
   function filtern(termine, k) {
     if (!k || k === 'alle') return termine;
     if (k === 'teens') return termine.filter(t => t.kalender === 'jugend' && t.teens);
@@ -64,5 +64,16 @@
     </article>`;
   }
 
-  root.Termine = { laden, filtern, wannText, karte };
+  // Für kurze Leisten: einmalige Veranstaltungen zuerst, jede Serie höchstens einmal, dann nach Datum
+  function auswahl(termine, anzahl) {
+    const serieId = t => String(t.id).split('-')[0];
+    const gesehen = new Set();
+    const einmal = termine.filter(t => !t.serie);
+    const serien = termine.filter(t => t.serie && !gesehen.has(serieId(t)) && gesehen.add(serieId(t)));
+    return [...einmal.slice(0, anzahl), ...serien]
+      .slice(0, anzahl)
+      .sort((a, b) => a.start.localeCompare(b.start));
+  }
+
+  root.Termine = { laden, filtern, wannText, karte, auswahl };
 })(typeof window !== 'undefined' ? window : globalThis);

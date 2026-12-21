@@ -24,8 +24,8 @@ gruppenfinder.html / index.html / embed.html
 |---|---|
 | `scripts/fetch-groups.js` | Holt alle Gruppen von der ChurchTools-API, lädt die Gruppenbilder nach `assets/images/`, baut die Hierarchie auf und speichert alles in `gruppen.json` |
 | `data/gruppen.json` | Alle Gruppen-Daten (Name, Beschreibung, Bild, Hierarchie) |
-| `scripts/fetch-termine.js` | Holt die nächsten 12 Wochen aus den ChurchTools-Kalendern Kinder und Jugend nach `data/termine.json` |
-| `termine-embed.html` | **Termin-Embed** für die Seiten Kinder und Jugend (`?k=kinder`, `jugend`, `teens`) |
+| `scripts/fetch-termine.js` | Holt die nächsten 12 Wochen aus den ChurchTools-Kalendern Kinder, Jugend, Senioren und Sonstige Veranstaltung nach `data/termine.json` |
+| `termine-embed.html` | **Termin-Embed** für die Seiten Kinder, Jugend und Senioren (`?k=kinder`, `jugend`, `teens`, `senioren`, `gemeinde`) |
 | `gruppenfinder.html` | **Gruppenfinder für Gäste** – Suche, die vier Visionsbereiche, Filter, Detailansicht. Empfohlene Version für die Homepage |
 | `index.html` | Einfache Listenansicht mit Suchfunktion |
 | `embed.html` | Einbettbare, gebrandete Version mit Tabs und Hierarchie – Produktiv-Version |
@@ -106,6 +106,10 @@ Die Teams tragen ihre Termine selbst in ChurchTools ein. Der tägliche Abruf hol
 |---|---|---|
 | Kinder (ID 10) | Konkordia Kids | `termine-embed.html?k=kinder` |
 | Jugend (ID 3) | Jugend | `termine-embed.html?k=jugend` (alle) bzw. `?k=teens` (nur Teens) |
+| Senioren (ID 33) | Konkordia Senioren | `termine-embed.html?k=senioren` |
+| Sonstige Veranstaltung (ID 1) | der Gruppe, deren Name am **Anfang des Titels** steht (z. B. „Alpha Jünger“, „Espresso & mehr… Weihnachtsfeier“), sonst keiner | `termine-embed.html?k=gemeinde` |
+
+**Wichtig:** Alles in diesen Kalendern ist öffentlich und erscheint auf der Website – auch Leitertreffen, Vorbereitungen oder Seelsorge-Termine, wenn sie dort stehen. Was nicht öffentlich sein soll, in ChurchTools als **intern** markieren oder in den Kalender „Intern“ eintragen. Nicht aufgenommen sind „Intern“, „Bandproben“ und „Vermietungen extern“.
 
 - **Teens** stehen im Jugendkalender. Ein Termin zählt als Teens-Termin, wenn **„Teens“ im Titel oder Untertitel** steht (z. B. „Teens-Abend“); er bekommt dann das Schild „Teens“.
 - Regelmäßige Treffen am besten als **Serie** eintragen.
@@ -114,8 +118,8 @@ Die Teams tragen ihre Termine selbst in ChurchTools ein. Der tägliche Abruf hol
 
 Termine erscheinen an drei Stellen:
 1. **Termin-Embed** auf den Seiten Kinder und Jugend. `?n=6` legt fest, wie viele zuerst sichtbar sind (Standard 6), darunter „Alle Termine anzeigen“. Ohne Termine steht dort ein freundlicher Hinweis.
-2. **Gruppenfinder, Detailansicht:** „Nächste Termine“ (bis zu 3) bei Konkordia Kids und Jugend.
-3. **Gruppenfinder, „Demnächst“:** die nächsten 3 Termine im gewählten Bereich, nur in „Dabei sein“. Ohne Termine wird die Leiste ausgeblendet.
+2. **Gruppenfinder, Detailansicht:** „Nächste Termine“ (bis zu 3) bei Konkordia Kids, Jugend, Konkordia Senioren und jeder Gruppe, der ein Termin über den Titel zugeordnet ist.
+3. **Gruppenfinder, „Demnächst“:** 3 Termine im gewählten Bereich, nur in „Dabei sein“. Einmalige Veranstaltungen haben Vorrang, jede Serie erscheint höchstens einmal. Termine ohne Gruppe nur unter „Alle Bereiche“. Ohne Termine wird die Leiste ausgeblendet.
 
 ```html
 <iframe data-gidk src="https://jcdappen.github.io/Gruppenmodul/termine-embed.html?k=kinder"

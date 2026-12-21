@@ -446,13 +446,14 @@ async function ladeTermine() {
   }
 }
 
-// „Demnächst“: die nächsten 3 Termine von Gruppen im gewählten Bereich, nur in der Ansicht „Dabei sein“
+// „Demnächst“: 3 Termine im gewählten Bereich (einmalige Veranstaltungen zuerst), nur in „Dabei sein“.
+// Termine ohne Gruppe erscheinen nur unter „Alle Bereiche“.
 function renderDemnaechst() {
   const gruppeVon = id => gruppen.find(g => g.id === id || g.members.some(m => m.id === id));
-  const naechste = state.typ !== 'angebot' ? [] : termine.filter(t => {
+  const naechste = state.typ !== 'angebot' ? [] : Termine.auswahl(termine.filter(t => {
     const g = gruppeVon(t.gruppeId);
     return state.bereich === 'alle' || (g && g.bereiche.includes(state.bereich));
-  }).slice(0, 3);
+  }), 3);
   $('demnaechst').hidden = !naechste.length;
   $('demnaechst-liste').innerHTML = naechste.map(t => Termine.karte(t, { mitText: false })).join('');
 }

@@ -22,8 +22,29 @@ const IMG_EXT  = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp'
 const KALENDER = [
   { id: 10, key: 'kinder', name: 'Kinder', gruppeId: 8 },   // Konkordia Kids
   { id: 3,  key: 'jugend', name: 'Jugend', gruppeId: 26 },  // Jugend (mit Teens)
+  { id: 33, key: 'senioren', name: 'Senioren', gruppeId: 291 }, // Konkordia Senioren
+  // Gemeinde-Veranstaltungen: keine feste Gruppe. Beginnt der Titel mit dem Namen einer Gruppe
+  // (z. B. „Alpha Jünger“, „Espresso & mehr…“), wird der Termin dieser Gruppe zugeordnet.
+  { id: 1,  key: 'gemeinde', name: 'Gemeinde', gruppeId: null },  // „Sonstige Veranstaltung“
 ];
+// Nicht aufnehmen: „Intern“ (38), „Bandproben“ (5), „Vermietungen extern“ (19).
 const WOCHEN = 12;
+const { tagKey } = require('../assets/gruppen-logik.js');
+
+// Gruppen mit Beschreibung (also im Finder sichtbar), längster Name zuerst
+function gruppenNamen() {
+  try {
+    const { groups } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'gruppen.json'), 'utf8'));
+    return groups.filter(g => g.description && !g.settings?.isHidden)
+      .map(g => ({ id: g.id, key: tagKey(g.name) }))
+      .filter(g => g.key.length >= 4)
+      .sort((a, b) => b.key.length - a.key.length);
+  } catch { return []; }
+}
+function gruppeNachTitel(gruppen, titel) {
+  const t = tagKey(titel);
+  return gruppen.find(g => t === g.key || t.startsWith(g.key + ' '))?.id ?? null;
+}
 
 if (!TOKEN) {
   console.error('Fehler: CHURCHTOOLS_TOKEN ist nicht gesetzt.');
@@ -64,16 +85,20 @@ function ortText(a) {
 function bildUrl(img) {
   if (!img) return null;
   if (typeof img === 'string') return img;
-  return img.fileUrl || img.imageUrl || img.url || img.options?.['quad-l']?.url || null;
+  // imageUrl liefert das Bild direkt; fileUrl ist ein Download mit unklarem Dateityp
+  return img.imageUrl || img.fileUrl || img.url || null;
 }
 
-async function downloadImage(id, url) {
+const EXT_NAME = { jpg: 'jpg', jpeg: 'jpg', png: 'png', webp: 'webp', gif: 'gif' };
+
+async function downloadImage(id, url, name) {
   const previous = () => fs.readdirSync(IMG_DIR).find(f => f.startsWith(`termin-${id}.`)) || null;
   try {
     const abs = url.startsWith('http') ? url : `${BASE_URL}${url}`;
     const res = await fetch(abs, { headers: { Authorization: `Login ${TOKEN}` } });
     if (!res.ok) return previous();
-    const ext = IMG_EXT[(res.headers.get('content-type') || '').split(';')[0].trim()];
+    const ext = IMG_EXT[(res.headers.get('content-type') || '').split(';')[0].trim()]
+      || EXT_NAME[String(name || '').split('.').pop().toLowerCase()];
     if (!ext) return previous();
     const buf  = Buffer.from(await res.arrayBuffer());
     const file = `termin-${id}.${ext}`;
@@ -97,6 +122,7 @@ async function main() {
   const day = d => d.toISOString().slice(0, 10);
   const termine = [];
   const images = new Set();
+  const gruppen = gruppenNamen();
 
   for (const k of KALENDER) {
     let items = [];
@@ -118,13 +144,13 @@ async function main() {
       const titel = clean(b.title ?? b.caption);
       const untertitel = clean(b.subtitle) || null;
       const url = bildUrl(b.image);
-      const bild = url ? await downloadImage(b.id, url) : null;
+      const bild = url ? await downloadImage(b.id, url, b.image?.name) : null;
       if (bild) images.add(bild);
 
       termine.push({
         id: `${b.id}-${start}`,
         kalender: k.key,
-        gruppeId: k.gruppeId,
+        gruppeId: k.gruppeId ?? gruppeNachTitel(gruppen, titel),
         titel,
         untertitel,
         start,
@@ -135,6 +161,7 @@ async function main() {
         bild: bild ? `assets/images/${bild}` : null,
         link: /^https?:\/\//.test(b.link || '') ? b.link : null,
         teens: /teen/i.test(`${titel} ${untertitel ?? ''}`),
+        serie: !!b.repeatId,
       });
     }
     console.log(`${k.name}: ${termine.filter(t => t.kalender === k.key).length} Termine`);
