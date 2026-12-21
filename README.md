@@ -66,7 +66,7 @@ Alles, was Gäste im Gruppenfinder sehen, wird in ChurchTools gepflegt. Am näch
 
 | Was | Wo in ChurchTools |
 |---|---|
-| **Bereich** | Die Gruppe unter einen der vier Visionsbereiche (Gruppentyp *Visionsbereich*) hängen – direkt oder über eine Zwischengruppe wie „Kurse“. Mehrere Bereiche sind möglich. |
+| **Bereich** | Tag `Leben mit Gott`, `Leben in Transformation`, `Leben in Gemeinschaft` oder `Leben in der Welt` an die Gruppe (mehrere möglich). Ein Tag an einer übergeordneten Gruppe gilt für alle Untergruppen (z. B. einmal an „Hauskreise in der Konkordia“ für alle Hauskreise). Eigene Tags einer Gruppe haben Vorrang. Ohne Bereichs-Tag zählt die Gruppenstruktur: Gruppen unterhalb eines Visionsbereichs (Gruppentyp *Visionsbereich*) gehören zu diesem Bereich. |
 | **Dabei sein / Mitarbeiten** | Gruppentyp *Teams / Dienste* erscheint unter „Mitarbeiten“, alle anderen unter „Dabei sein“. Ausnahme per Tag `Angebot` bzw. `Mitarbeit` (z. B. Frauenarbeit, Senioren, Konkordia Kids → Tag `Angebot`). |
 | **Für-wen-Filter** | Tags an der Gruppe, z. B. `Einsteiger`, `Familie & Kinder`, `Jugend`, `Frauen`, `Männer`, `Senioren`. Jeder Tag wird automatisch zu einem Filter-Knopf. |
 | **Text** | Gruppenbeschreibung (Notiz). `**fett**`, Listen mit `- ` und Links `[Text](https://…)` werden dargestellt. |
@@ -74,7 +74,7 @@ Alles, was Gäste im Gruppenfinder sehen, wird in ChurchTools gepflegt. Am näch
 | **Wann / Für wen** | Felder Wochentag, Uhrzeit, Zielgruppe, Altersgruppe der Gruppe (optional). |
 | **Kontakt / Anmeldung** | Öffentliche ChurchTools-Gruppenseite (`publicgroup/{id}`). |
 
-Eine Gruppe erscheint nur, wenn sie **eine Beschreibung hat**, **nicht versteckt** ist und **unter einem der vier Bereiche** hängt. Zwischengruppen ohne Beschreibung (z. B. „Kurse“, „Gebet“) dienen nur der Sortierung.
+Eine Gruppe erscheint nur, wenn sie **eine Beschreibung hat**, **nicht versteckt** ist und **einen Bereichs-Tag hat oder unter einem der vier Bereiche** hängt. Zwischengruppen ohne Beschreibung (z. B. „Kurse“, „Gebet“) dienen nur der Sortierung.
 
 **Einbettung** (gleiches Resize-Snippet wie bei `embed.html`):
 

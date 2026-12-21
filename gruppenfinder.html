@@ -228,6 +228,11 @@ function markdown(text) {
 }
 const plain = md => (md || '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^\s*[-•]\s*/gm, '').replace(/\s+/g, ' ').trim();
 
+// Bereichs-Tag wie "Leben in der Welt" → Slug (Schreibweise und Leerzeichen egal)
+const tagKey = t => norm(t).replace(/[^a-z0-9]+/g, ' ').trim();
+const BEREICH_BY_TAG = new Map(BEREICHE.map(b => [tagKey(b.name), b.slug]));
+const isSpecialTag = t => BEREICH_BY_TAG.has(tagKey(t)) || Object.values(TYP_TAGS).includes(norm(t));
+
 // Aus den Rohdaten die Karten für Gäste ableiten
 function prepare(groups) {
   const byId = new Map(groups.map(g => [g.id, g]));
@@ -238,8 +243,13 @@ function prepare(groups) {
     if (b) vbIds.set(g.id, b.slug);
   }
 
-  // Alle Visionsbereiche über sämtliche Vorfahren (zyklensicher)
+  const tagBereiche = g => (g.tags || []).map(t => BEREICH_BY_TAG.get(tagKey(t))).filter(Boolean);
+
+  // Bereiche einer Gruppe: eigene Bereichs-Tags haben Vorrang. Sonst zählen
+  // Bereichs-Tags und Visionsbereiche aller Vorfahren (zyklensicher).
   function bereicheOf(g) {
+    const own = tagBereiche(g);
+    if (own.length) return BEREICHE.map(b => b.slug).filter(s => own.includes(s));
     const found = new Set(), seen = new Set(), stack = [...(g.parentGroupIds || [])];
     while (stack.length) {
       const id = stack.pop();
@@ -247,7 +257,9 @@ function prepare(groups) {
       seen.add(id);
       if (vbIds.has(id)) found.add(vbIds.get(id));
       const p = byId.get(id);
-      if (p) stack.push(...(p.parentGroupIds || []));
+      if (!p) continue;
+      tagBereiche(p).forEach(s => found.add(s));
+      stack.push(...(p.parentGroupIds || []));
     }
     return BEREICHE.map(b => b.slug).filter(s => found.has(s));
   }
@@ -268,7 +280,7 @@ function prepare(groups) {
         url: g.publicUrl,
         image,
         typ,
-        tags: (g.tags || []).filter(t => !Object.values(TYP_TAGS).includes(norm(t))),
+        tags: (g.tags || []).filter(t => !isSpecialTag(t)),
         meeting: g.meeting || {},
         bereiche: bereicheOf(g),
         haystack: norm([g.name, plain(g.description), ...(g.tags || [])].join(' ')),
