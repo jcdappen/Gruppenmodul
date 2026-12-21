@@ -1,15 +1,13 @@
 #!/usr/bin/env node
 'use strict';
 
-// Diagnose: Über welchen Endpunkt liefert ChurchTools die Tags einer Gruppe?
-// Gibt nur Status, Schlüssel und Tag-Namen aus – keine Personendaten (Logs sind öffentlich).
+// Diagnose der ChurchTools-API für den Gruppenfinder.
+// Gibt nur Schlüssel, Typen und unkritische Werte aus – keine Personendaten (Logs sind öffentlich).
 
 const BASE_URL = 'https://gemeindekonkordia.church.tools';
 const API_BASE = `${BASE_URL}/api`;
 const TOKEN    = process.env.CHURCHTOOLS_TOKEN;
 if (!TOKEN) { console.error('CHURCHTOOLS_TOKEN fehlt'); process.exit(1); }
-
-const GROUP_ID = process.env.GROUP_ID || '59'; // Begrüßungsdienst (hat Tags)
 
 async function get(path) {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -21,35 +19,60 @@ async function get(path) {
   return { status: res.status, body };
 }
 
-const names = v => {
-  const items = v?.data ?? v;
-  return Array.isArray(items) ? items.map(t => t?.name ?? t).slice(0, 20) : typeof items;
-};
+const type = v => Array.isArray(v) ? `array(${v.length})` : v === null ? 'null' : typeof v;
+const short = v => JSON.stringify(v)?.slice(0, 300);
+const RAW = ['weekday', 'targetGroupId', 'ageGroupIds', 'groupCategoryId', 'meetingTime', 'targetGroup', 'ageGroups', 'groupStatus', 'groupStatusId', 'campus', 'campusId'];
+
+async function groupInfo(id) {
+  const r = await get(`/groups/${id}`);
+  const g = r.body?.data ?? {};
+  console.log(`\n=== /groups/${id} → ${r.status}`);
+  console.log('Top-Level:', Object.keys(g).map(k => `${k}:${type(g[k])}`).join(', '));
+  const info = g.information ?? {};
+  console.log('information:', Object.keys(info).map(k => `${k}:${type(info[k])}`).join(', '));
+  for (const k of RAW) if (k in info) console.log(`  ${k} =`, short(info[k]));
+  for (const k of Object.keys(info)) if (/custom|field/i.test(k)) console.log(`  ${k} (Schlüssel):`, short(Object.keys(info[k] ?? {})));
+  for (const k of Object.keys(g)) if (/custom|field/i.test(k)) console.log(`  ${k} (Schlüssel):`, short(Object.keys(g[k] ?? {})));
+  const s = g.settings ?? {};
+  console.log('settings:', Object.keys(s).join(', '));
+  for (const k of ['maxMembers', 'allowWaitinglist', 'isOpenForMembers', 'isPublic', 'isHidden']) if (k in s) console.log(`  settings.${k} =`, short(s[k]));
+}
 
 async function main() {
-  const probes = [
-    `/groups/${GROUP_ID}/tags`,
-    `/tags/group/${GROUP_ID}`,
-    `/tags/groups/${GROUP_ID}`,
-    `/groups/${GROUP_ID}/tags?type=group`,
-    `/tags?type=group`,
-    `/tags/group`,
-  ];
-  for (const p of probes) {
+  for (const id of (process.env.GROUP_IDS || '59,8,44,400').split(',')) await groupInfo(id);
+
+  for (const p of ['/masterdata/groups', '/masterdata/group', '/groups/meta', '/groups/ageGroups', '/groups/targetGroups', '/group/types', '/groups/types']) {
     const r = await get(p);
-    console.log(`GET ${p} → ${r.status}`, r.status < 300 ? JSON.stringify(names(r.body)) : JSON.stringify(r.body?.message ?? r.body).slice(0, 200));
+    const d = r.body?.data ?? r.body;
+    console.log(`\n=== ${p} → ${r.status}`, r.status < 300 ? 'Schlüssel: ' + short(Object.keys(d ?? {})) : '');
+    if (r.status < 300 && d) for (const k of Object.keys(d)) if (/week|day|tag/i.test(k)) console.log(`  ${k}:`, short(d[k]));
   }
 
-  const detail = await get(`/groups/${GROUP_ID}`);
-  const g = detail.body?.data ?? {};
-  console.log(`GET /groups/${GROUP_ID} → ${detail.status}, Schlüssel:`, Object.keys(g).join(', '));
-  for (const k of Object.keys(g)) if (/tag/i.test(k)) console.log(`  ${k}:`, JSON.stringify(names(g[k])));
-  if (g.information) for (const k of Object.keys(g.information)) if (/tag/i.test(k)) console.log(`  information.${k}:`, JSON.stringify(names(g.information[k])));
+  const cals = await get('/calendars');
+  const list = cals.body?.data ?? [];
+  console.log(`\n=== /calendars → ${cals.status}, ${list.length} Kalender`);
+  for (const c of list) console.log(`  [${c.id}] ${c.name ?? c.nameTranslated} · public=${c.isPublic} · keys=${Object.keys(c).join(',')}`);
 
-  const list = await get(`/groups?ids[]=${GROUP_ID}&include[]=tags`);
-  const lg = list.body?.data?.[0] ?? {};
-  console.log(`GET /groups?ids[]=${GROUP_ID}&include[]=tags → ${list.status}, Schlüssel:`, Object.keys(lg).join(', '));
-  if (lg.tags) console.log('  tags:', JSON.stringify(names(lg.tags)));
+  const pick = list.filter(c => /kind|jugend|teen|gemeinde|event/i.test(c.name ?? '')).slice(0, 4);
+  const from = new Date().toISOString().slice(0, 10);
+  const to = new Date(Date.now() + 56 * 864e5).toISOString().slice(0, 10);
+  for (const c of pick) {
+    let r = await get(`/calendars/appointments?calendar_ids[]=${c.id}&from=${from}&to=${to}`);
+    let path = 'calendars/appointments';
+    if (r.status >= 300) { r = await get(`/calendars/${c.id}/appointments?from=${from}&to=${to}`); path = `calendars/${c.id}/appointments`; }
+    const items = r.body?.data ?? [];
+    console.log(`\n=== Termine ${c.name} (${path}) → ${r.status}, ${Array.isArray(items) ? items.length : type(items)}`);
+    if (Array.isArray(items) && items.length) {
+      const a = items[0];
+      console.log('  Termin-Schlüssel:', Object.keys(a).join(', '));
+      const base = a.base ?? a.appointment ?? a;
+      if (base !== a) console.log('  base-Schlüssel:', Object.keys(base).join(', '));
+      for (const it of items.slice(0, 3)) {
+        const b = it.base ?? it.appointment ?? it;
+        console.log(`  - ${b.title ?? b.caption} · ${it.calculated?.startDate ?? b.startDate} · repeatId=${b.repeatId ?? '-'} · image=${b.image ? 'ja' : 'nein'} · address=${b.address ? 'ja' : 'nein'}`);
+      }
+    }
+  }
 }
 
 main().catch(console.error);
