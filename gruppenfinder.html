@@ -208,7 +208,8 @@ const BEREICHE = [
 const ALLE = { slug: 'alle', name: 'Alle Bereiche', short: 'Alles auf einen Blick', color: '#1c1a18', arrow: 'all', text: 'Stöbere durch alle Gruppen oder wähle einen der vier Bereiche unseres Gemeindelebens.' };
 
 // Tags mit Sonderbedeutung – erscheinen nicht als Filter
-const TYP_TAGS = { angebot: 'angebot', mitarbeit: 'mitarbeit' };
+// Art-Tags (klein geschrieben); „Mitarbeit“ und „Mitarbeiten“ zählen gleich
+const TYP_TAGS = { angebot: ['angebot', 'angebote'], mitarbeit: ['mitarbeit', 'mitarbeiten'] };
 const TEAM_GROUP_TYPE = 2;
 // Kleingruppen und Jüngerschaftsgruppen erscheinen gebündelt in ihrer Elterngruppe gleichen Typs
 const BUNDLE_GROUP_TYPES = [1, 7];
@@ -242,7 +243,7 @@ const plain = md => (md || '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]*
 // Bereichs-Tag wie "Leben in der Welt" → Slug (Schreibweise und Leerzeichen egal)
 const tagKey = t => norm(t).replace(/[^a-z0-9]+/g, ' ').trim();
 const BEREICH_BY_TAG = new Map(BEREICHE.map(b => [tagKey(b.name), b.slug]));
-const isSpecialTag = t => BEREICH_BY_TAG.has(tagKey(t)) || Object.values(TYP_TAGS).includes(norm(t));
+const isSpecialTag = t => BEREICH_BY_TAG.has(tagKey(t)) || Object.values(TYP_TAGS).flat().includes(norm(t));
 
 // Aus den Rohdaten die Karten für Gäste ableiten
 function prepare(groups) {
@@ -279,8 +280,8 @@ function prepare(groups) {
     .filter(g => g.groupTypeId !== 5 && g.description && g.publicUrl && !g.settings?.isHidden)
     .map(g => {
       const tagsNorm = (g.tags || []).map(norm);
-      const typ = tagsNorm.includes(TYP_TAGS.angebot) ? 'angebot'
-                : tagsNorm.includes(TYP_TAGS.mitarbeit) ? 'mitarbeit'
+      const typ = TYP_TAGS.angebot.some(t => tagsNorm.includes(t)) ? 'angebot'
+                : TYP_TAGS.mitarbeit.some(t => tagsNorm.includes(t)) ? 'mitarbeit'
                 : g.groupTypeId === TEAM_GROUP_TYPE ? 'mitarbeit' : 'angebot';
       // Nur selbst gehostete Bilder – keine Requests an church.tools aus dem Browser der Besucher
       const image = g.imageUrl && !/^https?:/i.test(g.imageUrl) ? g.imageUrl : null;
