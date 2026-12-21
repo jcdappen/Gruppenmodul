@@ -116,6 +116,14 @@ function label(value) {
   return String(value).trim() || null;
 }
 
+// ChurchTools liefert den Wochentag als Zahl (1 = Montag … 6 = Samstag, Sonntag als 0 oder 7).
+const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+function weekdayName(value) {
+  const n = typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : value;
+  if (Number.isInteger(n)) return WEEKDAYS[n] ?? null;
+  return label(value);
+}
+
 async function main() {
   console.log('Lade alle Gruppen …');
   const allGroups = await getAllPages('/groups');
@@ -149,7 +157,7 @@ async function main() {
       tags,
       // Treffpunkt-Infos für Gäste – keine personenbezogenen Daten
       meeting: {
-        weekday:     label(info.weekday),
+        weekday:     weekdayName(info.weekday),
         time:        label(info.meetingTime),
         targetGroup: label(info.targetGroup),
         ageGroups:   label(info.ageGroups),

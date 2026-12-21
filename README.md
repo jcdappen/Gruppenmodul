@@ -86,7 +86,11 @@ Eine Gruppe erscheint nur, wenn sie **eine Beschreibung hat**, **nicht versteckt
   style="border:none;width:100%;display:block;overflow:hidden;"></iframe>
 ```
 
-Parameter: `?v=leben-mit-gott` (bzw. `leben-in-transformation`, `leben-in-gemeinschaft`, `leben-in-der-welt`) wählt einen Bereich vor, `?typ=mitarbeit` öffnet „Mitarbeiten“, `#gruppe-321` öffnet eine Gruppe direkt.
+Parameter: `?v=leben-mit-gott` (bzw. `leben-in-transformation`, `leben-in-gemeinschaft`, `leben-in-der-welt`) wählt einen Bereich vor, `?typ=mitarbeit` öffnet „Mitarbeiten“, `#gruppe-321` öffnet eine Gruppe direkt. `?z=Frauen` wählt einen Zielgruppen-Tag vor (Schreibweise egal, kombinierbar mit `?v=`; mehrere Werte müssen alle passen).
+
+**Pflege-Report:** Der tägliche Abruf erzeugt zusätzlich `pflege.html` (nicht verlinkt, `noindex`): getaggte Gruppen ohne Beschreibung, Gruppen ohne Bereich, ohne Art-Tag, ohne Wochentag/Uhrzeit, unbekannte Tags und eine Übersicht pro Bereich. Er enthält nur Gruppennamen und Tags. Finder und Report nutzen dieselbe Logik aus `assets/gruppen-logik.js`.
+
+**Wochentag:** ChurchTools liefert ihn als Zahl (1 = Montag … 6 = Samstag, 0/7 = Sonntag); `fetch-groups.js` übersetzt sie.
 
 ### Datenschutz (DSGVO)
 
