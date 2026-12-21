@@ -53,9 +53,9 @@ async function main() {
   console.log(`\n=== /calendars → ${cals.status}, ${list.length} Kalender`);
   for (const c of list) console.log(`  [${c.id}] ${c.name ?? c.nameTranslated} · public=${c.isPublic} · keys=${Object.keys(c).join(',')}`);
 
-  const pick = list.filter(c => /kind|jugend|teen|gemeinde|event/i.test(c.name ?? '')).slice(0, 4);
+  const pick = list.filter(c => [10, 3].includes(c.id));
   const from = new Date().toISOString().slice(0, 10);
-  const to = new Date(Date.now() + 56 * 864e5).toISOString().slice(0, 10);
+  const to = new Date(Date.now() + 182 * 864e5).toISOString().slice(0, 10);
   for (const c of pick) {
     let r = await get(`/calendars/appointments?calendar_ids[]=${c.id}&from=${from}&to=${to}`);
     let path = 'calendars/appointments';
@@ -67,9 +67,9 @@ async function main() {
       console.log('  Termin-Schlüssel:', Object.keys(a).join(', '));
       const base = a.base ?? a.appointment ?? a;
       if (base !== a) console.log('  base-Schlüssel:', Object.keys(base).join(', '));
-      for (const it of items.slice(0, 3)) {
+      for (const it of items.slice(0, 25)) {
         const b = it.base ?? it.appointment ?? it;
-        console.log(`  - ${b.title ?? b.caption} · ${it.calculated?.startDate ?? b.startDate} · repeatId=${b.repeatId ?? '-'} · image=${b.image ? 'ja' : 'nein'} · address=${b.address ? 'ja' : 'nein'}`);
+        console.log(`  - ${b.title ?? b.caption} · ${it.calculated?.startDate ?? b.startDate} · repeatId=${b.repeatId ?? '-'} · image=${b.image ? 'ja' : 'nein'} · address=${b.address ? 'ja' : 'nein'} · desc=${(b.description ?? b.information ?? '').length} · link=${b.link ? 'ja' : 'nein'} · allDay=${b.allDay}`);
       }
     }
   }
