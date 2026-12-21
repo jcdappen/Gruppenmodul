@@ -54,7 +54,14 @@
       return;
     }
     const zeige = alle => {
-      liste.innerHTML = (alle ? termine : termine.slice(0, n)).map(t => Termine.karte(t)).join('');
+      // Bei Serien den Text nur beim ersten Termin zeigen (id = <Termin-ID>-<Start>)
+      const gesehen = new Set();
+      liste.innerHTML = (alle ? termine : termine.slice(0, n)).map(t => {
+        const serie = String(t.id).split('-')[0];
+        const mitText = !gesehen.has(serie);
+        gesehen.add(serie);
+        return Termine.karte(t, { mitText });
+      }).join('');
       mehr.hidden = alle || termine.length <= n;
     };
     mehr.textContent = `Alle ${termine.length} Termine anzeigen`;
