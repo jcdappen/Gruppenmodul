@@ -5,32 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mitmachen – Gemeinde Konkordia</title>
   <style>
-    @font-face {
-      font-family: 'GrotesqueSC';
-      src: url('assets/fonts/GrotesqueRegSC.ttf') format('truetype');
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Gothic725';
-      src: url('assets/fonts/gothic725b.ttf') format('truetype');
-      font-weight: 700;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Gothic720';
-      src: url('assets/fonts/gothic720l.ttf') format('truetype');
-      font-weight: 300;
-      font-display: swap;
-    }
+    @font-face { font-family: 'Archivo'; src: url('assets/fonts/Archivo-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Archivo'; src: url('assets/fonts/Archivo-Italic-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Archivo Expanded'; src: url('assets/fonts/ArchivoExpanded-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+    
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
       height: auto;
-      background: #f1ece6;
-      font-family: 'Gothic720', Arial, sans-serif;
-      color: #1c1a18;
+      background: #faf7f2;
+      font-family: 'Archivo', Arial, sans-serif;
+      color: #1f1a17;
       -webkit-user-select: none;
       user-select: none;
       cursor: default;
@@ -61,20 +48,20 @@
       padding: 13px 24px;
       border-radius: 8px;
       cursor: pointer;
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 15px;
       letter-spacing: 1px;
       min-height: 52px;
       transition: background 0.15s, color 0.15s;
     }
-    .back-btn:active { background: rgba(0,0,0,.18); color: #1c1a18; }
-    .back-btn:hover  { background: rgba(0,0,0,.13); color: #1c1a18; }
+    .back-btn:active { background: rgba(0,0,0,.18); color: #1f1a17; }
+    .back-btn:hover  { background: rgba(0,0,0,.13); color: #1f1a17; }
 
     /* ── MAIN CONTENT ───────────────────────────────── */
     .main {
       flex: 1;
       padding: 0 32px 24px;
-      background: #f1ece6;
+      background: #faf7f2;
       position: relative;
     }
 
@@ -87,16 +74,16 @@
 
     .hs-greeting { margin-top: 20px; margin-bottom: 16px; }
     .hs-greeting-title {
-      font-family: 'Gothic725', Arial, sans-serif;
+      font-family: 'Archivo', Arial, sans-serif;
       font-weight: 700;
       font-size: 26px;
-      color: #1c1a18;
+      color: #1f1a17;
     }
     .hs-greeting-sub {
-      font-family: 'Gothic720', Arial, sans-serif;
-      font-weight: 300;
+      font-family: 'Archivo', Arial, sans-serif;
+      font-weight: 400;
       font-size: 15px;
-      color: #4d4d4d;
+      color: #6b625a;
       margin-top: 6px;
     }
 
@@ -108,7 +95,7 @@
 
     .hs-row {
       background: #fff;
-      border-radius: 18px;
+      border-radius: 12px;
       /* Feste Höhe: nötig, damit .hs-photo über aspect-ratio exakt quadratisch wird */
       height: 176px;
       display: flex;
@@ -142,26 +129,26 @@
       justify-content: center;
     }
     .hs-eyebrow {
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 12px;
       letter-spacing: .2em;
       text-transform: uppercase;
       margin-bottom: 7px;
-      color: #4d4d4d;
+      color: #6b625a;
     }
     .hs-title {
-      font-family: 'Gothic725', Arial, sans-serif;
+      font-family: 'Archivo', Arial, sans-serif;
       font-weight: 700;
       font-size: 24px;
-      color: #1c1a18;
+      color: #1f1a17;
       margin-bottom: 7px;
     }
     .hs-desc {
-      font-family: 'Gothic720', Arial, sans-serif;
-      font-weight: 300;
+      font-family: 'Archivo', Arial, sans-serif;
+      font-weight: 400;
       font-size: 15px;
       line-height: 1.5;
-      color: #4d4d4d;
+      color: #6b625a;
       max-width: 480px;
     }
 
@@ -173,7 +160,7 @@
       flex-shrink: 0;
     }
     .hs-cta-label {
-      font-family: 'Gothic725', Arial, sans-serif;
+      font-family: 'Archivo', Arial, sans-serif;
       font-weight: 700;
       font-size: 13px;
       letter-spacing: .04em;
@@ -200,7 +187,7 @@
 
     .bc-card {
       background: #fff;
-      border-radius: 18px;
+      border-radius: 12px;
       min-height: 110px;
       display: flex;
       align-items: stretch;
@@ -230,27 +217,27 @@
       justify-content: center;
     }
     .bc-eyebrow {
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 11px;
       letter-spacing: .2em;
       text-transform: uppercase;
       margin-bottom: 5px;
     }
     .bc-name {
-      font-family: 'Gothic725', Arial, sans-serif;
+      font-family: 'Archivo', Arial, sans-serif;
       font-weight: 700;
       font-size: 20px;
-      color: #1c1a18;
+      color: #1f1a17;
       margin-bottom: 5px;
       letter-spacing: normal;
       text-align: left;
     }
     .bc-desc {
-      font-family: 'Gothic720', Arial, sans-serif;
-      font-weight: 300;
+      font-family: 'Archivo', Arial, sans-serif;
+      font-weight: 400;
       font-size: 14px;
       line-height: 1.5;
-      color: #4d4d4d;
+      color: #6b625a;
       max-width: 460px;
       text-align: left;
     }
@@ -263,7 +250,7 @@
       flex-shrink: 0;
     }
     .bc-cta-label {
-      font-family: 'Gothic725', Arial, sans-serif;
+      font-family: 'Archivo', Arial, sans-serif;
       font-weight: 700;
       font-size: 12px;
       letter-spacing: .04em;
@@ -290,18 +277,18 @@
       margin-bottom: 16px;
     }
     .kg-header-title {
-      font-family: 'Gothic725', Arial, sans-serif;
+      font-family: 'Archivo', Arial, sans-serif;
       font-weight: 700;
       font-size: 20px;
-      color: #1c1a18;
+      color: #1f1a17;
       letter-spacing: normal;
       text-transform: none;
     }
     .kg-header-sub {
-      font-family: 'Gothic720', Arial, sans-serif;
-      font-weight: 300;
+      font-family: 'Archivo', Arial, sans-serif;
+      font-weight: 400;
       font-size: 15px;
-      color: #4d4d4d;
+      color: #6b625a;
       margin-top: 5px;
     }
 
@@ -313,7 +300,7 @@
 
     .kg-card {
       background: #fff;
-      border-radius: 18px;
+      border-radius: 12px;
       min-height: 110px;
       display: flex;
       align-items: stretch;
@@ -343,29 +330,29 @@
       justify-content: center;
     }
     .kg-label {
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 11px;
       letter-spacing: .2em;
       text-transform: uppercase;
       margin-bottom: 5px;
-      color: #4d4d4d;
+      color: #6b625a;
     }
     .kg-name {
-      font-family: 'Gothic725', Arial, sans-serif;
+      font-family: 'Archivo', Arial, sans-serif;
       font-weight: 700;
       font-size: 20px;
-      color: #1c1a18;
+      color: #1f1a17;
       margin-bottom: 5px;
       letter-spacing: normal;
       text-align: left;
       line-height: 1.2;
     }
     .kg-desc {
-      font-family: 'Gothic720', Arial, sans-serif;
-      font-weight: 300;
+      font-family: 'Archivo', Arial, sans-serif;
+      font-weight: 400;
       font-size: 14px;
       line-height: 1.5;
-      color: #4d4d4d;
+      color: #6b625a;
       max-width: 460px;
       text-align: left;
     }
@@ -377,7 +364,7 @@
       flex-shrink: 0;
     }
     .kg-cta-label {
-      font-family: 'Gothic725', Arial, sans-serif;
+      font-family: 'Archivo', Arial, sans-serif;
       font-weight: 700;
       font-size: 12px;
       letter-spacing: .04em;
@@ -408,25 +395,25 @@
       align-items: center;
       justify-content: center;
       gap: 16px;
-      color: #bbb;
+      color: #d6ccbf;
     }
     .kg-detail-placeholder-icon {
       width: 64px;
       height: 64px;
-      background: #e8e4e0;
+      background: #d6ccbf;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .kg-detail-placeholder p {
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       letter-spacing: 2px;
       font-size: 14px;
     }
     .kg-detail-placeholder small {
       font-size: 12px;
-      color: #ccc;
+      color: #d6ccbf;
     }
 
     /* ── DETAILANSICHT (Visionsbereiche) ────────────── */
@@ -450,10 +437,10 @@
     .detail-bereich-icon { width: 40px; height: 40px; flex-shrink: 0; }
     .detail-bereich-icon svg { width: 40px; height: 40px; }
     .detail-bereich-name {
-      font-family: 'Gothic725', Arial, sans-serif;
+      font-family: 'Archivo', Arial, sans-serif;
       font-weight: 700;
       font-size: 22px;
-      color: #1c1a18;
+      color: #1f1a17;
       letter-spacing: normal;
     }
 
@@ -484,7 +471,7 @@
       margin-bottom: 12px;
     }
     .section-head-title {
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 14px;
       letter-spacing: 3px;
       text-transform: uppercase;
@@ -498,7 +485,7 @@
 
     .group-tile {
       background: #ffffff;
-      border-radius: 14px;
+      border-radius: 12px;
       cursor: pointer;
       overflow: hidden;
       display: flex;
@@ -518,7 +505,7 @@
       flex-shrink: 0;
       object-fit: cover;
       display: block;
-      background: #ddd;
+      background: #d6ccbf;
     }
 
     .group-tile-footer {
@@ -530,10 +517,10 @@
       gap: 14px;
     }
     .group-tile-name {
-      font-family: 'Gothic725', Arial, sans-serif;
+      font-family: 'Archivo', Arial, sans-serif;
       font-size: 18px;
       font-weight: 700;
-      color: #1c1a18;
+      color: #1f1a17;
       line-height: 1.25;
       flex: 1;
       letter-spacing: normal;
@@ -578,15 +565,15 @@
       animation: popIn 0.18s cubic-bezier(0.34,1.26,0.64,1);
     }
     .tag-popup-title {
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 14px;
       letter-spacing: 2px;
-      color: #1a1a1a;
+      color: #1f1a17;
       margin-bottom: 6px;
     }
     .tag-popup-sub {
       font-size: 13px;
-      color: #999;
+      color: #6b625a;
       margin-bottom: 16px;
       line-height: 1.5;
     }
@@ -597,11 +584,11 @@
     }
     .tag-filter-btn {
       padding: 9px 18px;
-      border-radius: 50px;
-      border: 2px solid #ddd;
+      border-radius: 6px;
+      border: 2px solid #d6ccbf;
       background: transparent;
-      color: #555;
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      color: #6b625a;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 12px;
       letter-spacing: 1px;
       cursor: pointer;
@@ -619,18 +606,18 @@
       margin-top: 16px;
       width: 100%;
       padding: 12px;
-      background: #f1eeeb;
+      background: #faf7f2;
       border: none;
       border-radius: 3px;
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 12px;
       letter-spacing: 1.5px;
-      color: #888;
+      color: #6b625a;
       cursor: pointer;
       min-height: 44px;
     }
-    .tag-popup-close:active { background: #e8e4e0; color: #555; }
-    .tag-popup-close:hover { background: #e8e4e0; color: #555; }
+    .tag-popup-close:active { background: #d6ccbf; color: #6b625a; }
+    .tag-popup-close:hover { background: #d6ccbf; color: #6b625a; }
 
     /* ── TAG-ERGEBNISANSICHT ────────────────────────── */
     #tagresultview {
@@ -646,20 +633,20 @@
       margin-bottom: 14px;
     }
     .tagresult-label {
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 12px;
       letter-spacing: 2px;
-      color: #999;
+      color: #6b625a;
     }
     .tagresult-tag {
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 20px;
       letter-spacing: 1.5px;
       color: #bb2232;
     }
     .tagresult-count {
       font-size: 13px;
-      color: #bbb;
+      color: #d6ccbf;
       margin-left: auto;
     }
     .tagresult-grid {
@@ -686,19 +673,19 @@
       border-radius: 3px;
       object-fit: cover;
       flex-shrink: 0;
-      background: #eee;
+      background: #efe8dc;
     }
     .tagresult-tile-info { flex: 1; min-width: 0; }
     .tagresult-tile-name {
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       font-size: 13px;
-      color: #1a1a1a;
+      color: #1f1a17;
       margin-bottom: 3px;
     }
     .tagresult-tile-bereich {
       font-size: 10px;
       letter-spacing: 1px;
-      color: #bbb;
+      color: #d6ccbf;
     }
 
     /* Kontakt-Popup-Markup (ungenutzt) ausblenden */
@@ -715,7 +702,7 @@
       gap: 16px;
     }
     #loading p {
-      font-family: 'GrotesqueSC', Arial, sans-serif;
+      font-family: 'Archivo Expanded', 'Archivo', Arial, sans-serif; font-weight: 700;
       letter-spacing: 2px;
       color: rgba(0,0,0,0.3);
       font-size: 14px;
@@ -956,7 +943,7 @@
       <div class="modal-group-name">Schreib uns!</div>
     </div>
     <div class="modal-body" style="flex-direction:column; align-items:center; text-align:center; gap:20px;">
-      <div style="font-family:'Gothic720',Arial,sans-serif; font-weight:300; font-size:16px; color:#4d4d4d; line-height:1.7; max-width:320px;">
+      <div style="font-family:'Archivo', Arial,sans-serif; font-weight:400; font-size:16px; color:#6b625a; line-height:1.7; max-width:320px;">
         Wir freuen uns, wenn du mit uns in Kontakt trittst — egal ob du Fragen hast, mehr erfahren möchtest oder einfach Hallo sagen willst.
       </div>
       <div class="modal-qr-block">
@@ -979,8 +966,7 @@
   </div>
 </div>
 
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/vendor/qrcode.min.js"></script>
 <script>
 'use strict';
 
@@ -988,10 +974,10 @@ const BASE = 'https://jcdappen.github.io/Gruppenmodul';
 const CHURCHTOOLS = 'https://gemeindekonkordia.church.tools';
 
 const VB_CONFIG = [
-  { match: 'mit gott',       eyebrow: 'Mit Gott',       color: '#edc544', arrow: 'up',     desc: 'Wir lieben Gott mit unserem ganzen Sein und nehmen uns Zeit, seine Stimme zu hören.', cta: 'Entdecken' },
-  { match: 'transformation', eyebrow: 'Transformation', color: '#22bbac', arrow: 'cycle',  desc: 'Wir stehen in einem Prozess, Jesus in unserem ganzen Wesen ähnlicher zu werden.',    cta: 'Entdecken' },
-  { match: 'gemeinschaft',   eyebrow: 'Gemeinschaft',   color: '#abd075', arrow: 'down',   desc: 'Als Gottes Familie teilen wir Leben, wachsen geistlich und geben Raum für alle Menschen.', cta: 'Entdecken' },
-  { match: 'welt',           eyebrow: 'Welt',           color: '#bb2232', arrow: 'branch', desc: 'Wir gehen auf Menschen zu und tragen die Gute Nachricht in Wort und Tat in die Welt.', cta: 'Entdecken' },
+  { match: 'mit gott',       eyebrow: 'Mit Gott',       color: '#70141e', arrow: 'up',     desc: 'Wir lieben Gott mit unserem ganzen Sein und nehmen uns Zeit, seine Stimme zu hören.', cta: 'Entdecken' },
+  { match: 'transformation', eyebrow: 'Transformation', color: '#7d6620', arrow: 'cycle',  desc: 'Wir stehen in einem Prozess, Jesus in unserem ganzen Wesen ähnlicher zu werden.',    cta: 'Entdecken' },
+  { match: 'gemeinschaft',   eyebrow: 'Gemeinschaft',   color: '#5a6e3c', arrow: 'down',   desc: 'Als Gottes Familie teilen wir Leben, wachsen geistlich und geben Raum für alle Menschen.', cta: 'Entdecken' },
+  { match: 'welt',           eyebrow: 'Welt',           color: '#147067', arrow: 'branch', desc: 'Wir gehen auf Menschen zu und tragen die Gute Nachricht in Wort und Tat in die Welt.', cta: 'Entdecken' },
 ];
 
 const ARROWS = {
@@ -1027,7 +1013,7 @@ function norm(s) {
 
 function getConfig(vbName) {
   const n = norm(vbName);
-  return VB_CONFIG.find(c => n.includes(c.match)) || { color: '#555', arrow: 'up', desc: '' };
+  return VB_CONFIG.find(c => n.includes(c.match)) || { color: '#6b625a', arrow: 'up', desc: '' };
 }
 
 function hideAll() {
@@ -1100,7 +1086,7 @@ function buildKgDetail(type) {
     el.innerHTML = `
       <div class="kg-detail-placeholder">
         <div class="kg-detail-placeholder-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d6ccbf" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         </div>
         <p>${cfg.label}</p>
         <small>Gruppe „${cfg.groupName}" nicht in ChurchTools gefunden.</small>
@@ -1171,7 +1157,7 @@ function buildTeamsScreen() {
 
   const parent = allGroups.find(g => g.name === cfg.groupName);
   if (!parent) {
-    el.innerHTML = `<div class="kg-detail-placeholder"><div class="kg-detail-placeholder-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><p>Teams</p><small>Gruppe „${cfg.groupName}" nicht in ChurchTools gefunden.</small></div>`;
+    el.innerHTML = `<div class="kg-detail-placeholder"><div class="kg-detail-placeholder-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d6ccbf" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><p>Teams</p><small>Gruppe „${cfg.groupName}" nicht in ChurchTools gefunden.</small></div>`;
     return;
   }
 
@@ -1371,13 +1357,12 @@ function buildStartscreen() {
 }
 
 
-
 function openContactPopup() {
   const container = document.getElementById('contact-qrcode-container');
   container.innerHTML = '';
   const url = 'https://www.gemeinde-konkordia.de/kontakt';
   if (window.QRCode) {
-    new QRCode(container, { text: url, width: 170, height: 170, colorDark: '#1c1a18', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+    new QRCode(container, { text: url, width: 170, height: 170, colorDark: '#1f1a17', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
   } else {
     container.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${encodeURIComponent(url)}" width="170" height="170" alt="QR-Code">`;
   }
@@ -1385,7 +1370,6 @@ function openContactPopup() {
 }
 function closeContactPopup() { document.getElementById('contactPopupBg').classList.remove('open'); }
 function closeContactPopupBg(e) { if (e.target === document.getElementById('contactPopupBg')) closeContactPopup(); }
-
 
 function buildTagPopup() {
   const allTags = [...new Set(allGroups.flatMap(g => g.tags || []))].sort((a, b) => a.localeCompare(b, 'de'));
