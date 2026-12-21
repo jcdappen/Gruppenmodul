@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-21T18:20:48.815Z",
+  "generatedAt": "2026-12-21T19:37:10.165Z",
   "groups": [
     {
       "id": 124,
       "name": "Admins",
       "groupTypeId": 2,
       "parentGroupIds": [],
-      "description": "**Warum**  \nWer zu uns kommt – ob zum ersten Mal oder schon lange dabei – soll sich wahrgenommen und willkommen fühlen. Ein herzlicher Empfang macht den Unterschied.\n\n**Was**  \nWir begrüßen Gäste und Gemeindemitglieder an Sonntagen und bei besonderen Veranstaltungen – persönlich, freundlich und mit offenen Augen für neue Gesichter.\n\n**Wie**  \n- Gebet vor dem Gottesdienst (9:30 Uhr, Gebetsraum)  \n- Begrüßung am Eingang von 9:45 bis 10:15 Uhr  \n- Erstbesucher werden ans Willkommensteam weitergeleitet  \n- Kein extra Meeting – alle Infos kommen per E-Mail\n\n**Du kannst mitmachen**  \nDu begegnest anderen gern offen und herzlich? Dann bist du genau richtig. Ein warmes Auftreten und deine Persönlichkeit – das ist alles, was du brauchst.",
+      "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/124",
       "imageUrl": null,
       "tags": [],
@@ -32,54 +32,10 @@
       "description": "Nach \"Gott & die Welt\" und Alpha Kurs beginnt die Jüngerschaft - also lernen von und mit Jesus.  \nDas ist Ziel und Inhalt unserer Gruppe.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/271",
       "imageUrl": "assets/images/group-271.jpg",
-      "tags": [],
-      "meeting": {
-        "weekday": null,
-        "time": null,
-        "targetGroup": null,
-        "ageGroups": null
-      },
-      "settings": {
-        "isHidden": false,
-        "modules": []
-      },
-      "childGroupIds": []
-    },
-    {
-      "id": 321,
-      "name": "Alpha-Kurs - 2026",
-      "groupTypeId": 4,
-      "parentGroupIds": [
-        351
-      ],
-      "description": "Alpha ist eine Serie von rund zehn Treffen, die in entspannter Atmosphäre stattfinden.\n\nBei jedem der Treffen gibt es ein gemeinsames Essen, ein Thema und Gesprächsgruppen.\n\nDazu laden wir herzlich ein.\n\nStart ist ab der KW 4.  \nBitte gebe bei der Anmeldung die Wochentage und die Uhrzeit an, die für dich machbar sind.  \nVielen herzlichen Dank!\n\nDeine Gemeinde in der Konkordia Bühl",
-      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/321",
-      "imageUrl": "assets/images/group-321.jpg",
       "tags": [
         "Angebot",
-        "Leben mit Gott"
+        "Leben in Gemeinschaft"
       ],
-      "meeting": {
-        "weekday": null,
-        "time": null,
-        "targetGroup": null,
-        "ageGroups": null
-      },
-      "settings": {
-        "isHidden": false,
-        "modules": []
-      },
-      "childGroupIds": []
-    },
-    {
-      "id": 319,
-      "name": "An Weihnachten I(s)st keiner allein 25",
-      "groupTypeId": 4,
-      "parentGroupIds": [],
-      "description": null,
-      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/319",
-      "imageUrl": null,
-      "tags": [],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -137,7 +93,6 @@
       },
       "childGroupIds": [
         337,
-        277,
         257,
         274
       ]
@@ -457,6 +412,7 @@
       "imageUrl": "assets/images/group-82.jpg",
       "tags": [
         "Angebot",
+        "Frauen",
         "Leben in Gemeinschaft",
         "Mitarbeiten"
       ],
@@ -496,29 +452,6 @@
       "childGroupIds": []
     },
     {
-      "id": 277,
-      "name": "FSQ Region Süd-West Männerfreizeit 2025",
-      "groupTypeId": 4,
-      "parentGroupIds": [
-        195
-      ],
-      "description": "**Keine Anmeldung mehr möglich!**\n\n**Echt und Stark**\n\nEcht Starke Männer\n\n**Echt**, weil sie unter die Oberfläche blicken und der eigenen Vergangenheit, den Schwächen und Wunden nicht länger ausweichen.\n\n**Stark**, weil ihr Glaube ein festes Fundament und gesunde Ausdrucksformen gefunden hat. \n\nAls Gastsprecher wird uns **Pastor Henry Marten** aus Halle unterstützen gemeinsam „Echt & Stark“ zu werden!\n\nWir freuen uns auf dich!  \nDeine FSQ Region Süd-West Männercrew\n\n\n\n**Das solltest du wissen**  \n26.-28.09.2025 in der Pfalz-Jugendherberge Neustadt  \nPreis Vollverpflegung 110,-€; Unterbringung im Mehrbettzimmer; Handtücher,   \nfestes Schuhwerk, Sportklamotten, wetterfeste Kleidung und Badehose einpacken.\n\n**Freitag**  \nAbendessen  \nAnkommen & Ausblick\n\n**Samstag**  \nVormittag Echt & Stark  \nNachmittag Fun & Action  \nAbend Grill & Gemeinschaft\n\n**Sonntag**  \nVormittag Echt & Stark  \nMittagessen & Abreise\n\nWenn du auf **Anmelden** klickst bekommst du von uns eine Email mit dem Anmeldeformular.",
-      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/277",
-      "imageUrl": "assets/images/group-277.png",
-      "tags": [],
-      "meeting": {
-        "weekday": null,
-        "time": null,
-        "targetGroup": null,
-        "ageGroups": null
-      },
-      "settings": {
-        "isHidden": false,
-        "modules": []
-      },
-      "childGroupIds": []
-    },
-    {
       "id": 210,
       "name": "Fürbitte-Team",
       "groupTypeId": 2,
@@ -526,7 +459,10 @@
       "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/210",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Leben in Transformation",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -609,27 +545,6 @@
         "Leben mit Gott",
         "Mitarbeiten"
       ],
-      "meeting": {
-        "weekday": null,
-        "time": null,
-        "targetGroup": null,
-        "ageGroups": null
-      },
-      "settings": {
-        "isHidden": false,
-        "modules": []
-      },
-      "childGroupIds": []
-    },
-    {
-      "id": 285,
-      "name": "Gemeindefreizeit 2026 Orgagruppe",
-      "groupTypeId": 4,
-      "parentGroupIds": [],
-      "description": null,
-      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/285",
-      "imageUrl": null,
-      "tags": [],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -934,9 +849,7 @@
       "id": 95,
       "name": "Hauskreise in der Konkordia",
       "groupTypeId": 1,
-      "parentGroupIds": [
-        371
-      ],
+      "parentGroupIds": [],
       "description": "Gib einfach Stichwörter ein und dann bekommst du passende Kleingruppen vorgeschlagen.\n\nMit einem Klick auf \"Jetzt Anmelden\" kannst du den Leiter kontaktieren. Daraufhin bekommst eine E-Mail in der du die Anmeldung bestätigen musst. Bitte sieh auch in deinem Spam-Ordner nach. Der Leiter wird sich dann bei dir melden.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/95",
       "imageUrl": "assets/images/group-95.jpg",
@@ -1176,8 +1089,7 @@
       "name": "Jüngerschaftsgruppen in der Konkordia",
       "groupTypeId": 7,
       "parentGroupIds": [
-        302,
-        371
+        302
       ],
       "description": "# Jüngerschaftsgruppen\n\n## Warum\n\n- Gemeinsam Jesus ähnlicher werden in kleinen Gemeinschaften von bis zu 4 Personen.  \n- Raum für tiefe Beziehungen und ehrliche Gespräche über das Leben mit Jesus – geprägt von Vertrauen, Unterstützung und gemeinsamer Freude am Leben.\n\n\n## Wie\n\n- Regelmäßige verbindliche Treffen über zwei Jahre in geschlechtsspezifischen Gruppen oder als Ehepaargruppen  \n- Leben in Gemeinschaft: Echte Freundschaften entwickeln, Alltag teilen, Vertrauen aufbauen  \n- Leben in Transformation: Persönlich über Veränderung sprechen, einander begleiten, Jesus ähnlicher werden  \n- Jüngerschaftsfragen reflektieren: Beziehung zu Gott, zu Mitmenschen, zu mir selbst  \n- Gemeinsames Essen  \n- Austausch über persönlichen Jüngerschaftsplan und nächste Wachstumsschritte  \n- Konkretes und persönliches Gebet füreinander  \n- Geschützter Raum mit Diskretion und geteilter Verantwortung\n\n## Was\n\n- Kleine, vertraute Gruppen (bis zu 4 Personen plus Leitung) in geschütztem Rahmen, die sich regelmäßig treffen, um gemeinsam im Glauben zu wachsen und einander zu begleiten.\n\n## Du hast Lust mitzumachen?\n\nSchön wäre, wenn Du Freude an kleinen Gruppen hast und bereit bist, dein Leben mit anderen zu teilen. Was uns besonders am Herzen liegt: Offenheit. Authentizität. Menschen dürfen hier den Glauben kennenlernen. Gemeinsam wachsen wir im Glauben. Und lernen, wie wir für unsere Welt relevant sein können.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/270",
@@ -1513,7 +1425,6 @@
         "modules": []
       },
       "childGroupIds": [
-        321,
         115,
         299
       ]
@@ -1654,6 +1565,7 @@
       "imageUrl": "assets/images/group-44.jpg",
       "tags": [
         "Angebot",
+        "Frauen",
         "Leben in Gemeinschaft"
       ],
       "meeting": {
@@ -1702,7 +1614,11 @@
       "description": "**Warum**  \nEine Zeit nur für Männer – zum Kraftschöpfen, für gute Gespräche und echte Gemeinschaft. Freundschaft leben und Siege sowie Herausforderungen des Lebens gemeinsam meistern – fest im Glauben, mannhaft und stark.\n\n**Was**  \nRegelmäßige Treffen für Männer mit Impulsen, Austausch und Gemeinschaft in entspannter Atmosphäre.\n\n**Wie**  \n- Regelmäßige Männertreffen mit Glaube, Gemeinschaft und Inspiration  \n- Impulse zu relevanten Männerthemen  \n- Offener Austausch über Siege und Herausforderungen des Lebens  \n- Raum für ehrliche Gespräche und gegenseitige Ermutigung  \n- Gemeinsame Aktivitäten und Events  \n- Das Team trifft sich regelmäßig nach festem Terminplan\n\n**Du kannst mitmachen**  \nDu schätzt echte Gemeinschaft mit Männern und willst deinen Glauben mit anderen leben? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Offenheit, Verlässlichkeit und dass du dich mit deiner Persönlichkeit einbringst.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/331",
       "imageUrl": "assets/images/group-331.jpg",
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft",
+        "Männer"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1725,7 +1641,10 @@
       "description": "**Warum**  \nGottes Liebe und Hoffnung in unserer Stadt und weltweit teilen – berufen, Menschen mit der guten Nachricht zu erreichen und nachhaltige Veränderung zu bewirken.\n\n**Was**  \nWir unterstützen und fördern Missionsprojekte im In- und Ausland und sind lokal in unserer Stadt aktiv.\n\n**Wie**  \n- Lokale Missionseinsätze und Aktionen in unserer Stadt  \n- Gebetsabende für Mission und Missionare  \n- Kreative Vermittlung von Missionsthemen in der Gemeinde  \n- Das Team koordiniert sich eigenverantwortlich nach Bedarf\n\n**Du kannst mitmachen**  \nDu hast eine Leidenschaft für Mission und ein Herz für Menschen weltweit? Dann bist du genau richtig. Was uns besonders am Herzen liegt: Organisationstalent, Weitblick, interkulturelle Offenheit und ein aktives Gebetsleben.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/91",
       "imageUrl": "assets/images/group-91.jpg",
-      "tags": [],
+      "tags": [
+        "Leben in der Welt",
+        "Mitarbeiten"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
@@ -1775,27 +1694,6 @@
       "meeting": {
         "weekday": "Samstag",
         "time": "15:00 Uhr",
-        "targetGroup": null,
-        "ageGroups": null
-      },
-      "settings": {
-        "isHidden": false,
-        "modules": []
-      },
-      "childGroupIds": []
-    },
-    {
-      "id": 324,
-      "name": "Mitarbeiter Dankefest 2026",
-      "groupTypeId": 4,
-      "parentGroupIds": [],
-      "description": null,
-      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/324",
-      "imageUrl": null,
-      "tags": [],
-      "meeting": {
-        "weekday": null,
-        "time": null,
         "targetGroup": null,
         "ageGroups": null
       },
@@ -1883,27 +1781,6 @@
       ],
       "description": "Neustart Online\n\nHERZLICHEN GLÜCKWUNSCH\n\nWir als Gemeinde in der Konkordia freuen uns sehr mit dir, dass du heute die Entscheidung für ein Leben mit Jesus getroffen hast! Wir feiern mit dir! Die beste Entscheidung! \n\nBitte fülle doch dieses Formular aus, denn wir möchten dir gerne eine Mail schreiben und eine Bibel und ein Neustart Heft, mit ein paar Tipps für deine ersten Schritte mit Gott, schenken. \n\nWenn du uns deine Telefonnummer gibst, rufen wir dich auch sehr gerne persönlich an. Vielen Dank. Wir freuen uns auf dich! Dein Konkordia Team",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/225",
-      "imageUrl": null,
-      "tags": [],
-      "meeting": {
-        "weekday": null,
-        "time": null,
-        "targetGroup": null,
-        "ageGroups": null
-      },
-      "settings": {
-        "isHidden": false,
-        "modules": []
-      },
-      "childGroupIds": []
-    },
-    {
-      "id": 238,
-      "name": "News Feed",
-      "groupTypeId": 3,
-      "parentGroupIds": [],
-      "description": null,
-      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/238",
       "imageUrl": null,
       "tags": [],
       "meeting": {
@@ -2113,9 +1990,7 @@
       "id": 170,
       "name": "Teams Verzeichnis",
       "groupTypeId": 2,
-      "parentGroupIds": [
-        371
-      ],
+      "parentGroupIds": [],
       "description": "Teams sind deine Möglichkeit, diese Kirche aktiv mitzugestalten. Egal ob du ein Spezialist bist, oder noch gar nicht so recht weißt, wo deine Talente liegen: wir helfen dir den richtigen Platz in unserer Gemeinde zu finden. In einem Team erlebst du geniale Gemeinschaft und kannst dein Potential entfalten.",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/170",
       "imageUrl": null,
@@ -2188,52 +2063,6 @@
         16,
         150,
         147
-      ]
-    },
-    {
-      "id": 282,
-      "name": "Test",
-      "groupTypeId": 2,
-      "parentGroupIds": [],
-      "description": null,
-      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/282",
-      "imageUrl": null,
-      "tags": [],
-      "meeting": {
-        "weekday": null,
-        "time": null,
-        "targetGroup": null,
-        "ageGroups": null
-      },
-      "settings": {
-        "isHidden": false,
-        "modules": []
-      },
-      "childGroupIds": []
-    },
-    {
-      "id": 371,
-      "name": "Test_web",
-      "groupTypeId": 5,
-      "parentGroupIds": [],
-      "description": null,
-      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/371",
-      "imageUrl": null,
-      "tags": [],
-      "meeting": {
-        "weekday": null,
-        "time": null,
-        "targetGroup": null,
-        "ageGroups": null
-      },
-      "settings": {
-        "isHidden": false,
-        "modules": []
-      },
-      "childGroupIds": [
-        95,
-        270,
-        170
       ]
     },
     {
@@ -2399,7 +2228,11 @@
       "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/110",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Jugend",
+        "Leben in Gemeinschaft"
+      ],
       "meeting": {
         "weekday": null,
         "time": null,
