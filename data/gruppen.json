@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:37:10.165Z",
+  "generatedAt": "2026-12-21T19:47:59.363Z",
   "groups": [
     {
       "id": 124,
@@ -1711,7 +1711,10 @@
       "description": "# **FRÜHSTÜCKAUF DEM BAUERNHOF**\n\nSamstag, 30. Januar 2027, 9:30 Uhr bis 12:30 Uhr\n\nAlle Mitarbeitenden sind herzlich eingeladen, gern auch mit Kindern. Bitte Hunger mitbringen!\n\nBauernhof Konkordia\\\nEisenbahnstraße 31, 77815 Bühl",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/397",
       "imageUrl": null,
-      "tags": [],
+      "tags": [
+        "Angebot",
+        "Leben in Gemeinschaft"
+      ],
       "meeting": {
         "weekday": "Samstag",
         "time": "09:30",

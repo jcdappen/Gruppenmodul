@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:37:10.931Z",
+  "generatedAt": "2026-12-21T19:48:12.311Z",
   "von": "2026-12-21",
   "bis": "2027-03-15",
   "kalender": [
@@ -36,6 +36,36 @@
       "teens": false
     },
     {
+      "id": "1114477-2027-01-14T14:00:00Z",
+      "kalender": "senioren",
+      "gruppeId": 291,
+      "titel": "Gott und die Welt Cafe",
+      "untertitel": "Senioren Cafe im CHD",
+      "start": "2027-01-14T14:00:00Z",
+      "ende": "2027-01-14T15:30:00Z",
+      "ganztags": false,
+      "ort": "Tagespflege Rebland (CHD), Steinbacher Str. 79, 76534 Baden Baden - Steinbach",
+      "text": "Liebe Senioren, wir laden Sie herzlich zu unserem Senioren Café ein, wo Sie neue Freunde treffen, interessante Gespräche führen und sich von biblischen Impulsen inspirieren lassen können. Das Café wird vom CHD und der Gemeinde in der Konkordia gemeinsam veranstaltet. Wir freuen …",
+      "bild": null,
+      "link": null,
+      "teens": false
+    },
+    {
+      "id": "1114477-2027-02-04T14:00:00Z",
+      "kalender": "senioren",
+      "gruppeId": 291,
+      "titel": "Gott und die Welt Cafe",
+      "untertitel": "Senioren Cafe im CHD",
+      "start": "2027-02-04T14:00:00Z",
+      "ende": "2027-02-04T15:30:00Z",
+      "ganztags": false,
+      "ort": "Tagespflege Rebland (CHD), Steinbacher Str. 79, 76534 Baden Baden - Steinbach",
+      "text": "Liebe Senioren, wir laden Sie herzlich zu unserem Senioren Café ein, wo Sie neue Freunde treffen, interessante Gespräche führen und sich von biblischen Impulsen inspirieren lassen können. Das Café wird vom CHD und der Gemeinde in der Konkordia gemeinsam veranstaltet. Wir freuen …",
+      "bild": null,
+      "link": null,
+      "teens": false
+    },
+    {
       "id": "1114474-2027-02-27T14:00:00Z",
       "kalender": "kinder",
       "gruppeId": 8,
@@ -46,6 +76,21 @@
       "ganztags": false,
       "ort": null,
       "text": null,
+      "bild": null,
+      "link": null,
+      "teens": false
+    },
+    {
+      "id": "1114477-2027-03-04T14:00:00Z",
+      "kalender": "senioren",
+      "gruppeId": 291,
+      "titel": "Gott und die Welt Cafe",
+      "untertitel": "Senioren Cafe im CHD",
+      "start": "2027-03-04T14:00:00Z",
+      "ende": "2027-03-04T15:30:00Z",
+      "ganztags": false,
+      "ort": "Tagespflege Rebland (CHD), Steinbacher Str. 79, 76534 Baden Baden - Steinbach",
+      "text": "Liebe Senioren, wir laden Sie herzlich zu unserem Senioren Café ein, wo Sie neue Freunde treffen, interessante Gespräche führen und sich von biblischen Impulsen inspirieren lassen können. Das Café wird vom CHD und der Gemeinde in der Konkordia gemeinsam veranstaltet. Wir freuen …",
       "bild": null,
       "link": null,
       "teens": false
