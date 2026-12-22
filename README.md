@@ -84,13 +84,7 @@ Eine Gruppe erscheint nur, wenn sie **eine Beschreibung hat**, **nicht versteckt
 
 **Kleingruppen und Jüngerschaftsgruppen** werden gebündelt: Eine Gruppe vom Typ *Kleingruppe* oder *Jüngerschaftsgruppe*, deren Elterngruppe denselben Gruppentyp hat und selbst sichtbar ist (z. B. „Hauskreise in der Konkordia“, „Jüngerschaftsgruppen in der Konkordia“), erscheint nicht als eigene Karte, sondern in der Detailansicht der Elterngruppe unter „Die Gruppen“ – mit eigenem Kontakt-Link. Bereich und Art kommen von der Elterngruppe; die einzelnen Gruppen brauchen nur ihre Zielgruppen-Tags (die Suche und der Zielgruppen-Filter berücksichtigen sie). `#gruppe-<ID>` einer einzelnen Gruppe öffnet die Elternkarte.
 
-**Einbettung** (gleiches Resize-Snippet wie bei `embed.html`):
-
-```html
-<iframe data-gidk src="https://jcdappen.github.io/Gruppenmodul/gruppenfinder.html"
-  width="100%" height="0" frameborder="0" scrolling="no"
-  style="border:none;width:100%;display:block;overflow:hidden;"></iframe>
-```
+**Einbettung** – siehe [Einbetten auf SnapPages](#einbetten-auf-snappages). Der Gruppenfinder liest `?v=`, `?typ=`, `?z=` und `#gruppe-…` auch von der SnapPages-Seite, auf der er eingebettet ist.
 
 Parameter: `?v=leben-mit-gott` (bzw. `leben-in-transformation`, `leben-in-gemeinschaft`, `leben-in-der-welt`) wählt einen Bereich vor, `?typ=mitarbeit` öffnet „Mitarbeiten“, `#gruppe-321` öffnet eine Gruppe direkt. `?z=Frauen` wählt einen Zielgruppen-Tag vor (Schreibweise egal, kombinierbar mit `?v=`; mehrere Werte müssen alle passen).
 
@@ -121,11 +115,42 @@ Termine erscheinen an drei Stellen:
 2. **Gruppenfinder, Detailansicht:** „Nächste Termine“ (bis zu 3) bei Konkordia Kids, Jugend, Konkordia Senioren und jeder Gruppe, der ein Termin über den Titel zugeordnet ist.
 3. **Gruppenfinder, „Demnächst“:** 3 Termine im gewählten Bereich, nur in „Dabei sein“. Einmalige Veranstaltungen haben Vorrang, jede Serie erscheint höchstens einmal. Termine ohne Gruppe nur unter „Alle Bereiche“. Ohne Termine wird die Leiste ausgeblendet.
 
+Einbettung: siehe [Einbetten auf SnapPages](#einbetten-auf-snappages), mit `termine-embed.html?k=kinder` (bzw. `jugend`, `teens`, `senioren`, `gemeinde`; optional `&n=4`).
+
+## Einbetten auf SnapPages
+
+In einen **HTML-/Code-Baustein** der SnapPages-Seite. Das Script lässt den Rahmen mit dem Inhalt mitwachsen und reicht beim Gruppenfinder `?v=`, `?typ=`, `?z=` und `#gruppe-…` der Seitenadresse weiter. So genügt **eine** Seite `/gruppen` für alle Menüpunkte, z. B. `/gruppen?v=leben-mit-gott` oder `/gruppen?typ=mitarbeit`. Script **einmal pro Seite**, auch wenn mehrere Embeds darauf stehen; es steht immer **unter** den iframes.
+
 ```html
-<iframe data-gidk src="https://jcdappen.github.io/Gruppenmodul/termine-embed.html?k=kinder"
+<iframe data-gidk src="https://jcdappen.github.io/Gruppenmodul/gruppenfinder.html"
   width="100%" height="0" frameborder="0" scrolling="no"
   style="border:none;width:100%;display:block;overflow:hidden;"></iframe>
+
+<script>
+  (function () {
+    // Rahmenhöhe an den Inhalt anpassen
+    window.addEventListener('message', function (e) {
+      if (!e.data || e.data.type !== 'gidk-resize') return;
+      document.querySelectorAll('iframe[data-gidk]').forEach(function (f) {
+        if (f.contentWindow === e.source) f.style.height = e.data.height + 'px';
+      });
+    });
+    // ?v= ?typ= ?z= und #gruppe-… der Seite an den Gruppenfinder weitergeben
+    var seite = new URLSearchParams(location.search);
+    var gruppe = /^#gruppe-\d+$/.test(location.hash) ? location.hash : '';
+    document.querySelectorAll('iframe[data-gidk]').forEach(function (f) {
+      if (f.src.indexOf('gruppenfinder.html') < 0) return;
+      var url = new URL(f.src);
+      ['v', 'typ'].forEach(function (k) { if (seite.get(k)) url.searchParams.set(k, seite.get(k)); });
+      seite.getAll('z').forEach(function (z) { url.searchParams.append('z', z); });
+      if (gruppe) url.hash = gruppe;
+      if (url.href !== f.src) f.src = url.href;
+    });
+  })();
+</script>
 ```
+
+Für ein Termin-Embed nur den `src` tauschen, z. B. `https://jcdappen.github.io/Gruppenmodul/termine-embed.html?k=kinder`. Steht auf einer Seite schon ein Embed mit Script, kommt für weitere Embeds nur das `<iframe>` dazu.
 
 ### Datenschutz (DSGVO)
 
