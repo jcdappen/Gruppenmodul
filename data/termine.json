@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T10:59:33.833Z",
-  "von": "2026-12-22",
-  "bis": "2027-03-16",
+  "generatedAt": "2026-12-23T11:07:49.719Z",
+  "von": "2026-12-23",
+  "bis": "2027-03-17",
   "kalender": [
     {
       "key": "kinder",
@@ -25,54 +25,6 @@
     }
   ],
   "termine": [
-    {
-      "id": "1114402-2026-12-22T14:30:00Z",
-      "kalender": "gemeinde",
-      "gruppeId": 64,
-      "titel": "Espresso & mehr... Weihnachtsfeier",
-      "untertitel": "Wir möchten am letzten Schultag alle Weihnachten feiern mit Familien und Freunden",
-      "start": "2026-12-22T14:30:00Z",
-      "ende": "2026-12-22T21:00:00Z",
-      "ganztags": false,
-      "ort": "Gemeinde in der Konkordia Bühl, Eisenbahnstrasse 31, 77815 Bühl",
-      "text": "Weihnachtsfeier Espresso und mehr ausnahmsweise Dienstag",
-      "bild": null,
-      "link": null,
-      "teens": false,
-      "serie": false
-    },
-    {
-      "id": "1113955-2026-12-22T16:30:00Z",
-      "kalender": "gemeinde",
-      "gruppeId": null,
-      "titel": "Selbsthilfegruppe Lichtblicke",
-      "untertitel": null,
-      "start": "2026-12-22T16:30:00Z",
-      "ende": "2026-12-22T18:00:00Z",
-      "ganztags": false,
-      "ort": null,
-      "text": "Ralph Weber leitet die Gruppe",
-      "bild": null,
-      "link": null,
-      "teens": false,
-      "serie": true
-    },
-    {
-      "id": "1113913-2026-12-23T08:30:00Z",
-      "kalender": "kinder",
-      "gruppeId": 8,
-      "titel": "Generalprobe Krippenspiel",
-      "untertitel": null,
-      "start": "2026-12-23T08:30:00Z",
-      "ende": "2026-12-23T10:00:00Z",
-      "ganztags": false,
-      "ort": null,
-      "text": null,
-      "bild": null,
-      "link": null,
-      "teens": false,
-      "serie": false
-    },
     {
       "id": "1114498-2026-12-23T08:30:00Z",
       "kalender": "gemeinde",
@@ -684,7 +636,7 @@
     {
       "id": "1113467-2027-02-05",
       "kalender": "gemeinde",
-      "gruppeId": null,
+      "gruppeId": 407,
       "titel": "Exerzitien",
       "untertitel": null,
       "start": "2027-02-05",

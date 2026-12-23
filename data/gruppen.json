@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T10:59:30.460Z",
+  "generatedAt": "2026-12-23T11:07:46.079Z",
   "groups": [
     {
       "id": 124,
@@ -373,6 +373,30 @@
         64,
         115
       ]
+    },
+    {
+      "id": 407,
+      "name": "Exerzitien",
+      "groupTypeId": 4,
+      "parentGroupIds": [],
+      "description": "**Warum**\\\nExerzitien haben in der Kirchengeschichte eine lange Tradition. Es geht darum, das geistliche Leben einzuüben (lat. exercitia spiritualia). Dabei steht nicht die eigene Leistung im Vordergrund, sondern die Offenheit, von Gott beschenkt zu werden. In der Stille entsteht Raum für Begegnung mit Gott – für Klärung, Umkehr, (Neu-)Ausrichtung und Versöhnung.\n\n**Was**\\\nFünftägige Kurzexerzitien im Schweigen, zweimal im Jahr (Februar und August) im Henhöferheim in Bad Herrenalb. Ein gemeinsames Angebot von Brücke zum Leben e.V. und der Gemeinde in der Konkordia, begleitet von geistlichen Begleiterinnen und Begleitern aus Freikirche und katholischer Kirche.\n\n**Wie**\n\n* Zeiten der Stille, Bibelbetrachtung und Gebet\n* Feier des Abendmahls\n* tägliches Begleitgespräch mit einer geistlichen Begleitung\n* durchgängiges Schweigen während der Tage\n* Kosten: 370 € (Standard-Zimmer) bzw. 475 € (Zimmer mit Nasszelle), zzgl. 200 € Kursgebühr – inklusive Vollpension, Begleitgespräch und Materialien. Wer wenig verdient, kann ermäßigt teilnehmen, solange andere etwas mehr geben.\n* Die Plätze sind begrenzt – melde dich frühzeitig an. Ein telefonisches Vorgespräch ist möglich.\n\n**Für wen**\\\nFür alle, die zum Beispiel\n\n* ihre Beziehung zu Gott vertiefen wollen\n* vor einer Entscheidung stehen\n* sich Heilung erhoffen\n* offen und frei für Gottes Willen werden möchten\n* bereit sind, durchgängig zu schweigen und sich auf die Übungen und Impulse einzulassen",
+      "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/407",
+      "imageUrl": null,
+      "tags": [
+        "Angebot",
+        "Leben mit Gott"
+      ],
+      "meeting": {
+        "weekday": null,
+        "time": "Zweimal im Jahr, Februar und August",
+        "targetGroup": null,
+        "ageGroups": null
+      },
+      "settings": {
+        "isHidden": false,
+        "modules": []
+      },
+      "childGroupIds": []
     },
     {
       "id": 47,
