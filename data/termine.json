@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T11:08:24.400Z",
-  "von": "2026-12-24",
-  "bis": "2027-03-18",
+  "generatedAt": "2026-12-25T11:19:22.484Z",
+  "von": "2026-12-25",
+  "bis": "2027-03-19",
   "kalender": [
     {
       "key": "kinder",
@@ -25,54 +25,6 @@
     }
   ],
   "termine": [
-    {
-      "id": "1114498-2026-12-23T08:30:00Z",
-      "kalender": "gemeinde",
-      "gruppeId": null,
-      "titel": "Weihnachten is(s)t keiner allein - Vorbereitung",
-      "untertitel": null,
-      "start": "2026-12-23T08:30:00Z",
-      "ende": "2026-12-24T16:30:00Z",
-      "ganztags": false,
-      "ort": null,
-      "text": null,
-      "bild": null,
-      "link": null,
-      "teens": false,
-      "serie": false
-    },
-    {
-      "id": "1109051-2026-12-24T14:30:00Z",
-      "kalender": "gemeinde",
-      "gruppeId": null,
-      "titel": "Gebet vor dem Gottesdienst",
-      "untertitel": null,
-      "start": "2026-12-24T14:30:00Z",
-      "ende": "2026-12-24T14:45:00Z",
-      "ganztags": false,
-      "ort": "GidK- Besprechungsraum, Eisenbahnstraße 31, 77815 Bühl",
-      "text": "Herzliche Einladung den Gottesdienst mit gemeinsamem Gebet zu beginnen.",
-      "bild": null,
-      "link": null,
-      "teens": false,
-      "serie": false
-    },
-    {
-      "id": "1114372-2026-12-24T16:30:00Z",
-      "kalender": "gemeinde",
-      "gruppeId": null,
-      "titel": "An Weihnachten is(s)t keiner allein",
-      "untertitel": null,
-      "start": "2026-12-24T16:30:00Z",
-      "ende": "2026-12-24T21:00:00Z",
-      "ganztags": false,
-      "ort": null,
-      "text": null,
-      "bild": null,
-      "link": null,
-      "teens": false,
-      "serie": false
-    },
     {
       "id": "1113122-2026-12-25T17:00:00Z",
       "kalender": "gemeinde",
@@ -1268,6 +1220,22 @@
       "ganztags": false,
       "ort": null,
       "text": "Gruppe von leidenschaftlichen Startern im Glauben teilen Leben und lernen Jesus immer besser kennen.",
+      "bild": null,
+      "link": null,
+      "teens": false,
+      "serie": true
+    },
+    {
+      "id": "1113122-2027-03-19T17:00:00Z",
+      "kalender": "gemeinde",
+      "gruppeId": null,
+      "titel": "Hauskreis Ralph",
+      "untertitel": null,
+      "start": "2027-03-19T17:00:00Z",
+      "ende": "2027-03-19T20:00:00Z",
+      "ganztags": false,
+      "ort": null,
+      "text": null,
       "bild": null,
       "link": null,
       "teens": false,
