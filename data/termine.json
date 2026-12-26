@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-25T11:19:22.484Z",
-  "von": "2026-12-25",
-  "bis": "2027-03-19",
+  "generatedAt": "2026-12-26T10:48:12.486Z",
+  "von": "2026-12-26",
+  "bis": "2027-03-20",
   "kalender": [
     {
       "key": "kinder",
@@ -25,22 +25,6 @@
     }
   ],
   "termine": [
-    {
-      "id": "1113122-2026-12-25T17:00:00Z",
-      "kalender": "gemeinde",
-      "gruppeId": null,
-      "titel": "Hauskreis Ralph",
-      "untertitel": null,
-      "start": "2026-12-25T17:00:00Z",
-      "ende": "2026-12-25T20:00:00Z",
-      "ganztags": false,
-      "ort": null,
-      "text": null,
-      "bild": null,
-      "link": null,
-      "teens": false,
-      "serie": true
-    },
     {
       "id": "1113955-2026-12-29T16:30:00Z",
       "kalender": "gemeinde",
