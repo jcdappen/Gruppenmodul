@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T10:48:12.486Z",
-  "von": "2026-12-26",
-  "bis": "2027-03-20",
+  "generatedAt": "2026-12-27T10:55:06.239Z",
+  "von": "2026-12-27",
+  "bis": "2027-03-21",
   "kalender": [
     {
       "key": "kinder",
@@ -1221,6 +1221,22 @@
       "ort": null,
       "text": null,
       "bild": null,
+      "link": null,
+      "teens": false,
+      "serie": true
+    },
+    {
+      "id": "1110922-2027-03-21T08:30:00Z",
+      "kalender": "gemeinde",
+      "gruppeId": null,
+      "titel": "Gebet vor dem Gottesdienst",
+      "untertitel": null,
+      "start": "2027-03-21T08:30:00Z",
+      "ende": "2027-03-21T08:45:00Z",
+      "ganztags": false,
+      "ort": "Konkordia Gebetsraum, Eisenbahnstraße 31, 77815 Bühl",
+      "text": "Herzliche Einladung den Gottesdienst mit gemeinsamem Gebet zu beginnen.",
+      "bild": "assets/images/termin-1110922.jpg",
       "link": null,
       "teens": false,
       "serie": true
