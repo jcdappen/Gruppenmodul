@@ -7,6 +7,12 @@
 // Datenschutz (DSGVO): Es werden nur Titel, Zeit, Ort, Kurztext, Bild und Link
 // übernommen – keine Personen, keine internen Notizen, keine internen Termine.
 // Bilder werden lokal abgelegt, damit Besucher keine Verbindung zu church.tools aufbauen.
+//
+// Tags an Terminen in „Sonstige Veranstaltung“:
+// - Für-wen-Tag aus der vereinbarten Liste (Frauen, Männer, Kinder, …) → Feld „zielgruppen“;
+//   der Termin erscheint bei allen Angeboten mit diesem Tag.
+// - Tag mit dem Namen eines Angebots (z. B. „Exerzitien“) → Termin gehört zu diesem Angebot.
+// Alle anderen Tags werden nicht veröffentlicht.
 
 const BASE_URL = 'https://gemeindekonkordia.church.tools';
 const API_BASE = `${BASE_URL}/api`;
@@ -29,7 +35,32 @@ const KALENDER = [
 ];
 // Nicht aufnehmen: „Intern“ (38), „Bandproben“ (5), „Vermietungen extern“ (19).
 const WOCHEN = 12;
-const { tagKey } = require('../assets/gruppen-logik.js');
+const { tagKey, ZIELGRUPPEN } = require('../assets/gruppen-logik.js');
+const ZIEL_BY_KEY = new Map(ZIELGRUPPEN.map(z => [tagKey(z), z]));
+
+// Termin-Tags: zuerst aus dem Termin selbst, sonst über /tags/appointment/{id}.
+// Kennt die API den Endpunkt nicht, wird er in diesem Lauf nicht mehr gefragt.
+let tagEndpunkt = true;
+async function terminTags(b) {
+  const namen = list => (Array.isArray(list) ? list : []).map(t => (typeof t === 'string' ? t : t?.name)).filter(Boolean);
+  if (Array.isArray(b.tags)) return namen(b.tags);
+  if (!tagEndpunkt) return [];
+  try {
+    const data = await apiGet(`/tags/appointment/${b.id}`);
+    return namen(data.data ?? data);
+  } catch (err) {
+    tagEndpunkt = false;
+    console.warn(`  Termin-Tags nicht abrufbar (${err.message}) – Zuordnung nur über den Titel`);
+    return [];
+  }
+}
+
+// Nur vereinbarte Für-wen-Tags veröffentlichen; ein Tag mit Angebotsnamen ordnet den Termin zu
+function tagsAuswerten(tags, gruppen) {
+  const zielgruppen = [...new Set(tags.map(t => ZIEL_BY_KEY.get(tagKey(t))).filter(Boolean))];
+  const gruppeId = tags.map(t => gruppen.find(g => g.key === tagKey(t))?.id).find(Boolean) ?? null;
+  return { zielgruppen, gruppeId };
+}
 
 // Gruppen mit Beschreibung (also im Finder sichtbar), längster Name zuerst
 function gruppenNamen() {
@@ -123,6 +154,7 @@ async function main() {
   const termine = [];
   const images = new Set();
   const gruppen = gruppenNamen();
+  let tagTreffer = 0;
 
   for (const k of KALENDER) {
     let items = [];
@@ -142,6 +174,8 @@ async function main() {
       if (!start || new Date(ende || start) < von) continue;
 
       const titel = clean(b.title ?? b.caption);
+      const getaggt = k.key === 'gemeinde' ? tagsAuswerten(await terminTags(b), gruppen) : { zielgruppen: [], gruppeId: null };
+      if (getaggt.zielgruppen.length || getaggt.gruppeId) tagTreffer++;
       const untertitel = clean(b.subtitle) || null;
       const url = bildUrl(b.image);
       const bild = url ? await downloadImage(b.id, url, b.image?.name) : null;
@@ -150,7 +184,8 @@ async function main() {
       termine.push({
         id: `${b.id}-${start}`,
         kalender: k.key,
-        gruppeId: k.gruppeId ?? gruppeNachTitel(gruppen, titel),
+        gruppeId: k.gruppeId ?? getaggt.gruppeId ?? gruppeNachTitel(gruppen, titel),
+        zielgruppen: getaggt.zielgruppen,
         titel,
         untertitel,
         start,
@@ -167,6 +202,7 @@ async function main() {
     console.log(`${k.name}: ${termine.filter(t => t.kalender === k.key).length} Termine`);
   }
 
+  console.log(`Termin-Tags: ${tagTreffer} Termine mit Für-wen- oder Angebots-Tag${tagEndpunkt ? '' : ' (Endpunkt nicht verfügbar)'}`);
   termine.sort((a, b) => a.start.localeCompare(b.start));
   pruneImages(images);
 

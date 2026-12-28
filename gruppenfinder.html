@@ -338,9 +338,12 @@ function openGroup(id, anchor) {
   $('sheet-facts').innerHTML = facts.map(([k, v]) => `<div><b>${k}</b>${esc(v)}</div>`).join('');
   $('sheet-desc').innerHTML = markdown(g.description);
 
-  // Nächste Termine aus dem Kalender, der zu dieser Gruppe (oder einer ihrer Untergruppen) gehört
+  // Nächste Termine: aus dem Kalender bzw. per Tag dieser Gruppe (oder einer Untergruppe) zugeordnet,
+  // bei Angeboten zusätzlich Termine mit passendem Für-wen-Tag (z. B. „Frauen“); bei Mitarbeiten nicht
   const ids = new Set([g.id, ...g.members.map(m => m.id)]);
-  const eigene = termine.filter(t => ids.has(t.gruppeId)).slice(0, 3);
+  const zielTags = state.typ === 'angebot' ? new Set(g.filterTags.map(tagKey)) : new Set();
+  const eigene = termine.filter(t => ids.has(t.gruppeId)
+    || (t.zielgruppen || []).some(z => zielTags.has(tagKey(z)))).slice(0, 3);
   $('sheet-termine').innerHTML = eigene.length
     ? `<h3>Nächste Termine</h3><div class="termine-liste">${eigene.map(t => Termine.karte(t, { mitText: false })).join('')}</div>`
     : '';
