@@ -73,7 +73,7 @@ Alles, was Gäste im Gruppenfinder sehen, wird in ChurchTools gepflegt. Am näch
 | Was | Wo in ChurchTools |
 |---|---|
 | **Bereich** | Tag `Leben mit Gott`, `Leben in Transformation`, `Leben in Gemeinschaft` oder `Leben in der Welt` an die Gruppe (mehrere möglich). Ein Tag an einer übergeordneten Gruppe gilt für alle Untergruppen (z. B. einmal an „Hauskreise in der Konkordia“ für alle Hauskreise). Eigene Tags einer Gruppe haben Vorrang. Ohne Bereichs-Tag zählt die Gruppenstruktur: Gruppen unterhalb eines Visionsbereichs (Gruppentyp *Visionsbereich*) gehören zu diesem Bereich. |
-| **Dabei sein / Mitarbeiten** | Tag `Angebot` und/oder `Mitarbeiten` (auch `Mitarbeit` wird erkannt). Mit beiden Tags erscheint die Gruppe auf beiden Seiten (`/gruppen` und `/mitmachen`). Fehlt beides, gilt: Gruppentyp *Teams / Dienste* → „Mitarbeiten“, alle anderen → „Dabei sein“. |
+| **Dabei sein / Mitarbeiten** | Tag `Angebot` und/oder `Mitarbeiten` (auch `Mitarbeit` wird erkannt). Mit beiden Tags erscheint die Gruppe auf beiden Seiten (`/angebote` und `/mitmachen`). Fehlt beides, gilt: Gruppentyp *Teams / Dienste* → „Mitarbeiten“, alle anderen → „Dabei sein“. |
 | **Für-wen-Filter** | Wo passend, höchstens zwei: `Einsteiger`, `Kinder`, `Jugend` (inkl. Teens), `Frauen`, `Männer`, `Senioren`. Jeder Tag wird automatisch zu einem Filter-Knopf, deshalb neue Tags nur nach Absprache. |
 | **Text** | Gruppenbeschreibung (Notiz). `**fett**`, Listen mit `- ` und Links `[Text](https://…)` werden dargestellt. |
 | **Bild** | Gruppenbild – wird beim Sync heruntergeladen und von hier aus ausgeliefert. |
@@ -86,7 +86,7 @@ Eine Gruppe erscheint nur, wenn sie **eine Beschreibung hat**, **nicht versteckt
 
 **Einbettung** – siehe [Einbetten auf SnapPages](#einbetten-auf-snappages). Der Gruppenfinder liest `?v=`, `?typ=`, `?z=` und `#gruppe-…` auch von der SnapPages-Seite, auf der er eingebettet ist.
 
-Parameter: `?v=leben-mit-gott` (bzw. `leben-in-transformation`, `leben-in-gemeinschaft`, `leben-in-der-welt`) wählt einen Bereich vor, `?typ=mitarbeit` zeigt nur Teams zum Mitarbeiten (eigene Seite `/mitmachen`, ohne Umschalter), `#gruppe-321` öffnet eine Gruppe direkt. `?kopf=aus` blendet Dachzeile, Überschrift und Einleitung aus – empfohlen, wenn die SnapPages-Seite schon einen eigenen Titel hat (z. B. `gruppenfinder.html?kopf=aus` auf `/gruppen`, `gruppenfinder.html?typ=mitarbeit&kopf=aus` auf `/mitmachen`). `?z=Frauen` wählt einen Zielgruppen-Tag vor (Schreibweise egal, kombinierbar mit `?v=`; mehrere Werte müssen alle passen).
+Parameter: `?v=leben-mit-gott` (bzw. `leben-in-transformation`, `leben-in-gemeinschaft`, `leben-in-der-welt`) wählt einen Bereich vor, `?typ=mitarbeit` zeigt nur Teams zum Mitarbeiten (eigene Seite `/mitmachen`, ohne Umschalter), `#gruppe-321` öffnet eine Gruppe direkt. `?kopf=aus` blendet Dachzeile, Überschrift und Einleitung aus – empfohlen, wenn die SnapPages-Seite schon einen eigenen Titel hat (z. B. `gruppenfinder.html?kopf=aus` auf `/angebote`, `gruppenfinder.html?typ=mitarbeit&kopf=aus` auf `/mitmachen`). `?z=Frauen` wählt einen Zielgruppen-Tag vor (Schreibweise egal, kombinierbar mit `?v=`; mehrere Werte müssen alle passen).
 
 **Pflege-Report:** Der tägliche Abruf erzeugt zusätzlich `pflege.html` (nicht verlinkt, `noindex`): getaggte Gruppen ohne Beschreibung, Gruppen ohne Bereich, ohne Art-Tag, ohne Wochentag/Uhrzeit, unbekannte Tags und eine Übersicht pro Bereich. Er enthält nur Gruppennamen und Tags. Finder und Report nutzen dieselbe Logik aus `assets/gruppen-logik.js`.
 
@@ -118,7 +118,7 @@ Einbettung: siehe [Einbetten auf SnapPages](#einbetten-auf-snappages), mit `term
 
 ## Einbetten auf SnapPages
 
-In einen **HTML-/Code-Baustein** der SnapPages-Seite. Das Script lässt den Rahmen mit dem Inhalt mitwachsen und reicht beim Gruppenfinder `?v=`, `?typ=`, `?z=` und `#gruppe-…` der Seitenadresse weiter. So genügt **eine** Seite `/gruppen` für alle Bereichs-Menüpunkte, z. B. `/gruppen?v=leben-mit-gott`. Die Seite `/mitmachen` bekommt dasselbe Snippet mit `gruppenfinder.html?typ=mitarbeit` als `src`. Script **einmal pro Seite**, auch wenn mehrere Embeds darauf stehen; es steht immer **unter** den iframes.
+In einen **HTML-/Code-Baustein** der SnapPages-Seite. Das Script lässt den Rahmen mit dem Inhalt mitwachsen und reicht beim Gruppenfinder `?v=`, `?typ=`, `?z=` und `#gruppe-…` der Seitenadresse weiter. So genügt **eine** Seite `/angebote` für alle Bereichs-Menüpunkte, z. B. `/angebote?v=leben-mit-gott`. Die Seite `/mitmachen` bekommt dasselbe Snippet mit `gruppenfinder.html?typ=mitarbeit` als `src`. Script **einmal pro Seite**, auch wenn mehrere Embeds darauf stehen; es steht immer **unter** den iframes.
 
 ```html
 <iframe data-gidk src="https://jcdappen.github.io/Gruppenmodul/gruppenfinder.html"
