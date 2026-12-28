@@ -114,6 +114,11 @@ Termine erscheinen an zwei Stellen (allgemeine Veranstaltungen laufen über die 
 1. **Termin-Embed** auf den Seiten Kinder, Jugend und Senioren. `?n=6` legt fest, wie viele zuerst sichtbar sind (Standard 6), darunter „Alle Termine anzeigen“. Ohne Termine steht dort ein freundlicher Hinweis.
 2. **Gruppenfinder, Detailansicht:** „Nächste Termine“ (bis zu 3) bei Konkordia Kids, Jugend, Konkordia Senioren und jeder Gruppe, der ein Termin über den Titel zugeordnet ist.
 
+**Tags an Terminen in „Sonstige Veranstaltung“:**
+- Ein **Für-wen-Tag** aus der vereinbarten Liste (`Kinder`, `Jugend`, `Frauen`, `Männer`, `Senioren`, `Einsteiger`) zeigt den Termin bei allen **Angeboten** mit diesem Tag unter „Nächste Termine“, z. B. `Frauen` → Frauenarbeit und Mamatreff. Auf `/mitmachen` (Mitarbeiten) erscheinen diese Termine nicht.
+- Ein Tag mit dem **Namen eines Angebots** (z. B. `Exerzitien`, `Espresso & Mehr`, Schreibweise egal) ordnet den Termin genau diesem Angebot zu – zuverlässiger als die Zuordnung über den Titelanfang.
+- Alle anderen Tags werden nicht veröffentlicht. In `data/termine.json` steht nur das Feld `zielgruppen`.
+
 Einbettung: siehe [Einbetten auf SnapPages](#einbetten-auf-snappages), mit `termine-embed.html?k=kinder` (bzw. `jugend`, `teens`, `senioren`, `gemeinde`; optional `&n=4`).
 
 ## Einbetten auf SnapPages
