@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:46:37.574Z",
+  "generatedAt": "2026-12-28T14:16:50.091Z",
   "groups": [
     {
       "id": 124,
@@ -1267,8 +1267,8 @@
         "Mitarbeiten"
       ],
       "meeting": {
-        "weekday": null,
-        "time": null,
+        "weekday": "Sonntag",
+        "time": "10:00",
         "targetGroup": null,
         "ageGroups": null
       },
@@ -1460,7 +1460,7 @@
       "parentGroupIds": [],
       "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/354",
-      "imageUrl": null,
+      "imageUrl": "assets/images/group-354.png",
       "tags": [],
       "meeting": {
         "weekday": null,
@@ -1690,7 +1690,7 @@
       ],
       "description": "Herzliche Einladung zum Mitarbeiter Dankefest 2023!\n\nFür Verpflegung ist gesorgt!  \nBitte gebe bei der Anmeldung an, ob du vegetarisch Essen möchtest.\n\n\nVielen Dank!\n\nWir freuen uns auch dich!",
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/257",
-      "imageUrl": null,
+      "imageUrl": "assets/images/group-257.png",
       "tags": [],
       "meeting": {
         "weekday": null,
