@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-27T10:55:06.239Z",
-  "von": "2026-12-27",
-  "bis": "2027-03-21",
+  "generatedAt": "2026-12-28T12:46:41.968Z",
+  "von": "2026-12-28",
+  "bis": "2027-03-22",
   "kalender": [
     {
       "key": "kinder",
@@ -1238,6 +1238,22 @@
       "text": "Herzliche Einladung den Gottesdienst mit gemeinsamem Gebet zu beginnen.",
       "bild": "assets/images/termin-1110922.jpg",
       "link": null,
+      "teens": false,
+      "serie": true
+    },
+    {
+      "id": "1113848-2027-03-22T14:30:00Z",
+      "kalender": "gemeinde",
+      "gruppeId": 64,
+      "titel": "Espresso & mehr...",
+      "untertitel": "Café als Begegnungsort",
+      "start": "2027-03-22T14:30:00Z",
+      "ende": "2027-03-22T17:00:00Z",
+      "ganztags": false,
+      "ort": "Gemeinde in der Konkordia, Eisenbahnstraße 31, 77815 Bühl",
+      "text": "Espresso & mehr ist unser Café als Begegnungsort für Menschen unterschiedlicher Herkunft. Montagnachmittags laden wir Geflüchtete, Immigranten und Einheimische zu Kaffee, Tee und Kuchen ein. Dazu gibt es Hausaufgabenhilfe und Angebote für Kinder und Jugendliche sowie gemeinsame …",
+      "bild": null,
+      "link": "https://www.gemeinde-konkordia.de/kinder",
       "teens": false,
       "serie": true
     }
