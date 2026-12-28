@@ -21,7 +21,7 @@ const TEAM_GROUP_TYPE = 2;
 const BUNDLE_GROUP_TYPES = [1, 7];
 
 // Vereinbarte Zielgruppen-Tags (siehe Tag-Liste); andere Tags meldet der Pflege-Report
-const ZIELGRUPPEN = ['Einsteiger', 'Familie & Kinder', 'Jugend', 'Frauen', 'Männer', 'Senioren'];
+const ZIELGRUPPEN = ['Einsteiger', 'Kinder', 'Jugend', 'Frauen', 'Männer', 'Senioren'];
 
 const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
 // ChurchTools speichert Markdown: Zeilenumbruch als "\" am Zeilenende, Sonderzeichen als "\-", "\*" usw.
