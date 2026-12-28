@@ -24,6 +24,11 @@ const BUNDLE_GROUP_TYPES = [1, 7];
 const ZIELGRUPPEN = ['Einsteiger', 'Familie & Kinder', 'Jugend', 'Frauen', 'Männer', 'Senioren'];
 
 const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
+// ChurchTools speichert Markdown: Zeilenumbruch als "\" am Zeilenende, Sonderzeichen als "\-", "\*" usw.
+// Nur für die Anzeige im Gruppenfinder bereinigt – data/gruppen.json (und damit der Kiosk) bleibt unverändert.
+const cleanNote = md => md
+  ? md.replace(/\\[ \t]*(\r?\n|$)/g, '$1').replace(/\\([\\`*_{}\[\]()#+\-.!>|~])/g, '$1').trim() || null
+  : md;
 const plain = md => (md || '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^\s*[-•]\s*/gm, '').replace(/\s+/g, ' ').trim();
 
 // Bereichs-Tag wie "Leben in der Welt" → Slug (Schreibweise und Leerzeichen egal)
@@ -88,14 +93,14 @@ function prepare(groups) {
       return {
         id: g.id,
         name: g.name.trim(),
-        description: g.description,
+        description: cleanNote(g.description),
         url: g.publicUrl,
         image,
         typen,
         tags: (g.tags || []).filter(t => !isSpecialTag(t)),
         meeting: g.meeting || {},
         bereiche: bereicheOf(g),
-        haystack: norm([g.name, plain(g.description), ...(g.tags || [])].join(' ')),
+        haystack: norm([g.name, plain(cleanNote(g.description)), ...(g.tags || [])].join(' ')),
         groupTypeId: g.groupTypeId,
         parentIds: g.parentGroupIds || [],
         members: [],
@@ -123,5 +128,5 @@ function prepare(groups) {
 
 const isKnownTag = t => isSpecialTag(t) || ZIELGRUPPEN.some(z => tagKey(z) === tagKey(t));
 
-return { BEREICHE, TYP_TAGS, TEAM_GROUP_TYPE, BUNDLE_GROUP_TYPES, ZIELGRUPPEN, norm, plain, tagKey, isSpecialTag, isKnownTag, bereichResolver, typenOf, hasTypTag, isCandidate, prepare };
+return { BEREICHE, TYP_TAGS, TEAM_GROUP_TYPE, BUNDLE_GROUP_TYPES, ZIELGRUPPEN, norm, plain, cleanNote, tagKey, isSpecialTag, isKnownTag, bereichResolver, typenOf, hasTypTag, isCandidate, prepare };
 });

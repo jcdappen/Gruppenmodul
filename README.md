@@ -73,7 +73,7 @@ Alles, was Gäste im Gruppenfinder sehen, wird in ChurchTools gepflegt. Am näch
 | Was | Wo in ChurchTools |
 |---|---|
 | **Bereich** | Tag `Leben mit Gott`, `Leben in Transformation`, `Leben in Gemeinschaft` oder `Leben in der Welt` an die Gruppe (mehrere möglich). Ein Tag an einer übergeordneten Gruppe gilt für alle Untergruppen (z. B. einmal an „Hauskreise in der Konkordia“ für alle Hauskreise). Eigene Tags einer Gruppe haben Vorrang. Ohne Bereichs-Tag zählt die Gruppenstruktur: Gruppen unterhalb eines Visionsbereichs (Gruppentyp *Visionsbereich*) gehören zu diesem Bereich. |
-| **Dabei sein / Mitarbeiten** | Tag `Angebot` und/oder `Mitarbeiten` (auch `Mitarbeit` wird erkannt). Mit beiden Tags erscheint die Gruppe in beiden Ansichten. Fehlt beides, gilt: Gruppentyp *Teams / Dienste* → „Mitarbeiten“, alle anderen → „Dabei sein“. |
+| **Dabei sein / Mitarbeiten** | Tag `Angebot` und/oder `Mitarbeiten` (auch `Mitarbeit` wird erkannt). Mit beiden Tags erscheint die Gruppe auf beiden Seiten (`/gruppen` und `/mitmachen`). Fehlt beides, gilt: Gruppentyp *Teams / Dienste* → „Mitarbeiten“, alle anderen → „Dabei sein“. |
 | **Für-wen-Filter** | Wo passend, höchstens zwei: `Einsteiger`, `Familie & Kinder`, `Jugend`, `Frauen`, `Männer`, `Senioren`. Jeder Tag wird automatisch zu einem Filter-Knopf, deshalb neue Tags nur nach Absprache. |
 | **Text** | Gruppenbeschreibung (Notiz). `**fett**`, Listen mit `- ` und Links `[Text](https://…)` werden dargestellt. |
 | **Bild** | Gruppenbild – wird beim Sync heruntergeladen und von hier aus ausgeliefert. |
@@ -86,7 +86,7 @@ Eine Gruppe erscheint nur, wenn sie **eine Beschreibung hat**, **nicht versteckt
 
 **Einbettung** – siehe [Einbetten auf SnapPages](#einbetten-auf-snappages). Der Gruppenfinder liest `?v=`, `?typ=`, `?z=` und `#gruppe-…` auch von der SnapPages-Seite, auf der er eingebettet ist.
 
-Parameter: `?v=leben-mit-gott` (bzw. `leben-in-transformation`, `leben-in-gemeinschaft`, `leben-in-der-welt`) wählt einen Bereich vor, `?typ=mitarbeit` öffnet „Mitarbeiten“, `#gruppe-321` öffnet eine Gruppe direkt. `?z=Frauen` wählt einen Zielgruppen-Tag vor (Schreibweise egal, kombinierbar mit `?v=`; mehrere Werte müssen alle passen).
+Parameter: `?v=leben-mit-gott` (bzw. `leben-in-transformation`, `leben-in-gemeinschaft`, `leben-in-der-welt`) wählt einen Bereich vor, `?typ=mitarbeit` zeigt nur Teams zum Mitarbeiten (eigene Seite `/mitmachen`, ohne Umschalter), `#gruppe-321` öffnet eine Gruppe direkt. `?kopf=aus` blendet Dachzeile, Überschrift und Einleitung aus – empfohlen, wenn die SnapPages-Seite schon einen eigenen Titel hat (z. B. `gruppenfinder.html?kopf=aus` auf `/gruppen`, `gruppenfinder.html?typ=mitarbeit&kopf=aus` auf `/mitmachen`). `?z=Frauen` wählt einen Zielgruppen-Tag vor (Schreibweise egal, kombinierbar mit `?v=`; mehrere Werte müssen alle passen).
 
 **Pflege-Report:** Der tägliche Abruf erzeugt zusätzlich `pflege.html` (nicht verlinkt, `noindex`): getaggte Gruppen ohne Beschreibung, Gruppen ohne Bereich, ohne Art-Tag, ohne Wochentag/Uhrzeit, unbekannte Tags und eine Übersicht pro Bereich. Er enthält nur Gruppennamen und Tags. Finder und Report nutzen dieselbe Logik aus `assets/gruppen-logik.js`.
 
@@ -110,16 +110,15 @@ Die Teams tragen ihre Termine selbst in ChurchTools ein. Der tägliche Abruf hol
 - Angezeigt werden **Titel, Untertitel, Zeit, Ort, Beschreibung (gekürzt), Bild und Link**. Keine Namen von Personen in Titel oder Beschreibung schreiben – alles davon ist öffentlich. Interne Termine werden übersprungen, Notizen nie übernommen.
 - Weitere Kalender kommen in `KALENDER` in `scripts/fetch-termine.js` dazu (Kalender-ID, Schlüssel, zugehörige Gruppen-ID). Den Kalender „Intern“ nie aufnehmen.
 
-Termine erscheinen an drei Stellen:
-1. **Termin-Embed** auf den Seiten Kinder und Jugend. `?n=6` legt fest, wie viele zuerst sichtbar sind (Standard 6), darunter „Alle Termine anzeigen“. Ohne Termine steht dort ein freundlicher Hinweis.
+Termine erscheinen an zwei Stellen (allgemeine Veranstaltungen laufen über die News-Seite):
+1. **Termin-Embed** auf den Seiten Kinder, Jugend und Senioren. `?n=6` legt fest, wie viele zuerst sichtbar sind (Standard 6), darunter „Alle Termine anzeigen“. Ohne Termine steht dort ein freundlicher Hinweis.
 2. **Gruppenfinder, Detailansicht:** „Nächste Termine“ (bis zu 3) bei Konkordia Kids, Jugend, Konkordia Senioren und jeder Gruppe, der ein Termin über den Titel zugeordnet ist.
-3. **Gruppenfinder, „Demnächst“:** 3 Termine im gewählten Bereich, nur in „Dabei sein“. Einmalige Veranstaltungen haben Vorrang, jede Serie erscheint höchstens einmal. Termine ohne Gruppe nur unter „Alle Bereiche“. Ohne Termine wird die Leiste ausgeblendet.
 
 Einbettung: siehe [Einbetten auf SnapPages](#einbetten-auf-snappages), mit `termine-embed.html?k=kinder` (bzw. `jugend`, `teens`, `senioren`, `gemeinde`; optional `&n=4`).
 
 ## Einbetten auf SnapPages
 
-In einen **HTML-/Code-Baustein** der SnapPages-Seite. Das Script lässt den Rahmen mit dem Inhalt mitwachsen und reicht beim Gruppenfinder `?v=`, `?typ=`, `?z=` und `#gruppe-…` der Seitenadresse weiter. So genügt **eine** Seite `/gruppen` für alle Menüpunkte, z. B. `/gruppen?v=leben-mit-gott` oder `/gruppen?typ=mitarbeit`. Script **einmal pro Seite**, auch wenn mehrere Embeds darauf stehen; es steht immer **unter** den iframes.
+In einen **HTML-/Code-Baustein** der SnapPages-Seite. Das Script lässt den Rahmen mit dem Inhalt mitwachsen und reicht beim Gruppenfinder `?v=`, `?typ=`, `?z=` und `#gruppe-…` der Seitenadresse weiter. So genügt **eine** Seite `/gruppen` für alle Bereichs-Menüpunkte, z. B. `/gruppen?v=leben-mit-gott`. Die Seite `/mitmachen` bekommt dasselbe Snippet mit `gruppenfinder.html?typ=mitarbeit` als `src`. Script **einmal pro Seite**, auch wenn mehrere Embeds darauf stehen; es steht immer **unter** den iframes.
 
 ```html
 <iframe data-gidk src="https://jcdappen.github.io/Gruppenmodul/gruppenfinder.html"
