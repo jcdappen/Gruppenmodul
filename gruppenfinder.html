@@ -42,6 +42,10 @@
     .eyebrow { font-family: var(--head); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--brand); font-size: 13px; }
     h1 { font-family: var(--head); font-weight: 800; font-size: clamp(32px, 6vw, 52px); text-transform: uppercase; line-height: 1; letter-spacing: -.01em; margin: 10px 0 12px; }
     .lead { color: var(--muted); max-width: 620px; font-size: 18px; line-height: 1.5; }
+    /* ?kopf=aus: SnapPages-Seite hat schon einen Titel – nur die Auswahlfläche zeigen */
+    .hero.ohne-kopf { padding-top: 8px; }
+    .hero.ohne-kopf .eyebrow, .hero.ohne-kopf h1, .hero.ohne-kopf .lead { display: none; }
+    .hero.ohne-kopf .search { margin-top: 16px; }
 
     .search { margin-top: 22px; display: flex; align-items: center; border: 2px solid var(--text); border-radius: var(--r); background: #fff; max-width: 620px; }
     .search:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -138,7 +142,7 @@
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" id="hero">
   <div class="wrap">
     <div class="eyebrow">Gemeinde in der Konkordia</div>
     <h1 id="titel">Finde deinen Platz</h1>
@@ -432,6 +436,8 @@ function openFromHash() {
 }
 window.addEventListener('hashchange', openFromHash);
 
+// ?kopf=aus blendet Dachzeile, Überschrift und Einleitung aus (SnapPages-Seite hat eigenen Titel)
+if (new URLSearchParams(location.search).get('kopf') === 'aus') $('hero').classList.add('ohne-kopf');
 // Modus aus der URL: ?typ=mitarbeit zeigt nur Teams zum Mitarbeiten (eigene Seite, z. B. /mitmachen)
 if (new URLSearchParams(location.search).get('typ') === 'mitarbeit') {
   state.typ = 'mitarbeit';

@@ -86,7 +86,7 @@ Eine Gruppe erscheint nur, wenn sie **eine Beschreibung hat**, **nicht versteckt
 
 **Einbettung** – siehe [Einbetten auf SnapPages](#einbetten-auf-snappages). Der Gruppenfinder liest `?v=`, `?typ=`, `?z=` und `#gruppe-…` auch von der SnapPages-Seite, auf der er eingebettet ist.
 
-Parameter: `?v=leben-mit-gott` (bzw. `leben-in-transformation`, `leben-in-gemeinschaft`, `leben-in-der-welt`) wählt einen Bereich vor, `?typ=mitarbeit` zeigt nur Teams zum Mitarbeiten (eigene Seite `/mitmachen`, ohne Umschalter), `#gruppe-321` öffnet eine Gruppe direkt. `?z=Frauen` wählt einen Zielgruppen-Tag vor (Schreibweise egal, kombinierbar mit `?v=`; mehrere Werte müssen alle passen).
+Parameter: `?v=leben-mit-gott` (bzw. `leben-in-transformation`, `leben-in-gemeinschaft`, `leben-in-der-welt`) wählt einen Bereich vor, `?typ=mitarbeit` zeigt nur Teams zum Mitarbeiten (eigene Seite `/mitmachen`, ohne Umschalter), `#gruppe-321` öffnet eine Gruppe direkt. `?kopf=aus` blendet Dachzeile, Überschrift und Einleitung aus – empfohlen, wenn die SnapPages-Seite schon einen eigenen Titel hat (z. B. `gruppenfinder.html?kopf=aus` auf `/gruppen`, `gruppenfinder.html?typ=mitarbeit&kopf=aus` auf `/mitmachen`). `?z=Frauen` wählt einen Zielgruppen-Tag vor (Schreibweise egal, kombinierbar mit `?v=`; mehrere Werte müssen alle passen).
 
 **Pflege-Report:** Der tägliche Abruf erzeugt zusätzlich `pflege.html` (nicht verlinkt, `noindex`): getaggte Gruppen ohne Beschreibung, Gruppen ohne Bereich, ohne Art-Tag, ohne Wochentag/Uhrzeit, unbekannte Tags und eine Übersicht pro Bereich. Er enthält nur Gruppennamen und Tags. Finder und Report nutzen dieselbe Logik aus `assets/gruppen-logik.js`.
 
