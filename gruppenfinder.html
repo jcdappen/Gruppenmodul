@@ -64,10 +64,9 @@
 
     /* ── Filterleiste ─────────────────────────── */
     .toolbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 22px 0 18px; }
-    .seg { display: inline-flex; border: 2px solid var(--text); border-radius: var(--r); overflow: hidden; }
-    .seg button { border: 0; background: #fff; font-weight: 700; font-size: 15px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
-    .seg button[aria-pressed="true"] { background: var(--text); color: #fff; }
-    .seg span { font-weight: 400; opacity: .75; }
+    .fuer-wen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; }
+    .fuer-wen[hidden] { display: none; }
+    .fuer-wen-label { font-weight: 700; font-size: 15px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip { border: 1.5px solid var(--line); border-radius: var(--r); background: #fff; padding: 7px 12px; font-size: 14px; cursor: pointer; }
     .chip:hover { border-color: var(--text); }
@@ -113,9 +112,7 @@
     .desc ul { margin: 0 0 10px 20px; }
     .members { margin: 6px 0 14px; }
     .sheet-termine { margin: 6px 0 14px; }
-    .sheet-termine h3, .demnaechst h2 { font-weight: 700; font-size: 20px; margin-bottom: 8px; }
-    .demnaechst { margin: 8px 0 24px; }
-    .demnaechst .termine-liste { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .sheet-termine h3 { font-weight: 700; font-size: 20px; margin-bottom: 8px; }
     .members h3 { font-weight: 700; font-size: 20px; margin-bottom: 4px; }
     .member { border-top: 1px solid var(--line); padding: 12px 0; display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 16px; }
     .member.hit { border-left: 4px solid var(--brand); padding-left: 10px; }
@@ -144,28 +141,23 @@
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow">Gemeinde in der Konkordia</div>
-    <h1>Finde deinen Platz</h1>
-    <p class="lead">Ob du neu bist oder schon lange dabei: Hier findest du Gruppen, Kurse und Teams, in denen du Glauben und Gemeinschaft erleben kannst.</p>
+    <h1 id="titel">Finde deinen Platz</h1>
+    <p class="lead" id="lead">Ob du neu bist oder schon lange dabei: Hier findest du Gruppen, Kurse und Teams, in denen du Glauben und Gemeinschaft erleben kannst.</p>
     <label class="search">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="search" placeholder="Wonach suchst du? z. B. Hauskreis, Alpha, Gebet …" aria-label="Gruppen durchsuchen" autocomplete="off" />
     </label>
     <div class="bereiche" id="bereiche" role="group" aria-label="Bereich wählen"></div>
+    <div class="fuer-wen" id="fuer-wen" hidden>
+      <span class="fuer-wen-label" id="fuer-wen-label">Für wen?</span>
+      <div class="chips" id="chips" role="group" aria-labelledby="fuer-wen-label"></div>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="intro" id="intro"></div>
-  <section class="demnaechst" id="demnaechst" hidden aria-labelledby="demnaechst-titel">
-    <h2 id="demnaechst-titel">Demnächst</h2>
-    <div class="termine-liste" id="demnaechst-liste"></div>
-  </section>
   <div class="toolbar">
-    <div class="seg" role="group" aria-label="Art des Angebots">
-      <button data-typ="angebot" aria-pressed="true">Dabei sein <span id="n-angebot"></span></button>
-      <button data-typ="mitarbeit" aria-pressed="false">Mitarbeiten <span id="n-mitarbeit"></span></button>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Für wen"></div>
     <div class="count" id="count" aria-live="polite"></div>
   </div>
   <div class="grid" id="grid"><p class="status">Gruppen werden geladen …</p></div>
@@ -233,9 +225,9 @@ function markdown(text) {
   }).join('');
 }
 
-function matches(g, { ignoreBereich = false, ignoreTyp = false } = {}) {
+function matches(g, { ignoreBereich = false } = {}) {
   const q = norm(state.q).split(/\s+/).filter(Boolean);
-  return (ignoreTyp || g.typen.includes(state.typ))
+  return g.typen.includes(state.typ)
     && (ignoreBereich || state.bereich === 'alle' || g.bereiche.includes(state.bereich))
     && [...state.tags].every(t => g.filterTags.includes(t))
     && q.every(w => g.haystack.includes(w));
@@ -274,17 +266,14 @@ function renderChips() {
   const tags = [...new Set([...pool.flatMap(g => g.filterTags), ...state.tags])].sort((a, b) => a.localeCompare(b, 'de'));
   $('chips').innerHTML = tags.map(t => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">${esc(t)}</button>`).join('')
     + (state.tags.size ? '<button class="reset" data-reset>Filter zurücksetzen</button>' : '');
+  $('fuer-wen').hidden = !tags.length;
 }
 
 function renderGrid() {
-  renderDemnaechst();
-  for (const typ of ['angebot', 'mitarbeit']) {
-    const n = gruppen.filter(g => g.typen.includes(typ) && matches(g, { ignoreTyp: true })).length;
-    $('n-' + typ).textContent = `(${n})`;
-  }
-
   const list = gruppen.filter(g => matches(g));
-  $('count').textContent = list.length === 1 ? '1 Gruppe' : `${list.length} Gruppen`;
+  $('count').textContent = state.typ === 'mitarbeit'
+    ? (list.length === 1 ? '1 Team' : `${list.length} Teams`)
+    : (list.length === 1 ? '1 Angebot' : `${list.length} Angebote`);
 
   if (!list.length) {
     const elsewhere = state.bereich !== 'alle' && gruppen.some(g => matches(g, { ignoreBereich: true }));
@@ -395,16 +384,11 @@ $('sheet-share').addEventListener('click', async () => {
 
 // ── Interaktion ──────────────────────────────────
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-bereich], [data-tag], [data-reset], [data-typ], .card');
+  const el = e.target.closest('[data-bereich], [data-tag], [data-reset], .card');
   if (!el) return;
   if (el.dataset.bereich) { state.bereich = el.dataset.bereich; render(); }
   else if (el.dataset.tag) { state.tags.has(el.dataset.tag) ? state.tags.delete(el.dataset.tag) : state.tags.add(el.dataset.tag); renderChips(); renderGrid(); }
   else if (el.hasAttribute('data-reset')) { state.tags.clear(); renderChips(); renderGrid(); }
-  else if (el.dataset.typ) {
-    state.typ = el.dataset.typ;
-    document.querySelectorAll('[data-typ]').forEach(b => b.setAttribute('aria-pressed', b === el));
-    renderChips(); renderGrid();
-  }
   else openGroup(+el.dataset.id, el);
 });
 $('q').addEventListener('input', e => { state.q = e.target.value; renderGrid(); });
@@ -415,13 +399,9 @@ async function main() {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   gruppen = prepare((await res.json()).groups || []);
 
-  // ?v=leben-mit-gott wählt einen Bereich vor, ?typ=mitarbeit den Umschalter
+  // ?v=leben-mit-gott wählt einen Bereich vor
   const params = new URLSearchParams(location.search);
   if (BEREICHE.some(b => b.slug === params.get('v'))) state.bereich = params.get('v');
-  if (params.get('typ') === 'mitarbeit') {
-    state.typ = 'mitarbeit';
-    document.querySelectorAll('[data-typ]').forEach(b => b.setAttribute('aria-pressed', b.dataset.typ === 'mitarbeit'));
-  }
   // ?z=Frauen (mehrfach oder kommagetrennt) wählt Zielgruppen-Tags vor; Schreibweise egal
   const known = new Map(gruppen.flatMap(g => g.filterTags).map(t => [tagKey(t), t]));
   params.getAll('z').flatMap(z => z.split(',')).forEach(z => {
@@ -439,23 +419,10 @@ async function ladeTermine() {
   try {
     termine = (await Termine.laden('data/termine.json')).termine;
   } catch { termine = []; }
-  renderDemnaechst();
   if ($('sheet').open) {
     const m = location.hash.match(/^#gruppe-(\d+)$/);
     if (m) openGroup(+m[1]);
   }
-}
-
-// „Demnächst“: 3 Termine im gewählten Bereich (einmalige Veranstaltungen zuerst), nur in „Dabei sein“.
-// Termine ohne Gruppe erscheinen nur unter „Alle Bereiche“.
-function renderDemnaechst() {
-  const gruppeVon = id => gruppen.find(g => g.id === id || g.members.some(m => m.id === id));
-  const naechste = state.typ !== 'angebot' ? [] : Termine.auswahl(termine.filter(t => {
-    const g = gruppeVon(t.gruppeId);
-    return state.bereich === 'alle' || (g && g.bereiche.includes(state.bereich));
-  }), 3);
-  $('demnaechst').hidden = !naechste.length;
-  $('demnaechst-liste').innerHTML = naechste.map(t => Termine.karte(t, { mitText: false })).join('');
 }
 
 // #gruppe-321 öffnet eine Gruppe direkt (geteilte Links)
@@ -465,6 +432,13 @@ function openFromHash() {
 }
 window.addEventListener('hashchange', openFromHash);
 
+// Modus aus der URL: ?typ=mitarbeit zeigt nur Teams zum Mitarbeiten (eigene Seite, z. B. /mitmachen)
+if (new URLSearchParams(location.search).get('typ') === 'mitarbeit') {
+  state.typ = 'mitarbeit';
+  $('titel').textContent = 'Mitarbeiten';
+  $('lead').textContent = 'Bring deine Gaben ein: Hier findest du Teams, die sich über deine Mithilfe freuen.';
+  $('q').placeholder = 'Wonach suchst du? z. B. Technik, Musik, Kinder …';
+}
 renderBereiche();
 main().catch(err => {
   console.error(err);

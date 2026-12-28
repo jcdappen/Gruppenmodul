@@ -13,6 +13,17 @@ if (!TOKEN) {
   process.exit(1);
 }
 
+
+// ChurchTools speichert Markdown: Zeilenumbruch als "\" am Zeilenende, Sonderzeichen als "\-", "\*" usw.
+// Beides entfernen, damit Finder, Embeds und Report reinen Text mit **fett** und "- " Listen bekommen.
+function cleanNote(note) {
+  if (!note) return null;
+  return note
+    .replace(/\\[ \t]*(\r?\n|$)/g, '$1')
+    .replace(/\\([\\`*_{}\[\]()#+\-.!>|~])/g, '$1')
+    .trim() || null;
+}
+
 async function apiGet(endpoint, params = {}) {
   const url = new URL(`${API_BASE}${endpoint}`);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
@@ -151,7 +162,7 @@ async function main() {
       name:          group.name,
       groupTypeId:   info.groupTypeId ?? group.information?.groupTypeId ?? null,
       parentGroupIds: [],
-      description:   info.note || null,
+      description:   cleanNote(info.note),
       publicUrl,
       imageUrl,
       tags,
