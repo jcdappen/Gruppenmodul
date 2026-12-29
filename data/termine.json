@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T14:17:09.538Z",
-  "von": "2026-12-28",
-  "bis": "2027-03-22",
+  "generatedAt": "2026-12-29T11:56:24.576Z",
+  "von": "2026-12-29",
+  "bis": "2027-03-23",
   "kalender": [
     {
       "key": "kinder",
@@ -1331,6 +1331,23 @@
       "text": "Espresso & mehr ist unser Café als Begegnungsort für Menschen unterschiedlicher Herkunft. Montagnachmittags laden wir Geflüchtete, Immigranten und Einheimische zu Kaffee, Tee und Kuchen ein. Dazu gibt es Hausaufgabenhilfe und Angebote für Kinder und Jugendliche sowie gemeinsame …",
       "bild": null,
       "link": "https://www.gemeinde-konkordia.de/kinder",
+      "teens": false,
+      "serie": true
+    },
+    {
+      "id": "1113955-2027-03-23T16:30:00Z",
+      "kalender": "gemeinde",
+      "gruppeId": null,
+      "zielgruppen": [],
+      "titel": "Selbsthilfegruppe Lichtblicke",
+      "untertitel": null,
+      "start": "2027-03-23T16:30:00Z",
+      "ende": "2027-03-23T18:00:00Z",
+      "ganztags": false,
+      "ort": null,
+      "text": "Ralph Weber leitet die Gruppe",
+      "bild": null,
+      "link": null,
       "teens": false,
       "serie": true
     }
