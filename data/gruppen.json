@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T11:56:04.184Z",
+  "generatedAt": "2026-12-30T11:31:19.232Z",
   "groups": [
     {
       "id": 124,
@@ -1486,7 +1486,7 @@
       "parentGroupIds": [],
       "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/342",
-      "imageUrl": null,
+      "imageUrl": "assets/images/group-342.png",
       "tags": [],
       "meeting": {
         "weekday": null,
@@ -1981,7 +1981,7 @@
       "parentGroupIds": [],
       "description": null,
       "publicUrl": "https://gemeindekonkordia.church.tools/publicgroup/70",
-      "imageUrl": null,
+      "imageUrl": "assets/images/group-70.jpg",
       "tags": [],
       "meeting": {
         "weekday": null,
