@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T11:32:25.681Z",
-  "von": "2026-12-30",
-  "bis": "2027-03-24",
+  "generatedAt": "2026-12-31T11:51:05.544Z",
+  "von": "2026-12-31",
+  "bis": "2027-03-25",
   "kalender": [
     {
       "key": "kinder",
@@ -1329,6 +1329,23 @@
       "ganztags": false,
       "ort": null,
       "text": "Ralph Weber leitet die Gruppe",
+      "bild": null,
+      "link": null,
+      "teens": false,
+      "serie": true
+    },
+    {
+      "id": "1113909-2027-03-25T16:00:00Z",
+      "kalender": "gemeinde",
+      "gruppeId": 271,
+      "zielgruppen": [],
+      "titel": "Alpha Jünger",
+      "untertitel": "Jesus kennenlernen und Leben teilen",
+      "start": "2027-03-25T16:00:00Z",
+      "ende": "2027-03-25T18:00:00Z",
+      "ganztags": false,
+      "ort": null,
+      "text": "Gruppe von leidenschaftlichen Startern im Glauben teilen Leben und lernen Jesus immer besser kennen.",
       "bild": null,
       "link": null,
       "teens": false,
