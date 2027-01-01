@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T11:51:05.544Z",
-  "von": "2026-12-31",
-  "bis": "2027-03-25",
+  "generatedAt": "2027-01-01T12:03:39.860Z",
+  "von": "2027-01-01",
+  "bis": "2027-03-26",
   "kalender": [
     {
       "key": "kinder",
@@ -1346,6 +1346,23 @@
       "ganztags": false,
       "ort": null,
       "text": "Gruppe von leidenschaftlichen Startern im Glauben teilen Leben und lernen Jesus immer besser kennen.",
+      "bild": null,
+      "link": null,
+      "teens": false,
+      "serie": true
+    },
+    {
+      "id": "1113122-2027-03-26T17:00:00Z",
+      "kalender": "gemeinde",
+      "gruppeId": null,
+      "zielgruppen": [],
+      "titel": "Hauskreis Ralph",
+      "untertitel": null,
+      "start": "2027-03-26T17:00:00Z",
+      "ende": "2027-03-26T20:00:00Z",
+      "ganztags": false,
+      "ort": null,
+      "text": null,
       "bild": null,
       "link": null,
       "teens": false,
